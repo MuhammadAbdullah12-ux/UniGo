@@ -32,8 +32,26 @@ export const Layout = ({ children }) => {
   const { user, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+
+  // Persistent sidebar collapsed state across page transitions
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem("unigo_sidebar_collapsed") === "true";
+    } catch {
+      return false;
+    }
+  });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const toggleSidebar = () => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem("unigo_sidebar_collapsed", String(next));
+      } catch {}
+      return next;
+    });
+  };
 
   // Role-specific navigation links
   const getNavItems = () => {
@@ -169,15 +187,15 @@ export const Layout = ({ children }) => {
   };
 
   return (
-    <div style={{ display: "flex", minHeight: "100vh", backgroundColor: "#f8fafc", color: "#1e293b", fontFamily: "system-ui, -apple-system, sans-serif" }}>
+    <div style={{ display: "flex", minHeight: "100vh", backgroundColor: "#faf7f2", color: "#292524", fontFamily: "system-ui, -apple-system, sans-serif" }}>
       {/* =====================================================================
-          1. Sidebar Navigation (Desktop + Mobile Drawer)
+          1. Sidebar Navigation (Desktop + Mobile Drawer) - Warm Light Tone
       ===================================================================== */}
       <aside
         style={{
           width: sidebarCollapsed ? "76px" : "260px",
-          backgroundColor: "#1e293b",
-          color: "#f8fafc",
+          backgroundColor: "#ffffff",
+          color: "#292524",
           display: "flex",
           flexDirection: "column",
           transition: "width 0.2s ease-in-out",
@@ -185,8 +203,8 @@ export const Layout = ({ children }) => {
           top: 0,
           height: "100vh",
           zIndex: 110,
-          borderRight: "1px solid #334155",
-          boxShadow: "2px 0 8px rgba(0,0,0,0.1)",
+          borderRight: "1px solid #ebe5dc",
+          boxShadow: "2px 0 12px rgba(120, 80, 40, 0.03)",
         }}
       >
         {/* Brand Header */}
@@ -196,58 +214,102 @@ export const Layout = ({ children }) => {
             display: "flex",
             alignItems: "center",
             justifyContent: sidebarCollapsed ? "center" : "space-between",
-            borderBottom: "1px solid #334155",
+            borderBottom: "1px solid #ebe5dc",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", overflow: "hidden" }}>
-            <div
+          {!sidebarCollapsed ? (
+            <>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", overflow: "hidden" }}>
+                <div
+                  style={{
+                    backgroundColor: "#09090b",
+                    color: "#ea580c",
+                    padding: "0.5rem",
+                    borderRadius: "0.625rem",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                    boxShadow: "0 2px 6px rgba(0, 0, 0, 0.15)",
+                    border: "1px solid #27272a",
+                  }}
+                >
+                  <Bus size={20} />
+                </div>
+                <div style={{ whiteSpace: "nowrap" }}>
+                  <h2 style={{ margin: 0, fontSize: "1.0625rem", fontWeight: "800", color: "#09090b", letterSpacing: "-0.01em" }}>
+                    UniGo
+                  </h2>
+                  <span style={{ fontSize: "0.6875rem", color: "#71717a", fontWeight: "600", display: "block" }}>
+                    FAST-NUCES CFD
+                  </span>
+                </div>
+              </div>
+
+              {/* Close / Collapse Icon */}
+              <button
+                onClick={toggleSidebar}
+                style={{
+                  background: "transparent",
+                  border: "none",
+                  color: "#52525b",
+                  cursor: "pointer",
+                  padding: "0.35rem",
+                  borderRadius: "0.375rem",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  transition: "all 0.15s ease",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = "#f4f4f5";
+                  e.currentTarget.style.color = "#ea580c";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = "transparent";
+                  e.currentTarget.style.color = "#52525b";
+                }}
+                title="Collapse sidebar (Full screen mode)"
+              >
+                <Menu size={18} />
+              </button>
+            </>
+          ) : (
+            /* Open / Expand Icon (Visible in full screen mode to reopen anytime) */
+            <button
+              onClick={toggleSidebar}
               style={{
-                backgroundColor: "#2563eb",
-                color: "#ffffff",
+                backgroundColor: "#fff7ed",
+                border: "1px solid #fed7aa",
+                color: "#ea580c",
+                cursor: "pointer",
                 padding: "0.5rem",
                 borderRadius: "0.5rem",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                flexShrink: 0,
+                transition: "all 0.15s ease",
+                boxShadow: "0 1px 3px rgba(234, 88, 12, 0.15)",
               }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = "#ffedd5";
+                e.currentTarget.style.transform = "scale(1.05)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = "#fff7ed";
+                e.currentTarget.style.transform = "scale(1)";
+              }}
+              title="Expand sidebar"
             >
-              <Bus size={20} />
-            </div>
-            {!sidebarCollapsed && (
-              <div style={{ whiteSpace: "nowrap" }}>
-                <h2 style={{ margin: 0, fontSize: "1.0625rem", fontWeight: "800", color: "#ffffff", letterSpacing: "-0.01em" }}>
-                  UniGo
-                </h2>
-                <span style={{ fontSize: "0.6875rem", color: "#94a3b8", fontWeight: "500", display: "block" }}>
-                  FAST-NUCES CFD
-                </span>
-              </div>
-            )}
-          </div>
-
-          <button
-            onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-            style={{
-              background: "transparent",
-              border: "none",
-              color: "#94a3b8",
-              cursor: "pointer",
-              padding: "0.25rem",
-              display: sidebarCollapsed ? "none" : "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-            title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          >
-            <Menu size={18} />
-          </button>
+              <Menu size={18} />
+            </button>
+          )}
         </div>
 
         {/* Navigation Links */}
         <nav style={{ flex: 1, padding: "1rem 0.75rem", overflowY: "auto" }}>
           {!sidebarCollapsed && (
-            <p style={{ margin: "0 0 0.5rem 0.5rem", fontSize: "0.6875rem", fontWeight: "700", color: "#64748b", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+            <p style={{ margin: "0 0 0.5rem 0.5rem", fontSize: "0.6875rem", fontWeight: "700", color: "#a8a29e", textTransform: "uppercase", letterSpacing: "0.05em" }}>
               Main Navigation
             </p>
           )}
@@ -265,10 +327,12 @@ export const Layout = ({ children }) => {
                     display: "flex",
                     alignItems: "center",
                     gap: "0.75rem",
-                    padding: sidebarCollapsed ? "0.625rem" : "0.625rem 0.75rem",
-                    borderRadius: "0.5rem",
-                    backgroundColor: isActive ? "#2563eb" : "transparent",
-                    color: isActive ? "#ffffff" : "#cbd5e1",
+                    padding: sidebarCollapsed ? "0.625rem" : "0.625rem 0.875rem",
+                    borderRadius: "0.625rem",
+                    backgroundColor: isActive ? "#fff7ed" : "transparent",
+                    color: isActive ? "#09090b" : "#3f3f46",
+                    border: isActive ? "1px solid #fed7aa" : "1px solid transparent",
+                    borderLeft: isActive ? "3.5px solid #ea580c" : "3.5px solid transparent",
                     textDecoration: "none",
                     fontSize: "0.875rem",
                     fontWeight: isActive ? "700" : "500",
@@ -276,14 +340,20 @@ export const Layout = ({ children }) => {
                     justifyContent: sidebarCollapsed ? "center" : "flex-start",
                   }}
                   onMouseEnter={(e) => {
-                    if (!isActive) e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.06)";
+                    if (!isActive) {
+                      e.currentTarget.style.backgroundColor = "#f4f4f5";
+                      e.currentTarget.style.color = "#09090b";
+                    }
                   }}
                   onMouseLeave={(e) => {
-                    if (!isActive) e.currentTarget.style.backgroundColor = "transparent";
+                    if (!isActive) {
+                      e.currentTarget.style.backgroundColor = "transparent";
+                      e.currentTarget.style.color = "#3f3f46";
+                    }
                   }}
                   title={sidebarCollapsed ? item.name : undefined}
                 >
-                  <Icon size={18} style={{ flexShrink: 0 }} />
+                  <Icon size={18} style={{ flexShrink: 0, color: isActive ? "#ea580c" : "#71717a" }} />
                   {!sidebarCollapsed && (
                     <div style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                       <span>{item.name}</span>
@@ -296,31 +366,33 @@ export const Layout = ({ children }) => {
         </nav>
 
         {/* Role Identity Pill at Bottom of Sidebar */}
-        <div style={{ padding: "1rem 0.75rem", borderTop: "1px solid #334155", backgroundColor: "rgba(15, 23, 42, 0.4)" }}>
+        <div style={{ padding: "0.875rem", borderTop: "1px solid #ebe5dc", backgroundColor: "#faf8f5" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "0.625rem", justifyContent: sidebarCollapsed ? "center" : "flex-start" }}>
             <div
               style={{
                 width: "32px",
                 height: "32px",
                 borderRadius: "50%",
-                backgroundColor: user?.role === "accounts" ? "#059669" : user?.role === "admin" ? "#d97706" : "#2563eb",
-                color: "#ffffff",
+                backgroundColor: "#09090b",
+                border: "1.5px solid #ea580c",
+                color: "#ea580c",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 fontSize: "0.8125rem",
-                fontWeight: "700",
+                fontWeight: "800",
                 flexShrink: 0,
+                boxShadow: "0 2px 4px rgba(0,0,0,0.08)",
               }}
             >
               {user?.full_name ? user.full_name.charAt(0).toUpperCase() : "U"}
             </div>
             {!sidebarCollapsed && (
               <div style={{ overflow: "hidden" }}>
-                <span style={{ fontSize: "0.8125rem", fontWeight: "700", color: "#ffffff", display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                <span style={{ fontSize: "0.8125rem", fontWeight: "700", color: "#09090b", display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                   {user?.full_name || "User"}
                 </span>
-                <span style={{ fontSize: "0.6875rem", color: "#94a3b8", display: "block" }}>
+                <span style={{ fontSize: "0.6875rem", color: "#71717a", display: "block" }}>
                   {getRoleLabel()}
                 </span>
               </div>
@@ -337,12 +409,12 @@ export const Layout = ({ children }) => {
         <header
           style={{
             backgroundColor: "#ffffff",
-            borderBottom: "1px solid #e2e8f0",
+            borderBottom: "1px solid #ebe5dc",
             padding: "0.75rem 2rem",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            boxShadow: "0 1px 2px rgba(0, 0, 0, 0.05)",
+            boxShadow: "0 1px 3px rgba(120, 80, 40, 0.02)",
             position: "sticky",
             top: 0,
             zIndex: 100,
@@ -350,75 +422,122 @@ export const Layout = ({ children }) => {
         >
           {/* Breadcrumb / Current View */}
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-            <span style={{ fontSize: "0.8125rem", color: "#64748b", fontWeight: "500" }}>Portal</span>
-            <ChevronRight size={14} color="#94a3b8" />
-            <span style={{ fontSize: "0.8125rem", color: "#0f172a", fontWeight: "700" }}>
+            <span style={{ fontSize: "0.8125rem", color: "#78716c", fontWeight: "500" }}>Portal</span>
+            <ChevronRight size={14} color="#a8a29e" />
+            <span style={{ fontSize: "0.8125rem", color: "#1c1917", fontWeight: "700" }}>
               {getBreadcrumbTitle()}
             </span>
           </div>
 
-          {/* Top Actions: Notification Bell + Profile + Sign Out */}
-          <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+          {/* Top Actions: Notification Bell + Executive Profile + Sign Out */}
+          <div style={{ display: "flex", alignItems: "center", gap: "0.875rem" }}>
             <NotificationBell />
 
+            {/* Executive Profile Capsule (Orange & Black Theme) */}
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
                 gap: "0.625rem",
-                padding: "0.375rem 0.75rem",
-                backgroundColor: "#f1f5f9",
-                borderRadius: "9999px",
-                border: "1px solid #e2e8f0",
+                padding: "0.35rem 0.85rem 0.35rem 0.45rem",
+                backgroundColor: "#ffffff",
+                borderRadius: "0.625rem",
+                border: "1px solid #e4e4e7",
+                boxShadow: "0 1px 3px rgba(0, 0, 0, 0.03)",
               }}
             >
-              <div
-                style={{
-                  width: "26px",
-                  height: "26px",
-                  borderRadius: "50%",
-                  backgroundColor: user?.role === "accounts" ? "#059669" : user?.role === "admin" ? "#d97706" : "#2563eb",
-                  color: "#ffffff",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: "0.75rem",
-                  fontWeight: "700",
-                }}
-              >
-                {user?.full_name ? user.full_name.charAt(0).toUpperCase() : "U"}
+              {/* Profile Monogram with Status Indicator */}
+              <div style={{ position: "relative", flexShrink: 0 }}>
+                <div
+                  style={{
+                    width: "30px",
+                    height: "30px",
+                    borderRadius: "50%",
+                    backgroundColor: "#09090b",
+                    border: "1.5px solid #ea580c",
+                    color: "#ea580c",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: "0.8125rem",
+                    fontWeight: "800",
+                    boxShadow: "0 2px 4px rgba(234, 88, 12, 0.2)",
+                  }}
+                >
+                  {user?.full_name ? user.full_name.charAt(0).toUpperCase() : "U"}
+                </div>
+                <span
+                  style={{
+                    position: "absolute",
+                    bottom: "-1px",
+                    right: "-1px",
+                    width: "8px",
+                    height: "8px",
+                    borderRadius: "50%",
+                    backgroundColor: "#10b981",
+                    border: "1.5px solid #ffffff",
+                  }}
+                  title="Active"
+                />
               </div>
+
+              {/* Name & Roll No / Role Chip */}
               <div style={{ lineHeight: "1.2" }}>
-                <span style={{ fontSize: "0.8125rem", fontWeight: "700", color: "#1e293b", display: "block" }}>
-                  {user?.full_name}
-                </span>
-                <span style={{ fontSize: "0.6875rem", color: "#64748b" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.375rem" }}>
+                  <span style={{ fontSize: "0.8125rem", fontWeight: "700", color: "#09090b", letterSpacing: "-0.01em" }}>
+                    {user?.full_name || "User"}
+                  </span>
+                  <span
+                    style={{
+                      fontSize: "0.625rem",
+                      fontWeight: "700",
+                      padding: "0.1rem 0.35rem",
+                      borderRadius: "4px",
+                      backgroundColor: "#fff7ed",
+                      color: "#c2410c",
+                      border: "1px solid #fed7aa",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.03em",
+                    }}
+                  >
+                    {user?.role === "accounts" ? "Accounts" : user?.role === "admin" ? "Admin" : "Student"}
+                  </span>
+                </div>
+                <span style={{ fontSize: "0.6875rem", color: "#71717a", fontWeight: "500", display: "block" }}>
                   {user?.reg_no || user?.email}
                 </span>
               </div>
             </div>
 
+            {/* Executive Black & Orange Sign Out Button */}
             <button
               onClick={handleLogout}
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: "0.375rem",
-                padding: "0.45rem 0.875rem",
-                backgroundColor: "#ffffff",
-                color: "#dc2626",
-                border: "1px solid #fecaca",
-                borderRadius: "0.5rem",
+                gap: "0.4rem",
+                padding: "0.45rem 0.85rem",
+                backgroundColor: "#09090b",
+                color: "#ffffff",
+                border: "1px solid #09090b",
+                borderRadius: "0.625rem",
                 fontSize: "0.8125rem",
                 fontWeight: "600",
                 cursor: "pointer",
-                transition: "background 0.15s ease",
+                transition: "all 0.15s ease",
+                boxShadow: "0 1px 3px rgba(0, 0, 0, 0.08)",
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#fef2f2")}
-              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#ffffff")}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = "#ea580c";
+                e.currentTarget.style.borderColor = "#ea580c";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = "#09090b";
+                e.currentTarget.style.borderColor = "#09090b";
+              }}
               title="Sign out of system"
             >
-              <LogOut size={14} />
+              <LogOut size={14} style={{ color: "#ea580c" }} />
               <span>Sign Out</span>
             </button>
           </div>

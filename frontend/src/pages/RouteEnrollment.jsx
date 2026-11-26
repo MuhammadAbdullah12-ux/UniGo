@@ -108,11 +108,11 @@ export const RouteEnrollment = () => {
           }}
         >
           <div>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
               <div
                 style={{
-                  backgroundColor: "#eff6ff",
-                  color: "#2563eb",
+                  backgroundColor: "#ffedd5",
+                  color: "#ea580c",
                   padding: "0.5rem",
                   borderRadius: "0.5rem",
                   display: "flex",
@@ -121,10 +121,10 @@ export const RouteEnrollment = () => {
                 <MapPin size={22} />
               </div>
               <div>
-                <h1 style={{ margin: 0, fontSize: "1.5rem", fontWeight: "800", color: "#0f172a" }}>
+                <h1 style={{ margin: 0, fontSize: "1.5rem", fontWeight: "800", color: "#1c1917" }}>
                   Campus Bus Routes & Seat Enrollment
                 </h1>
-                <p style={{ margin: 0, fontSize: "0.875rem", color: "#64748b" }}>
+                <p style={{ margin: 0, fontSize: "0.875rem", color: "#78716c" }}>
                   Browse scheduled university routes, view seat availability, and enroll for the semester.
                 </p>
               </div>
@@ -139,11 +139,11 @@ export const RouteEnrollment = () => {
               gap: "0.375rem",
               padding: "0.5rem 0.875rem",
               backgroundColor: "#ffffff",
-              border: "1px solid #d1d5db",
+              border: "1px solid #ebe5dc",
               borderRadius: "0.5rem",
               fontSize: "0.8125rem",
               fontWeight: "600",
-              color: "#374151",
+              color: "#57534e",
               cursor: "pointer",
             }}
           >
@@ -159,11 +159,11 @@ export const RouteEnrollment = () => {
           <div
             style={{
               backgroundColor: "#ffffff",
-              border: "1px solid #bfdbfe",
+              border: "1px solid #ebe5dc",
               borderRadius: "0.75rem",
               padding: "1.25rem 1.5rem",
               marginBottom: "1.5rem",
-              boxShadow: "0 1px 3px rgba(37, 99, 235, 0.06)",
+              boxShadow: "0 2px 8px rgba(120, 80, 40, 0.03)",
             }}
           >
             <div
@@ -179,7 +179,7 @@ export const RouteEnrollment = () => {
               <div style={{ display: "flex", alignItems: "center", gap: "0.875rem" }}>
                 <div
                   style={{
-                    backgroundColor: "#2563eb",
+                    backgroundColor: "#ea580c",
                     color: "#ffffff",
                     padding: "0.625rem",
                     borderRadius: "0.5rem",
@@ -189,13 +189,13 @@ export const RouteEnrollment = () => {
                   <Bus size={22} />
                 </div>
                 <div>
-                  <span style={{ fontSize: "0.6875rem", fontWeight: "700", color: "#1e40af", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: "0.6875rem", fontWeight: "700", color: "#9a3412", textTransform: "uppercase" }}>
                     Your Active Transport Pass
                   </span>
-                  <h3 style={{ margin: "0.125rem 0 0 0", fontSize: "1.0625rem", fontWeight: "800", color: "#0f172a" }}>
+                  <h3 style={{ margin: "0.125rem 0 0 0", fontSize: "1.0625rem", fontWeight: "800", color: "#1c1917" }}>
                     {myFee.route_name || "Enrolled Route"}
                   </h3>
-                  <span style={{ fontSize: "0.75rem", color: "#64748b" }}>
+                  <span style={{ fontSize: "0.75rem", color: "#78716c" }}>
                     {myFee.semester || "Fall 2026"} • {myFee.trip_type === "one_way" ? "One-Way Commute" : "Two-Way Full Semester"}
                   </span>
                 </div>
@@ -203,7 +203,7 @@ export const RouteEnrollment = () => {
 
               <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
                 <StatusBadge status={myFee.status} />
-                <span style={{ fontSize: "0.9375rem", fontWeight: "800", color: "#1e3a8a" }}>
+                <span style={{ fontSize: "0.9375rem", fontWeight: "800", color: "#9a3412" }}>
                   PKR {myFee.amount?.toLocaleString()}
                 </span>
               </div>
@@ -213,9 +213,9 @@ export const RouteEnrollment = () => {
             <div
               style={{
                 fontSize: "0.8125rem",
-                color: "#1e40af",
-                backgroundColor: "#eff6ff",
-                border: "1px solid #bfdbfe",
+                color: "#9a3412",
+                backgroundColor: "#fffaf5",
+                border: "1px solid #fed7aa",
                 padding: "0.75rem 1rem",
                 borderRadius: "0.5rem",
                 display: "flex",
@@ -226,7 +226,7 @@ export const RouteEnrollment = () => {
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                <Lock size={15} color="#2563eb" style={{ flexShrink: 0 }} />
+                <Lock size={15} color="#c2410c" style={{ flexShrink: 0 }} />
                 <span>
                   <strong>Single-Route Policy:</strong> You are currently enrolled in <strong>{myFee.route_name}</strong>. Commuters are restricted to 1 route at a time.
                 </span>
@@ -237,7 +237,7 @@ export const RouteEnrollment = () => {
                   display: "inline-flex",
                   alignItems: "center",
                   gap: "0.35rem",
-                  backgroundColor: "#2563eb",
+                  backgroundColor: "#c2410c",
                   color: "#ffffff",
                   padding: "0.35rem 0.75rem",
                   borderRadius: "0.375rem",
@@ -510,9 +510,9 @@ export const RouteEnrollment = () => {
                           alignItems: "center",
                           gap: "0.375rem",
                           padding: "0.45rem 0.75rem",
-                          backgroundColor: "#eff6ff",
-                          color: "#2563eb",
-                          border: "1px solid #bfdbfe",
+                          backgroundColor: "#fff7ed",
+                          color: "#c2410c",
+                          border: "1px solid #fed7aa",
                           borderRadius: "0.5rem",
                           fontSize: "0.75rem",
                           fontWeight: "700",
@@ -521,12 +521,12 @@ export const RouteEnrollment = () => {
                           transition: "all 0.15s ease",
                         }}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.backgroundColor = "#2563eb";
+                          e.currentTarget.style.backgroundColor = "#c2410c";
                           e.currentTarget.style.color = "#ffffff";
                         }}
                         onMouseLeave={(e) => {
-                          e.currentTarget.style.backgroundColor = "#eff6ff";
-                          e.currentTarget.style.color = "#2563eb";
+                          e.currentTarget.style.backgroundColor = "#fff7ed";
+                          e.currentTarget.style.color = "#c2410c";
                         }}
                       >
                         <ArrowRightLeft size={13} />
@@ -541,14 +541,14 @@ export const RouteEnrollment = () => {
                           alignItems: "center",
                           gap: "0.375rem",
                           padding: "0.5rem 0.875rem",
-                          backgroundColor: isFull ? "#94a3b8" : "#2563eb",
+                          backgroundColor: isFull ? "#a8a29e" : "#c2410c",
                           color: "#ffffff",
                           border: "none",
                           borderRadius: "0.5rem",
                           fontSize: "0.8125rem",
                           fontWeight: "700",
                           cursor: isFull ? "not-allowed" : "pointer",
-                          boxShadow: isFull ? "none" : "0 1px 2px rgba(37, 99, 235, 0.2)",
+                          boxShadow: isFull ? "none" : "0 2px 6px rgba(194, 65, 12, 0.2)",
                         }}
                       >
                         <span>{isFull ? "Route Full" : "Enroll Route"}</span>

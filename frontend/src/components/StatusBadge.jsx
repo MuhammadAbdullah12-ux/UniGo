@@ -10,9 +10,9 @@ import { CheckCircle2, Clock, XCircle, AlertCircle } from "lucide-react";
 const STATUS_CONFIG = {
   paid: {
     label: "Paid & Confirmed",
-    bg: "#ecfdf5",
-    text: "#065f46",
-    border: "#a7f3d0",
+    bg: "#f0fdf4",
+    text: "#15803d",
+    border: "#bbf7d0",
     icon: CheckCircle2,
   },
   pending: {
@@ -24,16 +24,16 @@ const STATUS_CONFIG = {
   },
   rejected: {
     label: "Challan Rejected",
-    bg: "#fef2f2",
-    text: "#991b1b",
-    border: "#fecaca",
+    bg: "#fff7ed",
+    text: "#c2410c",
+    border: "#fed7aa",
     icon: XCircle,
   },
   unpaid: {
     label: "Payment Due (Unpaid)",
-    bg: "#f3f4f6",
-    text: "#374151",
-    border: "#d1d5db",
+    bg: "#faf8f5",
+    text: "#57534e",
+    border: "#e7e5e4",
     icon: AlertCircle,
   },
 };

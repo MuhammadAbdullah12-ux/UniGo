@@ -148,10 +148,10 @@ export const StudentDashboard = () => {
         {/* Welcome Intro Header */}
         <div style={{ marginBottom: "2rem", display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
           <div>
-            <h2 style={{ margin: "0 0 0.375rem 0", fontSize: "1.75rem", fontWeight: "800", color: "#0f172a" }}>
+            <h2 style={{ margin: "0 0 0.375rem 0", fontSize: "1.625rem", fontWeight: "800", color: "#09090b", letterSpacing: "-0.02em" }}>
               Student Transport Portal
             </h2>
-            <p style={{ margin: 0, color: "#64748b", fontSize: "0.9375rem" }}>
+            <p style={{ margin: 0, color: "#71717a", fontSize: "0.875rem", lineHeight: "1.5" }}>
               Manage your semester commute, bus pass verification, and challan submissions.
             </p>
           </div>
@@ -162,13 +162,23 @@ export const StudentDashboard = () => {
               display: "flex",
               alignItems: "center",
               gap: "0.375rem",
-              padding: "0.5rem 0.75rem",
+              padding: "0.45rem 0.75rem",
               backgroundColor: "#ffffff",
-              color: "#475569",
-              border: "1px solid #cbd5e1",
+              color: "#27272a",
+              border: "1px solid #e4e4e7",
               borderRadius: "0.5rem",
               fontSize: "0.8125rem",
+              fontWeight: "600",
               cursor: "pointer",
+              transition: "all 0.15s ease",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = "#fafafa";
+              e.currentTarget.style.borderColor = "#d4d4d8";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = "#ffffff";
+              e.currentTarget.style.borderColor = "#e4e4e7";
             }}
           >
             <RefreshCw size={14} className={loading ? "spin" : ""} />
@@ -178,8 +188,8 @@ export const StudentDashboard = () => {
 
         {/* Loading State */}
         {loading && !fee && (
-          <div style={{ padding: "4rem 1rem", textAlign: "center", color: "#64748b" }}>
-            <Bus size={36} style={{ color: "#2563eb", marginBottom: "0.75rem" }} />
+          <div style={{ padding: "4rem 1rem", textAlign: "center", color: "#78716c" }}>
+            <Bus size={36} style={{ color: "#c2410c", marginBottom: "0.75rem" }} />
             <p style={{ margin: 0, fontWeight: "600" }}>Loading transport records...</p>
           </div>
         )}
@@ -191,11 +201,11 @@ export const StudentDashboard = () => {
           <div
             style={{
               backgroundColor: "#ffffff",
-              border: "1px solid #e2e8f0",
+              border: "1px solid #ebe5dc",
               borderRadius: "1rem",
               padding: "3.5rem 2rem",
               textAlign: "center",
-              boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.05)",
+              boxShadow: "0 2px 8px rgba(120, 80, 40, 0.03)",
             }}
           >
             <div
@@ -203,8 +213,8 @@ export const StudentDashboard = () => {
                 width: "64px",
                 height: "64px",
                 borderRadius: "50%",
-                backgroundColor: "#eff6ff",
-                color: "#2563eb",
+                backgroundColor: "#ffedd5",
+                color: "#c2410c",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -213,24 +223,24 @@ export const StudentDashboard = () => {
             >
               <Bus size={32} />
             </div>
-            <h3 style={{ margin: "0 0 0.5rem 0", fontSize: "1.375rem", fontWeight: "800", color: "#0f172a" }}>
+            <h3 style={{ margin: "0 0 0.5rem 0", fontSize: "1.375rem", fontWeight: "800", color: "#1c1917" }}>
               No Bus Route Registered for Fall 2026
             </h3>
-            <p style={{ margin: "0 auto 1.75rem auto", color: "#64748b", maxWidth: "480px", lineHeight: "1.5", fontSize: "0.9375rem" }}>
+            <p style={{ margin: "0 auto 1.75rem auto", color: "#78716c", maxWidth: "480px", lineHeight: "1.5", fontSize: "0.9375rem" }}>
               You are not currently enrolled in campus transport. Browse official FAST-NUCES bus routes (Chenab Garden, Nishatabad, Millat Town, Samundari Rd) to reserve your seat.
             </p>
             <button
               onClick={() => setRegisterModalOpen(true)}
               style={{
                 padding: "0.75rem 1.75rem",
-                backgroundColor: "#1e3a8a",
+                backgroundColor: "#c2410c",
                 color: "#ffffff",
                 border: "none",
                 borderRadius: "0.625rem",
                 fontSize: "0.9375rem",
                 fontWeight: "700",
                 cursor: "pointer",
-                boxShadow: "0 4px 6px -1px rgba(30, 58, 138, 0.3)",
+                boxShadow: "0 4px 6px -1px rgba(194, 65, 12, 0.3)",
               }}
             >
               Enroll in Campus Bus Route
@@ -243,25 +253,26 @@ export const StudentDashboard = () => {
         ===================================================================== */}
         {fee && (
           <>
-            {/* Prominent Red Rejection Alert Banner */}
+            {/* Prominent Warm Rejection Alert Banner */}
             {fee.status === "rejected" && (
               <div
                 style={{
-                  backgroundColor: "#fef2f2",
-                  border: "2px solid #ef4444",
+                  backgroundColor: "#fffaf5",
+                  border: "1px solid #fed7aa",
+                  borderLeft: "5px solid #ea580c",
                   borderRadius: "0.875rem",
                   padding: "1.25rem 1.5rem",
                   marginBottom: "2rem",
                   display: "flex",
                   alignItems: "flex-start",
                   gap: "1rem",
-                  boxShadow: "0 4px 12px rgba(239, 68, 68, 0.12)",
+                  boxShadow: "0 2px 8px rgba(234, 88, 12, 0.06)",
                 }}
               >
                 <div
                   style={{
-                    backgroundColor: "#fee2e2",
-                    color: "#b91c1c",
+                    backgroundColor: "#ffedd5",
+                    color: "#c2410c",
                     padding: "0.5rem",
                     borderRadius: "50%",
                     display: "flex",
@@ -273,20 +284,20 @@ export const StudentDashboard = () => {
                   <AlertTriangle size={24} />
                 </div>
                 <div style={{ flex: 1 }}>
-                  <h4 style={{ margin: "0 0 0.25rem 0", fontSize: "1.0625rem", fontWeight: "800", color: "#991b1b" }}>
+                  <h4 style={{ margin: "0 0 0.25rem 0", fontSize: "1.0625rem", fontWeight: "800", color: "#9a3412" }}>
                     Action Required: Your Fee Challan Was Rejected by Accounts
                   </h4>
-                  <p style={{ margin: "0 0 0.75rem 0", color: "#7f1d1d", fontSize: "0.875rem", lineHeight: "1.4" }}>
+                  <p style={{ margin: "0 0 0.75rem 0", color: "#78716c", fontSize: "0.875rem", lineHeight: "1.4" }}>
                     The Accounts Officer reviewed your submitted slip and marked it invalid with the following reason:
                   </p>
                   <div
                     style={{
                       backgroundColor: "#ffffff",
-                      border: "1px solid #fca5a5",
+                      border: "1px solid #fed7aa",
                       borderRadius: "0.5rem",
                       padding: "0.75rem 1rem",
                       fontStyle: "italic",
-                      color: "#991b1b",
+                      color: "#9a3412",
                       fontSize: "0.875rem",
                       marginBottom: "1rem",
                     }}
@@ -300,13 +311,14 @@ export const StudentDashboard = () => {
                       alignItems: "center",
                       gap: "0.5rem",
                       padding: "0.625rem 1.25rem",
-                      backgroundColor: "#b91c1c",
+                      backgroundColor: "#c2410c",
                       color: "#ffffff",
                       border: "none",
                       borderRadius: "0.5rem",
                       fontWeight: "700",
                       fontSize: "0.875rem",
                       cursor: "pointer",
+                      boxShadow: "0 2px 6px rgba(194, 65, 12, 0.2)",
                     }}
                   >
                     <UploadCloud size={16} />
@@ -323,58 +335,58 @@ export const StudentDashboard = () => {
                 style={{
                   backgroundColor: "#ffffff",
                   borderRadius: "1rem",
-                  border: "1px solid #e2e8f0",
-                  padding: "1.5rem",
-                  boxShadow: "0 1px 3px rgba(0, 0, 0, 0.05)",
+                  border: "1px solid #e7e2da",
+                  padding: "1.75rem",
+                  boxShadow: "0 2px 8px rgba(120, 80, 40, 0.03)",
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: "0.625rem", marginBottom: "1.25rem" }}>
-                  <div style={{ backgroundColor: "#eff6ff", color: "#2563eb", padding: "0.5rem", borderRadius: "0.5rem" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.625rem", marginBottom: "1.5rem" }}>
+                  <div style={{ backgroundColor: "#09090b", color: "#ea580c", padding: "0.5rem", borderRadius: "0.5rem" }}>
                     <Bus size={20} />
                   </div>
-                  <h3 style={{ margin: 0, fontSize: "1.125rem", fontWeight: "700", color: "#0f172a" }}>
+                  <h3 style={{ margin: 0, fontSize: "1.0625rem", fontWeight: "800", color: "#09090b", letterSpacing: "-0.01em" }}>
                     Enrolled Campus Route
                   </h3>
                 </div>
 
-                <div style={{ display: "flex", flexDirection: "column", gap: "0.875rem" }}>
-                  <div>
-                    <span style={{ fontSize: "0.75rem", color: "#64748b", fontWeight: "600", textTransform: "uppercase" }}>
-                      Official Route Name:
+                <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+                  <div style={{ borderBottom: "1px solid #f4f4f5", paddingBottom: "0.75rem" }}>
+                    <span style={{ fontSize: "0.6875rem", color: "#a1a1aa", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.05em", display: "block", marginBottom: "0.25rem" }}>
+                      OFFICIAL ROUTE NAME:
                     </span>
-                    <p style={{ margin: "0.125rem 0 0 0", fontSize: "1.0625rem", fontWeight: "700", color: "#1e3a8a" }}>
+                    <p style={{ margin: 0, fontSize: "1.0625rem", fontWeight: "800", color: "#09090b", letterSpacing: "-0.01em" }}>
                       {fee.route_name || "Assigned Bus Route"}
                     </p>
                   </div>
 
-                  <div>
-                    <span style={{ fontSize: "0.75rem", color: "#64748b", fontWeight: "600", textTransform: "uppercase" }}>
-                      Commute Category:
+                  <div style={{ borderBottom: "1px solid #f4f4f5", paddingBottom: "0.75rem" }}>
+                    <span style={{ fontSize: "0.6875rem", color: "#a1a1aa", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.05em", display: "block", marginBottom: "0.25rem" }}>
+                      COMMUTE CATEGORY:
                     </span>
-                    <p style={{ margin: "0.125rem 0 0 0", fontSize: "0.875rem", color: "#334155", fontWeight: "600" }}>
+                    <p style={{ margin: 0, fontSize: "0.875rem", color: "#27272a", fontWeight: "500" }}>
                       {fee.trip_type === "one_way" ? "One-Way Commute" : "Two-Way Full Semester Commute"}
                     </p>
                   </div>
 
-                  <div>
-                    <span style={{ fontSize: "0.75rem", color: "#64748b", fontWeight: "600", textTransform: "uppercase" }}>
-                      Academic Semester:
+                  <div style={{ borderBottom: "1px solid #f4f4f5", paddingBottom: "0.75rem" }}>
+                    <span style={{ fontSize: "0.6875rem", color: "#a1a1aa", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.05em", display: "block", marginBottom: "0.25rem" }}>
+                      ACADEMIC SEMESTER:
                     </span>
-                    <p style={{ margin: "0.125rem 0 0 0", fontSize: "0.875rem", color: "#334155" }}>
+                    <p style={{ margin: 0, fontSize: "0.875rem", color: "#27272a", fontWeight: "500" }}>
                       {fee.semester || "Fall 2026"}
                     </p>
                   </div>
 
                   <div
                     style={{
-                      marginTop: "0.5rem",
-                      padding: "0.75rem",
-                      backgroundColor: "#f8fafc",
-                      borderRadius: "0.5rem",
-                      border: "1px solid #e2e8f0",
+                      marginTop: "0.25rem",
+                      padding: "0.875rem 1rem",
+                      backgroundColor: "#fafafa",
+                      borderRadius: "0.625rem",
+                      border: "1px solid #f4f4f5",
                       fontSize: "0.75rem",
-                      color: "#475569",
-                      lineHeight: "1.4",
+                      color: "#52525b",
+                      lineHeight: "1.5",
                     }}
                   >
                     🕒 <strong>Campus Departure Timing:</strong> Regular departures leave campus at 4:30 PM. Special Friday and examination departures leave at 2:00 PM.
@@ -382,15 +394,15 @@ export const StudentDashboard = () => {
 
                   <div
                     style={{
-                      marginTop: "0.875rem",
-                      paddingTop: "0.875rem",
-                      borderTop: "1px solid #f1f5f9",
+                      marginTop: "0.5rem",
+                      paddingTop: "0.75rem",
+                      borderTop: "1px solid #f4f4f5",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "space-between",
                     }}
                   >
-                    <span style={{ fontSize: "0.8125rem", color: "#64748b" }}>Need to switch routes?</span>
+                    <span style={{ fontSize: "0.8125rem", color: "#71717a" }}>Need to switch routes?</span>
                     <Link
                       to="/student/change-route"
                       style={{
@@ -399,7 +411,7 @@ export const StudentDashboard = () => {
                         gap: "0.3rem",
                         fontSize: "0.8125rem",
                         fontWeight: "700",
-                        color: "#2563eb",
+                        color: "#ea580c",
                         textDecoration: "none",
                       }}
                     >
@@ -415,41 +427,41 @@ export const StudentDashboard = () => {
                 style={{
                   backgroundColor: "#ffffff",
                   borderRadius: "1rem",
-                  border: "1px solid #e2e8f0",
-                  padding: "1.5rem",
-                  boxShadow: "0 1px 3px rgba(0, 0, 0, 0.05)",
+                  border: "1px solid #e7e2da",
+                  padding: "1.75rem",
+                  boxShadow: "0 2px 8px rgba(120, 80, 40, 0.03)",
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "space-between",
                 }}
               >
                 <div>
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1.25rem" }}>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1.5rem" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
-                      <div style={{ backgroundColor: "#ecfdf5", color: "#059669", padding: "0.5rem", borderRadius: "0.5rem" }}>
+                      <div style={{ backgroundColor: "#f0fdf4", color: "#15803d", padding: "0.5rem", borderRadius: "0.5rem" }}>
                         <CreditCard size={20} />
                       </div>
-                      <h3 style={{ margin: 0, fontSize: "1.125rem", fontWeight: "700", color: "#0f172a" }}>
+                      <h3 style={{ margin: 0, fontSize: "1.0625rem", fontWeight: "800", color: "#09090b", letterSpacing: "-0.01em" }}>
                         Transport Fee Voucher
                       </h3>
                     </div>
                     <StatusBadge status={fee.status} />
                   </div>
 
-                  <div style={{ marginBottom: "1.25rem" }}>
-                    <span style={{ fontSize: "0.75rem", color: "#64748b", fontWeight: "600", textTransform: "uppercase" }}>
-                      Total Payable Amount:
+                  <div style={{ marginBottom: "1.5rem" }}>
+                    <span style={{ fontSize: "0.6875rem", color: "#a1a1aa", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.05em", display: "block", marginBottom: "0.25rem" }}>
+                      TOTAL PAYABLE AMOUNT:
                     </span>
-                    <p style={{ margin: "0.125rem 0 0 0", fontSize: "1.875rem", fontWeight: "800", color: "#0f172a" }}>
+                    <p style={{ margin: 0, fontSize: "1.875rem", fontWeight: "800", color: "#09090b", letterSpacing: "-0.02em" }}>
                       Rs. {Number(fee.amount).toLocaleString()}
                     </p>
                   </div>
 
-                  <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.8125rem", color: "#64748b", marginBottom: "1.5rem" }}>
-                    <Calendar size={15} />
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.8125rem", color: "#71717a", marginBottom: "1.5rem" }}>
+                    <Calendar size={15} style={{ color: "#a1a1aa" }} />
                     <span>
                       Payment Due Date:{" "}
-                      <strong>
+                      <strong style={{ color: "#09090b" }}>
                         {fee.due_date ? new Date(fee.due_date).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" }) : "14 Days from Enrollment"}
                       </strong>
                     </span>
@@ -464,7 +476,7 @@ export const StudentDashboard = () => {
                       style={{
                         width: "100%",
                         padding: "0.75rem",
-                        backgroundColor: "#1e3a8a",
+                        backgroundColor: "#c2410c",
                         color: "#ffffff",
                         border: "none",
                         borderRadius: "0.5rem",
@@ -475,7 +487,11 @@ export const StudentDashboard = () => {
                         alignItems: "center",
                         justifyContent: "center",
                         gap: "0.5rem",
+                        boxShadow: "0 2px 6px rgba(194, 65, 12, 0.25)",
+                        transition: "background 0.15s ease",
                       }}
+                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#9a3412")}
+                      onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#c2410c")}
                     >
                       <UploadCloud size={16} />
                       <span>Upload Paid Bank Challan</span>
@@ -486,7 +502,7 @@ export const StudentDashboard = () => {
                     <div
                       style={{
                         backgroundColor: "#fffbeb",
-                        border: "1px solid #fef3c7",
+                        border: "1px solid #fed7aa",
                         padding: "0.875rem",
                         borderRadius: "0.5rem",
                         textAlign: "center",
@@ -500,7 +516,7 @@ export const StudentDashboard = () => {
                         style={{
                           background: "transparent",
                           border: "none",
-                          color: "#2563eb",
+                          color: "#c2410c",
                           fontSize: "0.75rem",
                           fontWeight: "700",
                           cursor: "pointer",
@@ -518,14 +534,14 @@ export const StudentDashboard = () => {
                   {fee.status === "paid" && (
                     <div
                       style={{
-                        backgroundColor: "#ecfdf5",
-                        border: "1px solid #a7f3d0",
+                        backgroundColor: "#f0fdf4",
+                        border: "1px solid #bbf7d0",
                         padding: "0.875rem",
                         borderRadius: "0.5rem",
                         textAlign: "center",
                       }}
                     >
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.375rem", color: "#065f46", fontWeight: "700", fontSize: "0.875rem" }}>
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.375rem", color: "#15803d", fontWeight: "700", fontSize: "0.875rem" }}>
                         <ShieldCheck size={18} />
                         <span>Seat Confirmed • Pass Active</span>
                       </div>
@@ -535,7 +551,7 @@ export const StudentDashboard = () => {
                           marginTop: "0.5rem",
                           background: "transparent",
                           border: "none",
-                          color: "#059669",
+                          color: "#15803d",
                           fontSize: "0.75rem",
                           fontWeight: "700",
                           cursor: "pointer",
@@ -556,7 +572,7 @@ export const StudentDashboard = () => {
                       style={{
                         width: "100%",
                         padding: "0.75rem",
-                        backgroundColor: "#dc2626",
+                        backgroundColor: "#c2410c",
                         color: "#ffffff",
                         border: "none",
                         borderRadius: "0.5rem",
@@ -567,7 +583,11 @@ export const StudentDashboard = () => {
                         alignItems: "center",
                         justifyContent: "center",
                         gap: "0.5rem",
+                        boxShadow: "0 2px 6px rgba(194, 65, 12, 0.25)",
+                        transition: "background 0.15s ease",
                       }}
+                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#9a3412")}
+                      onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#c2410c")}
                     >
                       <UploadCloud size={16} />
                       <span>Re-Upload Bank Challan</span>
@@ -640,21 +660,21 @@ export const StudentDashboard = () => {
             <div
               style={{
                 padding: "0.875rem 1.5rem",
-                backgroundColor: "#1e3a8a",
+                backgroundColor: "#292524",
                 color: "#ffffff",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
-                borderBottom: "1px solid #1e40af",
+                borderBottom: "1px solid #44403c",
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
-                <FileText size={20} />
+                <FileText size={20} style={{ color: "#ea580c" }} />
                 <div>
                   <h3 style={{ margin: 0, fontSize: "1.0625rem", fontWeight: "700" }}>
                     Uploaded Challan Slip Preview
                   </h3>
-                  <span style={{ fontSize: "0.75rem", color: "#93c5fd" }}>
+                  <span style={{ fontSize: "0.75rem", color: "#d6d3d1" }}>
                     {fee?.route_name} • Rs. {Number(fee?.amount || 0).toLocaleString()}
                   </span>
                 </div>

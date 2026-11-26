@@ -417,15 +417,15 @@ export const AdminRegistrations = () => {
         {/* =====================================================================
             Tab Switcher: Enrolled Passengers vs Route Change Requests
         ===================================================================== */}
-        <div style={{ display: "flex", gap: "0.5rem", marginBottom: "1.25rem", borderBottom: "2px solid #e2e8f0" }}>
+        <div style={{ display: "flex", gap: "0.5rem", marginBottom: "1.25rem", borderBottom: "2px solid #ebe5dc" }}>
           <button
             onClick={() => setActiveTab("passengers")}
             style={{
               padding: "0.75rem 1.25rem",
               fontSize: "0.9375rem",
               fontWeight: "700",
-              color: activeTab === "passengers" ? "#1e3a8a" : "#64748b",
-              borderBottom: activeTab === "passengers" ? "3px solid #2563eb" : "3px solid transparent",
+              color: activeTab === "passengers" ? "#c2410c" : "#78716c",
+              borderBottom: activeTab === "passengers" ? "3px solid #c2410c" : "3px solid transparent",
               background: "none",
               borderTop: "none",
               borderLeft: "none",
@@ -444,8 +444,8 @@ export const AdminRegistrations = () => {
                 fontSize: "0.75rem",
                 padding: "0.15rem 0.5rem",
                 borderRadius: "9999px",
-                backgroundColor: activeTab === "passengers" ? "#eff6ff" : "#f1f5f9",
-                color: activeTab === "passengers" ? "#2563eb" : "#64748b",
+                backgroundColor: activeTab === "passengers" ? "#ffedd5" : "#f5f0e8",
+                color: activeTab === "passengers" ? "#c2410c" : "#78716c",
               }}
             >
               {registrations.length}
@@ -458,8 +458,8 @@ export const AdminRegistrations = () => {
               padding: "0.75rem 1.25rem",
               fontSize: "0.9375rem",
               fontWeight: "700",
-              color: activeTab === "requests" ? "#1e3a8a" : "#64748b",
-              borderBottom: activeTab === "requests" ? "3px solid #2563eb" : "3px solid transparent",
+              color: activeTab === "requests" ? "#c2410c" : "#78716c",
+              borderBottom: activeTab === "requests" ? "3px solid #c2410c" : "3px solid transparent",
               background: "none",
               borderTop: "none",
               borderLeft: "none",
@@ -492,8 +492,8 @@ export const AdminRegistrations = () => {
                   fontSize: "0.75rem",
                   padding: "0.15rem 0.5rem",
                   borderRadius: "9999px",
-                  backgroundColor: "#f1f5f9",
-                  color: "#64748b",
+                  backgroundColor: "#f5f0e8",
+                  color: "#78716c",
                 }}
               >
                 {changeRequests.length}

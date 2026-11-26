@@ -1,16 +1,16 @@
-/* Modern CSS Reset & Base Styling for UniGo Web App */
+/* Modern CSS Reset & Warm Lighter Tone Theme for UniGo Web App */
 :root {
-  --primary: #1e3a8a;       /* Deep University Blue */
-  --primary-hover: #172554;
-  --secondary: #0284c7;     /* Sky Blue */
-  --success: #16a34a;       /* Green for Paid/Approved */
-  --warning: #d97706;       /* Amber for Pending */
-  --danger: #dc2626;        /* Red for Rejected */
-  --bg-main: #f8fafc;       /* Light Gray/Slate Background */
+  --primary: #c2410c;       /* Warm Terracotta / Burnt Sienna */
+  --primary-hover: #9a3412;
+  --secondary: #d97706;     /* Warm Golden Amber */
+  --success: #15803d;       /* Warm Forest Sage */
+  --warning: #b45309;       /* Warm Ochre */
+  --danger: #dc2626;        /* Warm Coral Red */
+  --bg-main: #faf7f2;       /* Warm Soft Linen/Cream Background */
   --card-bg: #ffffff;
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --border: #e2e8f0;
+  --text-main: #292524;     /* Warm Stone Charcoal Text */
+  --text-muted: #78716c;    /* Warm Stone Gray */
+  --border: #ede8e1;        /* Warm Soft Border */
 }
 
 * {
@@ -20,7 +20,7 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   background-color: var(--bg-main);
   color: var(--text-main);
   line-height: 1.5;
@@ -40,3 +40,4 @@ button {
   cursor: pointer;
   font-family: inherit;
 }
+

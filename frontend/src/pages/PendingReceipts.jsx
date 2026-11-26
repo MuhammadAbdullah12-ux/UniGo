@@ -177,13 +177,13 @@ export const PendingReceipts = () => {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "1.5rem" }}>
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.25rem" }}>
-              <h2 style={{ margin: 0, fontSize: "1.75rem", fontWeight: "800", color: "#0f172a" }}>
+              <h2 style={{ margin: 0, fontSize: "1.75rem", fontWeight: "800", color: "#1c1917" }}>
                 Pending Receipts Queue
               </h2>
               <span
                 style={{
-                  backgroundColor: "#fef3c7",
-                  color: "#92400e",
+                  backgroundColor: "#ffedd5",
+                  color: "#9a3412",
                   padding: "0.25rem 0.625rem",
                   borderRadius: "9999px",
                   fontSize: "0.75rem",
@@ -193,7 +193,7 @@ export const PendingReceipts = () => {
                 {receipts.length} Waiting
               </span>
             </div>
-            <p style={{ margin: 0, color: "#64748b", fontSize: "0.9375rem" }}>
+            <p style={{ margin: 0, color: "#78716c", fontSize: "0.9375rem" }}>
               Review all incoming bank challans, inspect stamps on the PDF canvas, and issue transport passes.
             </p>
           </div>
@@ -206,8 +206,8 @@ export const PendingReceipts = () => {
               gap: "0.375rem",
               padding: "0.5rem 0.875rem",
               backgroundColor: "#ffffff",
-              color: "#475569",
-              border: "1px solid #cbd5e1",
+              color: "#57534e",
+              border: "1px solid #ebe5dc",
               borderRadius: "0.5rem",
               fontSize: "0.8125rem",
               cursor: "pointer",
@@ -353,15 +353,15 @@ export const PendingReceipts = () => {
                 display: "flex",
                 flexDirection: "column",
                 overflow: "hidden",
-                border: "1px solid #cbd5e1",
+                border: "1px solid #ebe5dc",
               }}
             >
-              <div style={{ padding: "0.875rem 1.5rem", backgroundColor: "#1e3a8a", color: "#ffffff", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <div style={{ padding: "0.875rem 1.5rem", backgroundColor: "#292524", color: "#ffffff", display: "flex", alignItems: "center", justifyContent: "space-between", borderBottom: "1px solid #44403c" }}>
                 <div>
                   <h3 style={{ margin: 0, fontSize: "1.0625rem", fontWeight: "800" }}>
                     Challan Verification: {previewReceipt?.student_name}
                   </h3>
-                  <span style={{ fontSize: "0.75rem", color: "#93c5fd" }}>
+                  <span style={{ fontSize: "0.75rem", color: "#d6d3d1" }}>
                     {previewReceipt?.student_reg_no} • {previewReceipt?.route_name} • Rs. {previewReceipt?.amount}
                   </span>
                 </div>

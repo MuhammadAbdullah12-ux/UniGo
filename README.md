@@ -1,5 +1,19 @@
 # UniGo — Automated Campus Transport & Fee Verification System
 
+<div align="center">
+
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.14-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white)
+![JWT Auth](https://img.shields.io/badge/Auth-JWT%20%26%20Bcrypt-orange.svg?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![Tests](https://img.shields.io/badge/Tests-10%2F10%20Passed-brightgreen.svg?style=for-the-badge&logo=pytest&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)
+
+</div>
+
 **UniGo** is an enterprise-grade campus transit operations and student fee reconciliation platform engineered for higher education institutions (modeled on FAST-NUCES Chiniot-Faisalabad Campus operations). 
 
 The platform digitizes and unifies transport registration, context-aware semester billing, bank challan verification, and vehicle fleet management across three dedicated role-based portals: **Student Commuter**, **Accounts Officer**, and **Transport Administrator**.
@@ -39,7 +53,8 @@ UniGo is structured as a decoupled client-server architecture enforcing strict R
 ## 🚀 Key Features by User Role
 
 ### 🎓 1. Student Commuter Portal (`/student`)
-* **Route Enrollment with Live Seat Availability:** Browse university bus routes with real-time seat tracking (e.g. `"Faisalabad Route – 12 seats left"`). Routes at maximum capacity are automatically disabled to prevent overbooking.
+* **Route Enrollment with Live Seat Availability (`/student/routes`):** Browse university bus routes with real-time seat tracking (e.g. `"Faisalabad Route – 12 seats left"`). Routes at maximum capacity are automatically disabled to prevent overbooking.
+* **Strict Single-Route Policy & Route Transfer Request (`/student/change-route`):** Enforces university policy restricting students to exactly 1 bus route. Students can submit official route transfer requests specifying destination route and justification, track review progress in real-time, or cancel pending requests.
 * **Context-Aware Billing Engine:** 
   * *Day Scholars:* Enforced full-semester two-way commute policy (Rs. 36,000).
   * *Hostelites:* Weekend home-commute ticketing options (Rs. 500 one-way / Rs. 1,000 two-way).
@@ -60,6 +75,7 @@ UniGo is structured as a decoupled client-server architecture enforcing strict R
   * *Approve:* Updates receipt to `approved`, transitions fee to `paid`, confirms student seat, and dispatches an automated notification.
   * *Reject:* Requires a mandatory written reason (or pre-set templates such as *"Wrong amount deposited"*, *"Unreadable scan"*), transitions fee to `rejected`, and flags student for correction.
 * **Receipts Audit Ledger (`/accounts/history`):** Complete historical ledger featuring 400ms debounced student search, status filter tabs, and 10-row pagination.
+* **Student Transport Ledger (`/accounts/students`):** Master directory of all student commuter dossiers with financial overview KPIs (Total Active Commuters, Paid Passes, In-Review Challans, Unpaid Students), multi-criteria filtering, and direct links to financial audit timelines.
 * **Student Financial Dossier (`/accounts/students/:id`):** Deep-dive profile displaying full student details and a chronological audit milestone timeline tracking every submission, rejection, and approval.
 
 ---
@@ -67,6 +83,8 @@ UniGo is structured as a decoupled client-server architecture enforcing strict R
 ### 🚌 3. Transport Administrator Portal (`/admin`)
 * **Campus Fleet Operations Dashboard:** Top executive KPI cards monitoring Active Campus Routes, Total Fleet Capacity, Enrolled Student Count, and Overall Fleet Occupancy Percentage.
 * **Fleet Route Management:** Table of university routes displaying pickup stops, semester fares, and live seat occupancy progress bars.
+* **Passenger Directory & Route Transfer Authorization (`/admin/registrations`):** Master roster of enrolled passengers across all 15 routes with student categorization, direct route re-assignment, and a dedicated **"Route Change Requests"** tab with 1-click Approve / Decline controls and admin notes.
+* **Campus Departure Schedules & Friday Timetable (`/admin/schedules`):** Official departure monitor tracking Regular 4:30 PM shifts, early Friday 2:00 PM departures, examination shift slots, and Bus Terminal Bay allocations (Bays 1–15).
 * **One-Click Active/Inactive Toggles:** Toggle route operational status instantly via backend API without reloading.
 * **Route Editor with Capacity Guard:** Modal form allowing modifications to route names, stops, and fees, with a safety guard that prohibits reducing total capacity below the count of already enrolled students.
 * **Passenger Rosters per Route (`/routes/:id/students`):** Interactive modal showing all registered commuters for any bus route with student category (*Day Scholar / Hostelite*), commute type (*One-way / Two-way*), and live fee status badge.

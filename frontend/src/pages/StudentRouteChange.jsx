@@ -156,8 +156,8 @@ export const StudentRouteChange = () => {
             <div style={{ display: "flex", alignItems: "center", gap: "0.625rem", marginBottom: "0.375rem" }}>
               <div
                 style={{
-                  backgroundColor: "#eff6ff",
-                  color: "#2563eb",
+                  backgroundColor: "#ffedd5",
+                  color: "#ea580c",
                   padding: "0.5rem",
                   borderRadius: "0.5rem",
                   display: "flex",
@@ -167,11 +167,11 @@ export const StudentRouteChange = () => {
               >
                 <ArrowRightLeft size={22} />
               </div>
-              <h2 style={{ margin: 0, fontSize: "1.75rem", fontWeight: "800", color: "#0f172a" }}>
+              <h2 style={{ margin: 0, fontSize: "1.75rem", fontWeight: "800", color: "#1c1917" }}>
                 Route Change Request
               </h2>
             </div>
-            <p style={{ margin: 0, color: "#64748b", fontSize: "0.9375rem" }}>
+            <p style={{ margin: 0, color: "#78716c", fontSize: "0.9375rem" }}>
               Submit an official request to switch your registered campus bus route for Transport Admin authorization.
             </p>
           </div>
@@ -185,9 +185,9 @@ export const StudentRouteChange = () => {
               gap: "0.5rem",
               padding: "0.625rem 1rem",
               backgroundColor: "#ffffff",
-              border: "1px solid #cbd5e1",
+              border: "1px solid #ebe5dc",
               borderRadius: "0.5rem",
-              color: "#334155",
+              color: "#57534e",
               fontSize: "0.875rem",
               fontWeight: "600",
               cursor: refreshing ? "not-allowed" : "pointer",
@@ -206,10 +206,10 @@ export const StudentRouteChange = () => {
             style={{
               backgroundColor: "#ffffff",
               borderRadius: "1rem",
-              border: "1px solid #e2e8f0",
+              border: "1px solid #ebe5dc",
               padding: "3rem 2rem",
               textAlign: "center",
-              boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
+              boxShadow: "0 2px 8px rgba(120, 80, 40, 0.03)",
             }}
           >
             <div
@@ -227,10 +227,10 @@ export const StudentRouteChange = () => {
             >
               <AlertCircle size={28} />
             </div>
-            <h3 style={{ margin: "0 0 0.5rem 0", fontSize: "1.25rem", fontWeight: "800", color: "#0f172a" }}>
+            <h3 style={{ margin: "0 0 0.5rem 0", fontSize: "1.25rem", fontWeight: "800", color: "#1c1917" }}>
               No Active Bus Enrollment Found
             </h3>
-            <p style={{ margin: "0 auto 1.5rem auto", color: "#64748b", maxWidth: "440px", fontSize: "0.9375rem" }}>
+            <p style={{ margin: "0 auto 1.5rem auto", color: "#78716c", maxWidth: "440px", fontSize: "0.9375rem" }}>
               You must be registered in a campus bus route before you can request a transfer. Browse our routes to pick your initial route.
             </p>
             <Link
@@ -240,12 +240,13 @@ export const StudentRouteChange = () => {
                 alignItems: "center",
                 gap: "0.5rem",
                 padding: "0.75rem 1.5rem",
-                backgroundColor: "#1e3a8a",
+                backgroundColor: "#c2410c",
                 color: "#ffffff",
                 textDecoration: "none",
                 borderRadius: "0.5rem",
                 fontWeight: "700",
                 fontSize: "0.875rem",
+                boxShadow: "0 2px 6px rgba(194, 65, 12, 0.25)",
               }}
             >
               <Bus size={18} />
@@ -273,13 +274,13 @@ export const StudentRouteChange = () => {
                 style={{
                   backgroundColor: "#ffffff",
                   borderRadius: "0.875rem",
-                  border: "1px solid #e2e8f0",
+                  border: "1px solid #ebe5dc",
                   padding: "1.25rem 1.5rem",
-                  boxShadow: "0 1px 2px rgba(0,0,0,0.04)",
+                  boxShadow: "0 2px 8px rgba(120, 80, 40, 0.03)",
                 }}
               >
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "0.75rem" }}>
-                  <span style={{ fontSize: "0.75rem", fontWeight: "700", color: "#64748b", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: "0.75rem", fontWeight: "700", color: "#78716c", textTransform: "uppercase" }}>
                     Your Current Bus Route
                   </span>
                   <span
@@ -288,8 +289,8 @@ export const StudentRouteChange = () => {
                       alignItems: "center",
                       gap: "0.25rem",
                       padding: "0.2rem 0.625rem",
-                      backgroundColor: "#ecfdf5",
-                      color: "#059669",
+                      backgroundColor: "#f0fdf4",
+                      color: "#15803d",
                       borderRadius: "9999px",
                       fontSize: "0.75rem",
                       fontWeight: "700",
@@ -299,10 +300,10 @@ export const StudentRouteChange = () => {
                     <span>Active Pass</span>
                   </span>
                 </div>
-                <h3 style={{ margin: "0 0 0.25rem 0", fontSize: "1.25rem", fontWeight: "800", color: "#1e3a8a" }}>
+                <h3 style={{ margin: "0 0 0.25rem 0", fontSize: "1.25rem", fontWeight: "800", color: "#9a3412" }}>
                   {fee.route_name || "Assigned Bus Route"}
                 </h3>
-                <p style={{ margin: 0, fontSize: "0.875rem", color: "#475569" }}>
+                <p style={{ margin: 0, fontSize: "0.875rem", color: "#57534e" }}>
                   {fee.trip_type === "one_way" ? "One-Way Commute" : "Two-Way Full Semester Commute"} • {fee.semester || "Fall 2026"}
                 </p>
               </div>
@@ -310,23 +311,23 @@ export const StudentRouteChange = () => {
               {/* Policy Bounding Notice Card */}
               <div
                 style={{
-                  backgroundColor: "#f8fafc",
+                  backgroundColor: "#faf8f5",
                   borderRadius: "0.875rem",
-                  border: "1px solid #e2e8f0",
+                  border: "1px solid #ebe5dc",
                   padding: "1.25rem 1.5rem",
                   display: "flex",
                   gap: "0.875rem",
                   alignItems: "flex-start",
                 }}
               >
-                <div style={{ color: "#2563eb", marginTop: "0.125rem" }}>
+                <div style={{ color: "#ea580c", marginTop: "0.125rem" }}>
                   <Info size={20} />
                 </div>
                 <div>
-                  <h4 style={{ margin: "0 0 0.25rem 0", fontSize: "0.875rem", fontWeight: "700", color: "#0f172a" }}>
+                  <h4 style={{ margin: "0 0 0.25rem 0", fontSize: "0.875rem", fontWeight: "700", color: "#1c1917" }}>
                     Single-Route Enrollment Policy
                   </h4>
-                  <p style={{ margin: 0, fontSize: "0.8125rem", color: "#64748b", lineHeight: "1.4" }}>
+                  <p style={{ margin: 0, fontSize: "0.8125rem", color: "#78716c", lineHeight: "1.4" }}>
                     FAST-NUCES strictly restricts students to one bus seat at a time. Once submitted, your transfer request is routed to the Transport Office for seat capacity verification.
                   </p>
                 </div>
@@ -340,11 +341,12 @@ export const StudentRouteChange = () => {
               <div
                 style={{
                   backgroundColor: "#fffbeb",
-                  border: "2px solid #f59e0b",
+                  border: "1px solid #fde68a",
+                  borderLeft: "5px solid #d97706",
                   borderRadius: "1rem",
                   padding: "1.5rem",
                   marginBottom: "2rem",
-                  boxShadow: "0 4px 12px rgba(245, 158, 11, 0.12)",
+                  boxShadow: "0 2px 8px rgba(217, 119, 6, 0.08)",
                 }}
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem", flexWrap: "wrap" }}>
@@ -396,7 +398,7 @@ export const StudentRouteChange = () => {
                     style={{
                       padding: "0.5rem 1rem",
                       backgroundColor: "#ffffff",
-                      border: "1px solid #f59e0b",
+                      border: "1px solid #fde68a",
                       borderRadius: "0.5rem",
                       color: "#b45309",
                       fontSize: "0.8125rem",
@@ -418,17 +420,17 @@ export const StudentRouteChange = () => {
                 style={{
                   backgroundColor: "#ffffff",
                   borderRadius: "1rem",
-                  border: "1px solid #e2e8f0",
+                  border: "1px solid #ebe5dc",
                   padding: "1.75rem",
                   marginBottom: "2.5rem",
-                  boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
+                  boxShadow: "0 2px 8px rgba(120, 80, 40, 0.03)",
                 }}
               >
                 <div style={{ marginBottom: "1.5rem" }}>
-                  <h3 style={{ margin: "0 0 0.375rem 0", fontSize: "1.25rem", fontWeight: "800", color: "#0f172a" }}>
+                  <h3 style={{ margin: "0 0 0.375rem 0", fontSize: "1.25rem", fontWeight: "800", color: "#1c1917" }}>
                     Request Route Transfer
                   </h3>
-                  <p style={{ margin: 0, color: "#64748b", fontSize: "0.875rem" }}>
+                  <p style={{ margin: 0, color: "#78716c", fontSize: "0.875rem" }}>
                     Select your desired destination route and state your reason for relocating or switching.
                   </p>
                 </div>
@@ -437,10 +439,10 @@ export const StudentRouteChange = () => {
                   <div
                     style={{
                       padding: "0.875rem 1rem",
-                      backgroundColor: "#fef2f2",
-                      border: "1px solid #fecaca",
+                      backgroundColor: "#fff7ed",
+                      border: "1px solid #fed7aa",
                       borderRadius: "0.5rem",
-                      color: "#b91c1c",
+                      color: "#c2410c",
                       fontSize: "0.875rem",
                       marginBottom: "1.25rem",
                     }}
@@ -453,10 +455,10 @@ export const StudentRouteChange = () => {
                   <div
                     style={{
                       padding: "0.875rem 1rem",
-                      backgroundColor: "#ecfdf5",
-                      border: "1px solid #a7f3d0",
+                      backgroundColor: "#f0fdf4",
+                      border: "1px solid #bbf7d0",
                       borderRadius: "0.5rem",
-                      color: "#047857",
+                      color: "#15803d",
                       fontSize: "0.875rem",
                       marginBottom: "1.25rem",
                     }}
@@ -470,7 +472,7 @@ export const StudentRouteChange = () => {
                   <div style={{ marginBottom: "1.25rem" }}>
                     <label
                       htmlFor="target-route-select"
-                      style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.875rem", fontWeight: "700", color: "#334155" }}
+                      style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.875rem", fontWeight: "700", color: "#292524" }}
                     >
                       Desired Bus Route *
                     </label>
@@ -482,11 +484,11 @@ export const StudentRouteChange = () => {
                       style={{
                         width: "100%",
                         padding: "0.75rem 1rem",
-                        backgroundColor: "#f8fafc",
-                        border: "1px solid #cbd5e1",
+                        backgroundColor: "#faf8f5",
+                        border: "1px solid #ebe5dc",
                         borderRadius: "0.5rem",
                         fontSize: "0.9375rem",
-                        color: "#0f172a",
+                        color: "#1c1917",
                         outline: "none",
                       }}
                     >
@@ -506,25 +508,25 @@ export const StudentRouteChange = () => {
                   {selectedRouteObj && (
                     <div
                       style={{
-                        backgroundColor: "#f1f5f9",
+                        backgroundColor: "#faf8f5",
                         borderRadius: "0.75rem",
                         padding: "1rem 1.25rem",
                         marginBottom: "1.25rem",
-                        border: "1px solid #e2e8f0",
+                        border: "1px solid #ebe5dc",
                       }}
                     >
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.5rem" }}>
-                        <span style={{ fontSize: "0.9375rem", fontWeight: "700", color: "#1e3a8a" }}>
+                        <span style={{ fontSize: "0.9375rem", fontWeight: "700", color: "#9a3412" }}>
                           {selectedRouteObj.name}
                         </span>
-                        <span style={{ fontSize: "0.8125rem", fontWeight: "600", color: "#047857" }}>
+                        <span style={{ fontSize: "0.8125rem", fontWeight: "600", color: "#15803d" }}>
                           Rs. {Number(selectedRouteObj.fee_amount).toLocaleString()} / semester
                         </span>
                       </div>
-                      <div style={{ fontSize: "0.8125rem", color: "#475569", lineHeight: "1.4" }}>
+                      <div style={{ fontSize: "0.8125rem", color: "#57534e", lineHeight: "1.4" }}>
                         <strong>Stops:</strong> {selectedRouteObj.pickup_points || "Standard campus stops"}
                       </div>
-                      <div style={{ fontSize: "0.8125rem", color: "#475569", marginTop: "0.25rem" }}>
+                      <div style={{ fontSize: "0.8125rem", color: "#57534e", marginTop: "0.25rem" }}>
                         <strong>Seat Availability:</strong> {selectedRouteObj.seats_total - (selectedRouteObj.seats_taken || 0)} / {selectedRouteObj.seats_total} seats remaining
                       </div>
                     </div>
@@ -534,7 +536,7 @@ export const StudentRouteChange = () => {
                   <div style={{ marginBottom: "1.5rem" }}>
                     <label
                       htmlFor="reason-input"
-                      style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.875rem", fontWeight: "700", color: "#334155" }}
+                      style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.875rem", fontWeight: "700", color: "#292524" }}
                     >
                       Reason for Route Change *
                     </label>
@@ -548,17 +550,17 @@ export const StudentRouteChange = () => {
                       style={{
                         width: "100%",
                         padding: "0.75rem 1rem",
-                        backgroundColor: "#f8fafc",
-                        border: "1px solid #cbd5e1",
+                        backgroundColor: "#faf8f5",
+                        border: "1px solid #ebe5dc",
                         borderRadius: "0.5rem",
                         fontSize: "0.9375rem",
-                        color: "#0f172a",
+                        color: "#1c1917",
                         outline: "none",
                         fontFamily: "inherit",
                         resize: "vertical",
                       }}
                     />
-                    <span style={{ fontSize: "0.75rem", color: "#94a3b8" }}>
+                    <span style={{ fontSize: "0.75rem", color: "#a8a29e" }}>
                       Clear, valid reasons help Transport Administration expedite approvals.
                     </span>
                   </div>
@@ -572,14 +574,14 @@ export const StudentRouteChange = () => {
                       alignItems: "center",
                       gap: "0.5rem",
                       padding: "0.75rem 1.75rem",
-                      backgroundColor: "#1e3a8a",
+                      backgroundColor: "#c2410c",
                       color: "#ffffff",
                       border: "none",
                       borderRadius: "0.5rem",
                       fontSize: "0.9375rem",
                       fontWeight: "700",
                       cursor: submitting ? "not-allowed" : "pointer",
-                      boxShadow: "0 4px 6px -1px rgba(30, 58, 138, 0.25)",
+                      boxShadow: "0 2px 6px rgba(194, 65, 12, 0.25)",
                     }}
                   >
                     <Send size={16} />
@@ -596,29 +598,29 @@ export const StudentRouteChange = () => {
               style={{
                 backgroundColor: "#ffffff",
                 borderRadius: "1rem",
-                border: "1px solid #e2e8f0",
+                border: "1px solid #ebe5dc",
                 padding: "1.75rem",
-                boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
+                boxShadow: "0 2px 8px rgba(120, 80, 40, 0.03)",
               }}
             >
               <div style={{ marginBottom: "1.25rem" }}>
-                <h3 style={{ margin: "0 0 0.25rem 0", fontSize: "1.125rem", fontWeight: "700", color: "#0f172a" }}>
+                <h3 style={{ margin: "0 0 0.25rem 0", fontSize: "1.125rem", fontWeight: "700", color: "#1c1917" }}>
                   Your Route Change History
                 </h3>
-                <p style={{ margin: 0, color: "#64748b", fontSize: "0.8125rem" }}>
+                <p style={{ margin: 0, color: "#78716c", fontSize: "0.8125rem" }}>
                   Audit log of all route transfer requests submitted for your student account.
                 </p>
               </div>
 
               {myRequests.length === 0 ? (
-                <div style={{ textAlign: "center", padding: "2rem 1rem", color: "#94a3b8", fontSize: "0.875rem" }}>
+                <div style={{ textAlign: "center", padding: "2rem 1rem", color: "#a8a29e", fontSize: "0.875rem" }}>
                   No previous route transfer requests recorded.
                 </div>
               ) : (
                 <div style={{ overflowX: "auto" }}>
                   <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.875rem" }}>
                     <thead>
-                      <tr style={{ borderBottom: "2px solid #e2e8f0", textAlign: "left", color: "#64748b" }}>
+                      <tr style={{ borderBottom: "2px solid #ebe5dc", textAlign: "left", color: "#78716c" }}>
                         <th style={{ padding: "0.75rem 1rem", fontWeight: "600" }}>Requested Route</th>
                         <th style={{ padding: "0.75rem 1rem", fontWeight: "600" }}>Submission Date</th>
                         <th style={{ padding: "0.75rem 1rem", fontWeight: "600" }}>Reason</th>
@@ -628,14 +630,14 @@ export const StudentRouteChange = () => {
                     </thead>
                     <tbody>
                       {myRequests.map((req) => (
-                        <tr key={req.id} style={{ borderBottom: "1px solid #f1f5f9" }}>
-                          <td style={{ padding: "0.875rem 1rem", fontWeight: "700", color: "#1e3a8a" }}>
+                        <tr key={req.id} style={{ borderBottom: "1px solid #f5f0e8" }}>
+                          <td style={{ padding: "0.875rem 1rem", fontWeight: "700", color: "#9a3412" }}>
                             {req.requested_route_name}
                           </td>
-                          <td style={{ padding: "0.875rem 1rem", color: "#64748b" }}>
+                          <td style={{ padding: "0.875rem 1rem", color: "#78716c" }}>
                             {new Date(req.created_at).toLocaleDateString()}
                           </td>
-                          <td style={{ padding: "0.875rem 1rem", color: "#334155", maxWidth: "260px" }}>
+                          <td style={{ padding: "0.875rem 1rem", color: "#57534e", maxWidth: "260px" }}>
                             {req.reason}
                           </td>
                           <td style={{ padding: "0.875rem 1rem" }}>
@@ -651,20 +653,26 @@ export const StudentRouteChange = () => {
                                 textTransform: "capitalize",
                                 backgroundColor:
                                   req.status === "approved"
-                                    ? "#ecfdf5"
+                                    ? "#f0fdf4"
                                     : req.status === "rejected"
-                                    ? "#fef2f2"
+                                    ? "#fff7ed"
                                     : req.status === "cancelled"
-                                    ? "#f1f5f9"
+                                    ? "#faf8f5"
                                     : "#fffbeb",
                                 color:
                                   req.status === "approved"
-                                    ? "#047857"
+                                    ? "#15803d"
                                     : req.status === "rejected"
-                                    ? "#b91c1c"
+                                    ? "#c2410c"
                                     : req.status === "cancelled"
-                                    ? "#64748b"
+                                    ? "#78716c"
                                     : "#b45309",
+                                border:
+                                  req.status === "approved"
+                                    ? "1px solid #bbf7d0"
+                                    : req.status === "rejected"
+                                    ? "1px solid #fed7aa"
+                                    : "1px solid #ebe5dc",
                               }}
                             >
                               {req.status === "approved" && <CheckCircle size={12} />}
@@ -673,7 +681,7 @@ export const StudentRouteChange = () => {
                               {req.status}
                             </span>
                           </td>
-                          <td style={{ padding: "0.875rem 1rem", color: "#475569", fontSize: "0.8125rem" }}>
+                          <td style={{ padding: "0.875rem 1rem", color: "#57534e", fontSize: "0.8125rem" }}>
                             {req.admin_notes || "—"}
                           </td>
                         </tr>

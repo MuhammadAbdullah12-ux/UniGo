@@ -66,8 +66,8 @@ export const ReceiptsTable = ({
       style={{
         backgroundColor: "#ffffff",
         borderRadius: "1rem",
-        border: "1px solid #e2e8f0",
-        boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
+        border: "1px solid #ebe5dc",
+        boxShadow: "0 2px 8px rgba(120, 80, 40, 0.03)",
         overflow: "hidden",
       }}
     >
@@ -75,7 +75,7 @@ export const ReceiptsTable = ({
       <div
         style={{
           padding: "1.25rem 1.5rem",
-          borderBottom: "1px solid #e2e8f0",
+          borderBottom: "1px solid #ebe5dc",
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
@@ -84,11 +84,11 @@ export const ReceiptsTable = ({
         }}
       >
         <div>
-          <h3 style={{ margin: 0, fontSize: "1.125rem", fontWeight: "700", color: "#0f172a" }}>
+          <h3 style={{ margin: 0, fontSize: "1.125rem", fontWeight: "700", color: "#1c1917" }}>
             {title}
           </h3>
           {subtitle && (
-            <p style={{ margin: "0.25rem 0 0 0", fontSize: "0.8125rem", color: "#64748b" }}>
+            <p style={{ margin: "0.25rem 0 0 0", fontSize: "0.8125rem", color: "#78716c" }}>
               {subtitle}
             </p>
           )}
@@ -97,7 +97,7 @@ export const ReceiptsTable = ({
         {/* Search Bar */}
         {showSearch && (
           <div style={{ position: "relative", minWidth: "260px" }}>
-            <Search size={16} style={{ position: "absolute", left: "10px", top: "10px", color: "#9ca3af" }} />
+            <Search size={16} style={{ position: "absolute", left: "10px", top: "10px", color: "#a8a29e" }} />
             <input
               type="text"
               placeholder="Search student or route..."
@@ -107,7 +107,7 @@ export const ReceiptsTable = ({
                 width: "100%",
                 padding: "0.5rem 0.75rem 0.5rem 2.125rem",
                 borderRadius: "0.5rem",
-                border: "1px solid #cbd5e1",
+                border: "1px solid #ebe5dc",
                 fontSize: "0.8125rem",
                 outline: "none",
                 boxSizing: "border-box",
@@ -120,16 +120,16 @@ export const ReceiptsTable = ({
 
       {/* Loading Skeleton */}
       {loading ? (
-        <div style={{ padding: "3rem", textAlign: "center", color: "#64748b" }}>
+        <div style={{ padding: "3rem", textAlign: "center", color: "#78716c" }}>
           <div className="spin" style={{ display: "inline-block", marginBottom: "0.5rem" }}>
             ⏳
           </div>
           <p style={{ margin: 0, fontSize: "0.875rem" }}>Loading verification records...</p>
         </div>
       ) : displayReceipts.length === 0 ? (
-        <div style={{ padding: "3rem", textAlign: "center", color: "#64748b" }}>
-          <CheckCircle size={36} color="#059669" style={{ margin: "0 auto 0.75rem auto" }} />
-          <h4 style={{ margin: "0 0 0.25rem 0", color: "#0f172a", fontSize: "1rem" }}>
+        <div style={{ padding: "3rem", textAlign: "center", color: "#78716c" }}>
+          <CheckCircle size={36} color="#15803d" style={{ margin: "0 auto 0.75rem auto" }} />
+          <h4 style={{ margin: "0 0 0.25rem 0", color: "#1c1917", fontSize: "1rem" }}>
             {emptyTitle || (searchQuery ? "No Matching Receipts" : "No Receipts Found")}
           </h4>
           <p style={{ margin: 0, fontSize: "0.8125rem" }}>
@@ -143,7 +143,7 @@ export const ReceiptsTable = ({
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: "0.875rem" }}>
             <thead>
-              <tr style={{ backgroundColor: "#f8fafc", borderBottom: "1px solid #e2e8f0", color: "#475569", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+              <tr style={{ backgroundColor: "#faf8f5", borderBottom: "1px solid #ebe5dc", color: "#78716c", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.05em" }}>
                 <th style={{ padding: "0.75rem 1.5rem" }}>Student</th>
                 <th style={{ padding: "0.75rem 1.5rem" }}>Route</th>
                 <th style={{ padding: "0.75rem 1.5rem" }}>Amount</th>
@@ -156,8 +156,8 @@ export const ReceiptsTable = ({
               {displayReceipts.map((r) => (
                 <tr
                   key={r.id}
-                  style={{ borderBottom: "1px solid #f1f5f9", transition: "background 0.15s ease" }}
-                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#f8fafc")}
+                  style={{ borderBottom: "1px solid #f5f0e8", transition: "background 0.15s ease" }}
+                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#faf8f5")}
                   onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "transparent")}
                 >
                   {/* Student Identity */}
@@ -168,7 +168,7 @@ export const ReceiptsTable = ({
                         title="View student payment history & audit timeline"
                         style={{
                           fontWeight: "700",
-                          color: "#1e40af",
+                          color: "#c2410c",
                           textDecoration: "none",
                           display: "inline-block",
                         }}
@@ -178,23 +178,23 @@ export const ReceiptsTable = ({
                         {r.student_name}
                       </Link>
                     ) : (
-                      <div style={{ fontWeight: "700", color: "#0f172a" }}>{r.student_name}</div>
+                      <div style={{ fontWeight: "700", color: "#1c1917" }}>{r.student_name}</div>
                     )}
-                    <div style={{ fontSize: "0.75rem", color: "#64748b" }}>{r.student_reg_no || "N/A"}</div>
+                    <div style={{ fontSize: "0.75rem", color: "#78716c" }}>{r.student_reg_no || "N/A"}</div>
                   </td>
 
                   {/* Route */}
-                  <td style={{ padding: "1rem 1.5rem", color: "#334155" }}>
+                  <td style={{ padding: "1rem 1.5rem", color: "#292524" }}>
                     {r.route_name}
                   </td>
 
                   {/* Amount */}
-                  <td style={{ padding: "1rem 1.5rem", fontWeight: "700", color: "#1e3a8a" }}>
+                  <td style={{ padding: "1rem 1.5rem", fontWeight: "700", color: "#9a3412" }}>
                     Rs. {Number(r.amount).toLocaleString()}
                   </td>
 
                   {/* Timestamp & Late Check */}
-                  <td style={{ padding: "1rem 1.5rem", fontSize: "0.8125rem", color: "#64748b" }}>
+                  <td style={{ padding: "1rem 1.5rem", fontSize: "0.8125rem", color: "#78716c" }}>
                     <div>
                       {new Date(r.uploaded_at).toLocaleString([], {
                         month: "short",
@@ -227,7 +227,7 @@ export const ReceiptsTable = ({
                           alignItems: "center",
                           gap: "0.25rem",
                           padding: "0.375rem 0.75rem",
-                          backgroundColor: "#2563eb",
+                          backgroundColor: "#c2410c",
                           color: "#ffffff",
                           border: "none",
                           borderRadius: "0.375rem",
@@ -235,7 +235,7 @@ export const ReceiptsTable = ({
                           fontWeight: "700",
                           textDecoration: "none",
                           cursor: "pointer",
-                          boxShadow: "0 1px 2px rgba(37, 99, 235, 0.2)",
+                          boxShadow: "0 1px 2px rgba(194, 65, 12, 0.2)",
                         }}
                       >
                         <FileText size={13} />
@@ -252,9 +252,9 @@ export const ReceiptsTable = ({
                             alignItems: "center",
                             gap: "0.25rem",
                             padding: "0.375rem 0.625rem",
-                            backgroundColor: "#f8fafc",
-                            color: "#475569",
-                            border: "1px solid #cbd5e1",
+                            backgroundColor: "#faf8f5",
+                            color: "#57534e",
+                            border: "1px solid #ebe5dc",
                             borderRadius: "0.375rem",
                             fontSize: "0.75rem",
                             fontWeight: "600",
@@ -277,7 +277,7 @@ export const ReceiptsTable = ({
                             alignItems: "center",
                             gap: "0.25rem",
                             padding: "0.375rem 0.75rem",
-                            backgroundColor: "#059669",
+                            backgroundColor: "#15803d",
                             color: "#ffffff",
                             border: "none",
                             borderRadius: "0.375rem",

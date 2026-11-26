@@ -1,13 +1,7 @@
 /**
- * Comprehensive Notifications Center page for UniGo (Day 20).
- * Accessible across all three user roles (Student, Accounts Officer, Transport Admin).
- * Features:
- *   - Overview summary metrics (Total, Unread, Action Required, Approved).
- *   - Category filter tabs (All, Unread, Action Required, Approved).
- *   - Prominent red styling and action buttons for "Wrong Fee Slip" rejection alerts.
- *   - Emerald styling for "Fee Verified" notifications.
- *   - Individual and batch "Mark as Read" actions.
- *   - Fully responsive layout wrapped in the application Layout.
+ * Notification Center for UniGo.
+ * Redesigned with warm lighter tones, lesser repetitive data,
+ * and enhanced visual status meters.
  */
 
 import React, { useState, useEffect } from "react";
@@ -19,12 +13,12 @@ import {
   AlertTriangle,
   CheckCircle,
   FileText,
-  Filter,
   RefreshCw,
   ChevronRight,
   ArrowRight,
   Inbox,
   ShieldCheck,
+  Sparkles,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import Layout from "../components/Layout";
@@ -134,8 +128,10 @@ export const NotificationsPage = () => {
 
   return (
     <Layout>
-      <div style={{ maxWidth: "1000px", margin: "0 auto", padding: "1.5rem" }}>
-        {/* Top Header */}
+      <div style={{ maxWidth: "1000px", margin: "0 auto", padding: "1.75rem 1.5rem" }}>
+        {/* =====================================================================
+            1. Top Header Bar (Warm Lighter Style)
+        ===================================================================== */}
         <div
           style={{
             display: "flex",
@@ -147,30 +143,33 @@ export const NotificationsPage = () => {
           }}
         >
           <div>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
               <div
                 style={{
-                  backgroundColor: "#eff6ff",
-                  color: "#2563eb",
+                  backgroundColor: "#ffedd5",
+                  color: "#ea580c",
                   padding: "0.5rem",
-                  borderRadius: "0.5rem",
+                  borderRadius: "0.625rem",
                   display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  boxShadow: "0 2px 4px rgba(234, 88, 12, 0.12)",
                 }}
               >
-                <Bell size={22} />
+                <Bell size={20} />
               </div>
               <div>
-                <h1 style={{ margin: 0, fontSize: "1.5rem", fontWeight: "800", color: "#0f172a" }}>
+                <h1 style={{ margin: 0, fontSize: "1.5rem", fontWeight: "800", color: "#1c1917", letterSpacing: "-0.01em" }}>
                   Notification Center
                 </h1>
-                <p style={{ margin: 0, fontSize: "0.875rem", color: "#64748b" }}>
+                <p style={{ margin: 0, fontSize: "0.875rem", color: "#78716c" }}>
                   Real-time alerts for challan verification, approval milestones, and fleet updates.
                 </p>
               </div>
             </div>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
             <button
               onClick={fetchNotifications}
               disabled={refreshing}
@@ -180,15 +179,24 @@ export const NotificationsPage = () => {
                 gap: "0.375rem",
                 padding: "0.5rem 0.875rem",
                 backgroundColor: "#ffffff",
-                border: "1px solid #d1d5db",
+                border: "1px solid #ebe5dc",
                 borderRadius: "0.5rem",
                 fontSize: "0.8125rem",
                 fontWeight: "600",
-                color: "#374151",
+                color: "#57534e",
                 cursor: "pointer",
+                transition: "all 0.15s ease",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = "#faf7f2";
+                e.currentTarget.style.borderColor = "#ded7cb";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = "#ffffff";
+                e.currentTarget.style.borderColor = "#ebe5dc";
               }}
             >
-              <RefreshCw size={15} style={{ animation: refreshing ? "spin 1s linear infinite" : "none" }} />
+              <RefreshCw size={14} style={{ animation: refreshing ? "spin 1s linear infinite" : "none" }} />
               <span>Refresh</span>
             </button>
 
@@ -200,191 +208,249 @@ export const NotificationsPage = () => {
                   alignItems: "center",
                   gap: "0.375rem",
                   padding: "0.5rem 1rem",
-                  backgroundColor: "#2563eb",
+                  backgroundColor: "#c2410c",
                   border: "none",
                   borderRadius: "0.5rem",
                   fontSize: "0.8125rem",
                   fontWeight: "700",
                   color: "#ffffff",
                   cursor: "pointer",
-                  boxShadow: "0 1px 2px rgba(37, 99, 235, 0.2)",
+                  boxShadow: "0 2px 6px rgba(194, 65, 12, 0.25)",
+                  transition: "background 0.15s ease",
                 }}
+                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#9a3412")}
+                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#c2410c")}
               >
-                <CheckCheck size={16} />
+                <CheckCheck size={15} />
                 <span>Mark All Read ({unreadCount})</span>
               </button>
             )}
           </div>
         </div>
 
-        {/* Overview Metric Cards */}
+        {/* =====================================================================
+            2. Enhanced Visual Status & Health Meter (Replaces 4 bulky cards)
+        ===================================================================== */}
         <div
           style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-            gap: "1rem",
+            backgroundColor: "#ffffff",
+            borderRadius: "0.875rem",
+            padding: "1.25rem 1.5rem",
+            border: "1px solid #ebe5dc",
+            boxShadow: "0 2px 8px rgba(120, 80, 40, 0.03)",
             marginBottom: "1.5rem",
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "1.25rem",
           }}
         >
-          <div
-            style={{
-              backgroundColor: "#ffffff",
-              borderRadius: "0.75rem",
-              padding: "1rem 1.25rem",
-              border: "1px solid #e2e8f0",
-              boxShadow: "0 1px 2px rgba(0,0,0,0.03)",
-            }}
-          >
-            <span style={{ fontSize: "0.75rem", fontWeight: "700", color: "#64748b", textTransform: "uppercase" }}>
-              Total Alerts
-            </span>
-            <div style={{ fontSize: "1.5rem", fontWeight: "800", color: "#0f172a", marginTop: "0.25rem" }}>
-              {notifications.length}
+          {/* Left Side: Dynamic Status State */}
+          <div style={{ display: "flex", alignItems: "center", gap: "1rem", minWidth: "260px", flex: 1 }}>
+            <div
+              style={{
+                width: "48px",
+                height: "48px",
+                borderRadius: "50%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
+                backgroundColor: actionRequiredCount > 0 ? "#ffedd5" : approvedCount > 0 ? "#f0fdf4" : "#faf8f5",
+                color: actionRequiredCount > 0 ? "#c2410c" : approvedCount > 0 ? "#15803d" : "#78716c",
+              }}
+            >
+              {actionRequiredCount > 0 ? (
+                <AlertTriangle size={24} />
+              ) : approvedCount > 0 ? (
+                <CheckCircle size={24} />
+              ) : (
+                <Bell size={24} />
+              )}
+            </div>
+
+            <div>
+              <h3 style={{ margin: "0 0 0.125rem 0", fontSize: "1.0625rem", fontWeight: "800", color: actionRequiredCount > 0 ? "#9a3412" : "#1c1917" }}>
+                {actionRequiredCount > 0
+                  ? `${actionRequiredCount} Action Required on Fee Challan`
+                  : unreadCount > 0
+                  ? `${unreadCount} Unread Transit Alert${unreadCount > 1 ? "s" : ""}`
+                  : "All Caught Up — No Pending Actions"}
+              </h3>
+              <p style={{ margin: 0, fontSize: "0.8125rem", color: "#78716c", lineHeight: "1.4" }}>
+                {actionRequiredCount > 0
+                  ? "Your fee voucher was reviewed by the Accounts Officer and marked for correction. Submit an updated receipt to confirm your seat."
+                  : approvedCount > 0
+                  ? "Your payment is confirmed and your campus bus seat registration is active for the semester."
+                  : "Track university fleet schedules, Friday timetables, and seat verification milestones."}
+              </p>
             </div>
           </div>
 
-          <div
-            style={{
-              backgroundColor: "#ffffff",
-              borderRadius: "0.75rem",
-              padding: "1rem 1.25rem",
-              border: unreadCount > 0 ? "1px solid #fecaca" : "1px solid #e2e8f0",
-              backgroundColor: unreadCount > 0 ? "#fef2f2" : "#ffffff",
-              boxShadow: "0 1px 2px rgba(0,0,0,0.03)",
-            }}
-          >
-            <span style={{ fontSize: "0.75rem", fontWeight: "700", color: unreadCount > 0 ? "#991b1b" : "#64748b", textTransform: "uppercase" }}>
-              Unread Messages
-            </span>
-            <div style={{ fontSize: "1.5rem", fontWeight: "800", color: unreadCount > 0 ? "#b91c1c" : "#0f172a", marginTop: "0.25rem" }}>
-              {unreadCount}
-            </div>
-          </div>
+          {/* Right Side: Visual Distribution Bar & Status Pills */}
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem", alignItems: "flex-end" }}>
+            {/* Visual Ratio Health Bar */}
+            {notifications.length > 0 && (
+              <div
+                style={{
+                  width: "160px",
+                  height: "7px",
+                  backgroundColor: "#f5f0e8",
+                  borderRadius: "9999px",
+                  overflow: "hidden",
+                  display: "flex",
+                }}
+                title="Notifications distribution"
+              >
+                {actionRequiredCount > 0 && (
+                  <div
+                    style={{
+                      width: `${(actionRequiredCount / notifications.length) * 100}%`,
+                      backgroundColor: "#ea580c",
+                    }}
+                  />
+                )}
+                {approvedCount > 0 && (
+                  <div
+                    style={{
+                      width: `${(approvedCount / notifications.length) * 100}%`,
+                      backgroundColor: "#10b981",
+                    }}
+                  />
+                )}
+                {notifications.length - actionRequiredCount - approvedCount > 0 && (
+                  <div
+                    style={{
+                      flex: 1,
+                      backgroundColor: "#d6d3d1",
+                    }}
+                  />
+                )}
+              </div>
+            )}
 
-          <div
-            style={{
-              backgroundColor: actionRequiredCount > 0 ? "#fff1f2" : "#ffffff",
-              borderRadius: "0.75rem",
-              padding: "1rem 1.25rem",
-              border: actionRequiredCount > 0 ? "1px solid #fecdd3" : "1px solid #e2e8f0",
-              boxShadow: "0 1px 2px rgba(0,0,0,0.03)",
-            }}
-          >
-            <span style={{ fontSize: "0.75rem", fontWeight: "700", color: actionRequiredCount > 0 ? "#9f1239" : "#64748b", textTransform: "uppercase" }}>
-              Action Required
-            </span>
-            <div style={{ fontSize: "1.5rem", fontWeight: "800", color: actionRequiredCount > 0 ? "#be123c" : "#0f172a", marginTop: "0.25rem" }}>
-              {actionRequiredCount}
-            </div>
-          </div>
+            {/* Compact Metric Chips */}
+            <div style={{ display: "flex", gap: "0.375rem", flexWrap: "wrap" }}>
+              {actionRequiredCount > 0 && (
+                <span
+                  style={{
+                    fontSize: "0.6875rem",
+                    fontWeight: "700",
+                    padding: "0.2rem 0.5rem",
+                    borderRadius: "9999px",
+                    backgroundColor: "#ffedd5",
+                    color: "#9a3412",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.25rem",
+                  }}
+                >
+                  <span style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#ea580c" }} />
+                  {actionRequiredCount} Action
+                </span>
+              )}
 
-          <div
-            style={{
-              backgroundColor: "#ffffff",
-              borderRadius: "0.75rem",
-              padding: "1rem 1.25rem",
-              border: "1px solid #e2e8f0",
-              boxShadow: "0 1px 2px rgba(0,0,0,0.03)",
-            }}
-          >
-            <span style={{ fontSize: "0.75rem", fontWeight: "700", color: "#64748b", textTransform: "uppercase" }}>
-              Verified / Approved
-            </span>
-            <div style={{ fontSize: "1.5rem", fontWeight: "800", color: "#059669", marginTop: "0.25rem" }}>
-              {approvedCount}
+              {approvedCount > 0 && (
+                <span
+                  style={{
+                    fontSize: "0.6875rem",
+                    fontWeight: "700",
+                    padding: "0.2rem 0.5rem",
+                    borderRadius: "9999px",
+                    backgroundColor: "#f0fdf4",
+                    color: "#166534",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.25rem",
+                  }}
+                >
+                  <span style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#10b981" }} />
+                  {approvedCount} Verified
+                </span>
+              )}
+
+              <span
+                style={{
+                  fontSize: "0.6875rem",
+                  fontWeight: "600",
+                  padding: "0.2rem 0.5rem",
+                  borderRadius: "9999px",
+                  backgroundColor: "#faf8f5",
+                  color: "#78716c",
+                  border: "1px solid #ebe5dc",
+                }}
+              >
+                {notifications.length} Total
+              </span>
             </div>
           </div>
         </div>
 
-        {/* Filter Tabs */}
+        {/* =====================================================================
+            3. Warm Floating Filter Pills
+        ===================================================================== */}
         <div
           style={{
             display: "flex",
             gap: "0.5rem",
-            borderBottom: "1px solid #e2e8f0",
             marginBottom: "1.25rem",
-            paddingBottom: "0.25rem",
             overflowX: "auto",
+            paddingBottom: "0.25rem",
           }}
         >
-          <button
-            onClick={() => setActiveTab("all")}
-            style={{
-              padding: "0.625rem 1rem",
-              borderRadius: "0.5rem 0.5rem 0 0",
-              border: "none",
-              borderBottom: activeTab === "all" ? "2px solid #2563eb" : "2px solid transparent",
-              backgroundColor: activeTab === "all" ? "#eff6ff" : "transparent",
-              color: activeTab === "all" ? "#1d4ed8" : "#64748b",
-              fontWeight: activeTab === "all" ? "700" : "500",
-              fontSize: "0.875rem",
-              cursor: "pointer",
-              whiteSpace: "nowrap",
-            }}
-          >
-            All Alerts ({notifications.length})
-          </button>
-
-          <button
-            onClick={() => setActiveTab("unread")}
-            style={{
-              padding: "0.625rem 1rem",
-              borderRadius: "0.5rem 0.5rem 0 0",
-              border: "none",
-              borderBottom: activeTab === "unread" ? "2px solid #2563eb" : "2px solid transparent",
-              backgroundColor: activeTab === "unread" ? "#eff6ff" : "transparent",
-              color: activeTab === "unread" ? "#1d4ed8" : "#64748b",
-              fontWeight: activeTab === "unread" ? "700" : "500",
-              fontSize: "0.875rem",
-              cursor: "pointer",
-              whiteSpace: "nowrap",
-            }}
-          >
-            Unread ({unreadCount})
-          </button>
-
-          <button
-            onClick={() => setActiveTab("action_required")}
-            style={{
-              padding: "0.625rem 1rem",
-              borderRadius: "0.5rem 0.5rem 0 0",
-              border: "none",
-              borderBottom: activeTab === "action_required" ? "2px solid #ef4444" : "2px solid transparent",
-              backgroundColor: activeTab === "action_required" ? "#fef2f2" : "transparent",
-              color: activeTab === "action_required" ? "#b91c1c" : "#64748b",
-              fontWeight: activeTab === "action_required" ? "700" : "500",
-              fontSize: "0.875rem",
-              cursor: "pointer",
-              whiteSpace: "nowrap",
-            }}
-          >
-            Action Required ({actionRequiredCount})
-          </button>
-
-          <button
-            onClick={() => setActiveTab("approved")}
-            style={{
-              padding: "0.625rem 1rem",
-              borderRadius: "0.5rem 0.5rem 0 0",
-              border: "none",
-              borderBottom: activeTab === "approved" ? "2px solid #10b981" : "2px solid transparent",
-              backgroundColor: activeTab === "approved" ? "#f0fdf4" : "transparent",
-              color: activeTab === "approved" ? "#047857" : "#64748b",
-              fontWeight: activeTab === "approved" ? "700" : "500",
-              fontSize: "0.875rem",
-              cursor: "pointer",
-              whiteSpace: "nowrap",
-            }}
-          >
-            Approved ({approvedCount})
-          </button>
+          {[
+            { id: "all", label: "All Alerts", count: notifications.length },
+            { id: "unread", label: "Unread", count: unreadCount },
+            { id: "action_required", label: "Needs Attention", count: actionRequiredCount },
+            { id: "approved", label: "Approved", count: approvedCount },
+          ].map((tab) => {
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.375rem",
+                  padding: "0.45rem 0.875rem",
+                  borderRadius: "9999px",
+                  border: isActive ? "1px solid #c2410c" : "1px solid #ebe5dc",
+                  backgroundColor: isActive ? "#c2410c" : "#ffffff",
+                  color: isActive ? "#ffffff" : "#57534e",
+                  fontWeight: isActive ? "700" : "600",
+                  fontSize: "0.8125rem",
+                  cursor: "pointer",
+                  transition: "all 0.15s ease",
+                  boxShadow: isActive ? "0 2px 6px rgba(194, 65, 12, 0.2)" : "0 1px 2px rgba(120, 80, 40, 0.03)",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                <span>{tab.label}</span>
+                <span
+                  style={{
+                    fontSize: "0.6875rem",
+                    padding: "0.1rem 0.4rem",
+                    borderRadius: "9999px",
+                    backgroundColor: isActive ? "rgba(255, 255, 255, 0.25)" : "#f5f0e8",
+                    color: isActive ? "#ffffff" : "#78716c",
+                  }}
+                >
+                  {tab.count}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Notifications Feed */}
+        {/* =====================================================================
+            4. Notifications Feed (Warm Card Design)
+        ===================================================================== */}
         {loading ? (
-          <div style={{ textAlign: "center", padding: "3rem 1rem", color: "#64748b" }}>
-            <RefreshCw size={28} style={{ animation: "spin 1s linear infinite", margin: "0 auto 0.75rem auto" }} />
-            <p style={{ margin: 0, fontSize: "0.9375rem" }}>Loading your notification feed...</p>
+          <div style={{ textAlign: "center", padding: "3rem 1rem", color: "#78716c" }}>
+            <RefreshCw size={26} style={{ animation: "spin 1s linear infinite", margin: "0 auto 0.75rem auto", color: "#c2410c" }} />
+            <p style={{ margin: 0, fontSize: "0.9375rem", fontWeight: "600" }}>Loading your notifications...</p>
           </div>
         ) : filteredNotifications.length === 0 ? (
           <div
@@ -392,40 +458,50 @@ export const NotificationsPage = () => {
               textAlign: "center",
               padding: "3.5rem 1.5rem",
               backgroundColor: "#ffffff",
-              borderRadius: "0.75rem",
-              border: "1px dashed #cbd5e1",
+              borderRadius: "0.875rem",
+              border: "1px dashed #ded7cb",
             }}
           >
-            <Inbox size={40} style={{ color: "#94a3b8", margin: "0 auto 0.75rem auto" }} />
-            <h3 style={{ margin: "0 0 0.25rem 0", fontSize: "1.125rem", fontWeight: "700", color: "#1e293b" }}>
+            <Inbox size={38} style={{ color: "#a8a29e", margin: "0 auto 0.75rem auto" }} />
+            <h3 style={{ margin: "0 0 0.25rem 0", fontSize: "1.0625rem", fontWeight: "700", color: "#1c1917" }}>
               No notifications in this category
             </h3>
-            <p style={{ margin: 0, fontSize: "0.875rem", color: "#64748b" }}>
+            <p style={{ margin: 0, fontSize: "0.8125rem", color: "#78716c" }}>
               {activeTab === "unread"
                 ? "You have reviewed all your alerts. All caught up!"
                 : activeTab === "action_required"
                 ? "Great news! You have no rejected fee slips or urgent actions pending."
-                : "No notifications have been recorded yet."}
+                : "No notifications recorded yet."}
             </p>
           </div>
         ) : (
-          <div style={{ display: "flex", flexDirection: "column", gap: "0.875rem" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
             {filteredNotifications.map((item) => {
               const isWrongSlip = isWrongSlipNotif(item);
               const isVerified = isVerifiedNotif(item);
 
-              let cardBg = item.is_read ? "#ffffff" : "#f8fafc";
-              let cardBorder = item.is_read ? "#e2e8f0" : "#cbd5e1";
-              let titleColor = "#0f172a";
+              // Extract any rejection reason quote if present
+              let rejectReasonText = "";
+              if (isWrongSlip && item.message?.includes("'")) {
+                const parts = item.message.split("'");
+                if (parts.length >= 2) {
+                  rejectReasonText = parts[1];
+                }
+              }
+
+              let cardBg = "#ffffff";
+              let cardBorder = "#ebe5dc";
+              let accentColor = "#78716c";
 
               if (isWrongSlip) {
-                cardBg = item.is_read ? "#fff8f8" : "#fef2f2";
-                cardBorder = "#fca5a5";
-                titleColor = "#991b1b";
+                cardBorder = "#fed7aa";
+                accentColor = "#ea580c";
               } else if (isVerified) {
-                cardBg = item.is_read ? "#fafffb" : "#f0fdf4";
-                cardBorder = "#86efac";
-                titleColor = "#166534";
+                cardBorder = "#bbf7d0";
+                accentColor = "#10b981";
+              } else if (!item.is_read) {
+                cardBorder = "#fde68a";
+                accentColor = "#d97706";
               }
 
               return (
@@ -434,50 +510,51 @@ export const NotificationsPage = () => {
                   style={{
                     backgroundColor: cardBg,
                     border: `1px solid ${cardBorder}`,
+                    borderLeft: `4px solid ${accentColor}`,
                     borderRadius: "0.75rem",
                     padding: "1.25rem",
-                    boxShadow: item.is_read ? "none" : "0 1px 3px rgba(0, 0, 0, 0.05)",
+                    boxShadow: item.is_read ? "0 1px 2px rgba(120, 80, 40, 0.02)" : "0 2px 6px rgba(120, 80, 40, 0.04)",
                     transition: "all 0.15s ease",
                   }}
                 >
-                  <div style={{ display: "flex", alignItems: "flex-start", gap: "1rem" }}>
-                    {/* Status Icon Indicator */}
+                  <div style={{ display: "flex", alignItems: "flex-start", gap: "0.875rem" }}>
+                    {/* Status Icon */}
                     <div style={{ flexShrink: 0, marginTop: "2px" }}>
                       {isWrongSlip ? (
                         <div
                           style={{
-                            backgroundColor: "#fee2e2",
-                            color: "#dc2626",
-                            padding: "0.625rem",
+                            backgroundColor: "#ffedd5",
+                            color: "#c2410c",
+                            padding: "0.5rem",
                             borderRadius: "50%",
                             display: "flex",
                           }}
                         >
-                          <AlertTriangle size={20} />
+                          <AlertTriangle size={18} />
                         </div>
                       ) : isVerified ? (
                         <div
                           style={{
                             backgroundColor: "#dcfce7",
-                            color: "#16a34a",
-                            padding: "0.625rem",
+                            color: "#15803d",
+                            padding: "0.5rem",
                             borderRadius: "50%",
                             display: "flex",
                           }}
                         >
-                          <CheckCircle size={20} />
+                          <CheckCircle size={18} />
                         </div>
                       ) : (
                         <div
                           style={{
-                            backgroundColor: "#eff6ff",
-                            color: "#2563eb",
-                            padding: "0.625rem",
+                            backgroundColor: "#f5f5f4",
+                            color: "#78716c",
+                            padding: "0.5rem",
                             borderRadius: "50%",
                             display: "flex",
                           }}
                         >
-                          <Bell size={20} />
+                          <Bell size={18} />
                         </div>
                       )}
                     </div>
@@ -494,21 +571,27 @@ export const NotificationsPage = () => {
                           marginBottom: "0.375rem",
                         }}
                       >
-                        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                          <h3 style={{ margin: 0, fontSize: "1rem", fontWeight: "700", color: titleColor }}>
-                            {item.title}
+                        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
+                          <h3
+                            style={{
+                              margin: 0,
+                              fontSize: "0.9375rem",
+                              fontWeight: "700",
+                              color: isWrongSlip ? "#9a3412" : "#1c1917",
+                            }}
+                          >
+                            {isWrongSlip ? "Challan Slip Requires Correction" : item.title}
                           </h3>
 
                           {isWrongSlip && (
                             <span
                               style={{
-                                backgroundColor: "#ef4444",
-                                color: "#ffffff",
+                                backgroundColor: "#ffedd5",
+                                color: "#9a3412",
                                 fontSize: "0.6875rem",
                                 fontWeight: "700",
-                                padding: "0.125rem 0.5rem",
+                                padding: "0.15rem 0.5rem",
                                 borderRadius: "9999px",
-                                textTransform: "uppercase",
                               }}
                             >
                               Action Required
@@ -518,11 +601,12 @@ export const NotificationsPage = () => {
                           {!item.is_read && (
                             <span
                               style={{
-                                backgroundColor: "#dbeafe",
-                                color: "#1e40af",
+                                backgroundColor: "#fff7ed",
+                                color: "#c2410c",
+                                border: "1px solid #fed7aa",
                                 fontSize: "0.6875rem",
                                 fontWeight: "700",
-                                padding: "0.125rem 0.5rem",
+                                padding: "0.1rem 0.45rem",
                                 borderRadius: "9999px",
                               }}
                             >
@@ -537,10 +621,10 @@ export const NotificationsPage = () => {
                             alignItems: "center",
                             gap: "0.25rem",
                             fontSize: "0.75rem",
-                            color: "#64748b",
+                            color: "#a8a29e",
                           }}
                         >
-                          <Clock size={13} />
+                          <Clock size={12} />
                           {new Date(item.created_at).toLocaleString([], {
                             month: "short",
                             day: "numeric",
@@ -553,17 +637,34 @@ export const NotificationsPage = () => {
 
                       <p
                         style={{
-                          margin: "0 0 0.875rem 0",
+                          margin: "0 0 0.5rem 0",
                           fontSize: "0.875rem",
-                          color: "#334155",
-                          lineHeight: "1.5",
+                          color: "#57534e",
+                          lineHeight: "1.45",
                         }}
                       >
                         {item.message}
                       </p>
 
-                      {/* Action Triggers */}
-                      <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
+                      {/* Highlighted Auditor Note for Rejections */}
+                      {rejectReasonText && (
+                        <div
+                          style={{
+                            backgroundColor: "#fffaf5",
+                            border: "1px solid #fed7aa",
+                            borderRadius: "0.5rem",
+                            padding: "0.5rem 0.75rem",
+                            marginBottom: "0.75rem",
+                            fontSize: "0.8125rem",
+                            color: "#9a3412",
+                          }}
+                        >
+                          <strong>Accounts Auditor Feedback:</strong> "{rejectReasonText}"
+                        </div>
+                      )}
+
+                      {/* Action Buttons */}
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.625rem", flexWrap: "wrap", marginTop: "0.5rem" }}>
                         {isWrongSlip ? (
                           <button
                             onClick={() => handleAction(item)}
@@ -571,18 +672,22 @@ export const NotificationsPage = () => {
                               display: "inline-flex",
                               alignItems: "center",
                               gap: "0.375rem",
-                              padding: "0.5rem 1rem",
-                              backgroundColor: "#dc2626",
+                              padding: "0.45rem 0.875rem",
+                              backgroundColor: "#c2410c",
                               color: "#ffffff",
                               border: "none",
                               borderRadius: "0.5rem",
                               fontSize: "0.8125rem",
                               fontWeight: "700",
                               cursor: "pointer",
+                              boxShadow: "0 2px 6px rgba(194, 65, 12, 0.2)",
+                              transition: "background 0.15s ease",
                             }}
+                            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#9a3412")}
+                            onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#c2410c")}
                           >
                             <span>Re-Upload Corrected Fee Slip</span>
-                            <ArrowRight size={14} />
+                            <ArrowRight size={13} />
                           </button>
                         ) : isVerified ? (
                           <button
@@ -591,38 +696,22 @@ export const NotificationsPage = () => {
                               display: "inline-flex",
                               alignItems: "center",
                               gap: "0.375rem",
-                              padding: "0.5rem 1rem",
-                              backgroundColor: "#059669",
+                              padding: "0.45rem 0.875rem",
+                              backgroundColor: "#15803d",
                               color: "#ffffff",
                               border: "none",
                               borderRadius: "0.5rem",
                               fontSize: "0.8125rem",
                               fontWeight: "700",
                               cursor: "pointer",
+                              boxShadow: "0 2px 6px rgba(21, 128, 61, 0.2)",
+                              transition: "background 0.15s ease",
                             }}
+                            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#166534")}
+                            onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#15803d")}
                           >
-                            <span>View Bus Pass & Details</span>
-                            <ArrowRight size={14} />
-                          </button>
-                        ) : user?.role === "accounts" && (item.title || "").toLowerCase().includes("receipt") ? (
-                          <button
-                            onClick={() => handleAction(item)}
-                            style={{
-                              display: "inline-flex",
-                              alignItems: "center",
-                              gap: "0.375rem",
-                              padding: "0.5rem 1rem",
-                              backgroundColor: "#2563eb",
-                              color: "#ffffff",
-                              border: "none",
-                              borderRadius: "0.5rem",
-                              fontSize: "0.8125rem",
-                              fontWeight: "700",
-                              cursor: "pointer",
-                            }}
-                          >
-                            <span>Review Receipt Queue</span>
-                            <ArrowRight size={14} />
+                            <span>View Confirmed Bus Pass</span>
+                            <ArrowRight size={13} />
                           </button>
                         ) : null}
 
@@ -630,14 +719,23 @@ export const NotificationsPage = () => {
                           <button
                             onClick={() => handleMarkAsRead(item.id)}
                             style={{
-                              background: "transparent",
-                              border: "1px solid #d1d5db",
-                              color: "#475569",
                               padding: "0.45rem 0.75rem",
+                              backgroundColor: "#ffffff",
+                              color: "#78716c",
+                              border: "1px solid #ebe5dc",
                               borderRadius: "0.5rem",
                               fontSize: "0.75rem",
                               fontWeight: "600",
                               cursor: "pointer",
+                              transition: "all 0.15s ease",
+                            }}
+                            onMouseEnter={(e) => {
+                              e.currentTarget.style.backgroundColor = "#faf7f2";
+                              e.currentTarget.style.color = "#1c1917";
+                            }}
+                            onMouseLeave={(e) => {
+                              e.currentTarget.style.backgroundColor = "#ffffff";
+                              e.currentTarget.style.color = "#78716c";
                             }}
                           >
                             Mark as read
@@ -657,4 +755,3 @@ export const NotificationsPage = () => {
 };
 
 export default NotificationsPage;
-

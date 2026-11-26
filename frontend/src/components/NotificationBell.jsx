@@ -159,7 +159,7 @@ export const NotificationBell = () => {
               position: "absolute",
               top: "2px",
               right: "2px",
-              backgroundColor: "#ef4444",
+              backgroundColor: "#ea580c",
               color: "#ffffff",
               fontSize: "0.6875rem",
               fontWeight: "700",
@@ -190,8 +190,8 @@ export const NotificationBell = () => {
             maxWidth: "92vw",
             backgroundColor: "#ffffff",
             borderRadius: "0.75rem",
-            boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08)",
-            border: "1px solid #e2e8f0",
+            boxShadow: "0 12px 30px -8px rgba(120, 80, 40, 0.12), 0 4px 12px -2px rgba(120, 80, 40, 0.06)",
+            border: "1px solid #ebe5dc",
             zIndex: 1000,
             overflow: "hidden",
           }}
@@ -202,20 +202,20 @@ export const NotificationBell = () => {
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              padding: "0.75rem 1rem",
-              borderBottom: "1px solid #f1f5f9",
-              backgroundColor: "#f8fafc",
+              padding: "0.875rem 1.125rem",
+              borderBottom: "1px solid #ebe5dc",
+              backgroundColor: "#faf8f5",
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-              <span style={{ fontWeight: "700", color: "#0f172a", fontSize: "0.9375rem" }}>
+              <span style={{ fontWeight: "700", color: "#1c1917", fontSize: "0.9375rem" }}>
                 Notifications
               </span>
               {unreadCount > 0 ? (
                 <span
                   style={{
-                    backgroundColor: "#fee2e2",
-                    color: "#991b1b",
+                    backgroundColor: "#ffedd5",
+                    color: "#c2410c",
                     fontSize: "0.75rem",
                     fontWeight: "700",
                     padding: "0.125rem 0.5rem",
@@ -227,8 +227,8 @@ export const NotificationBell = () => {
               ) : (
                 <span
                   style={{
-                    backgroundColor: "#f1f5f9",
-                    color: "#64748b",
+                    backgroundColor: "#f5f5f4",
+                    color: "#78716c",
                     fontSize: "0.75rem",
                     fontWeight: "500",
                     padding: "0.125rem 0.5rem",
@@ -246,9 +246,9 @@ export const NotificationBell = () => {
                 style={{
                   background: "transparent",
                   border: "none",
-                  color: "#2563eb",
+                  color: "#c2410c",
                   fontSize: "0.75rem",
-                  fontWeight: "600",
+                  fontWeight: "700",
                   cursor: "pointer",
                   display: "flex",
                   alignItems: "center",
@@ -264,16 +264,16 @@ export const NotificationBell = () => {
           {/* List Feed (Latest 5 items) */}
           <div style={{ maxHeight: "380px", overflowY: "auto" }}>
             {loading && notifications.length === 0 ? (
-              <div style={{ padding: "2rem", textAlign: "center", color: "#64748b", fontSize: "0.875rem" }}>
+              <div style={{ padding: "2rem", textAlign: "center", color: "#78716c", fontSize: "0.875rem" }}>
                 Loading alerts...
               </div>
             ) : notifications.length === 0 ? (
               <div style={{ padding: "2.5rem 1rem", textAlign: "center" }}>
-                <Bell size={32} style={{ color: "#cbd5e1", margin: "0 auto 0.5rem auto" }} />
-                <p style={{ margin: 0, fontSize: "0.875rem", color: "#64748b", fontWeight: "500" }}>
+                <Bell size={32} style={{ color: "#d6d3d1", margin: "0 auto 0.5rem auto" }} />
+                <p style={{ margin: 0, fontSize: "0.875rem", color: "#78716c", fontWeight: "600" }}>
                   You have no notifications yet.
                 </p>
-                <span style={{ fontSize: "0.75rem", color: "#94a3b8" }}>
+                <span style={{ fontSize: "0.75rem", color: "#a8a29e" }}>
                   Important updates regarding receipts, routes, and verifications will appear here.
                 </span>
               </div>
@@ -294,21 +294,21 @@ export const NotificationBell = () => {
                   titleLower.includes("receipt") ||
                   msgLower.includes("uploaded");
 
-                // Dynamic background and border accents
-                let itemBg = item.is_read ? "#ffffff" : "#f0f9ff";
+                // Dynamic background and border accents in warm tones
+                let itemBg = item.is_read ? "#ffffff" : "#fffdfa";
                 let borderColor = "transparent";
-                let titleColor = item.is_read ? "#334155" : "#0369a1";
+                let titleColor = item.is_read ? "#44403c" : "#1c1917";
 
                 if (isWrongSlip) {
-                  itemBg = item.is_read ? "#fff8f8" : "#fef2f2";
-                  borderColor = "#ef4444";
-                  titleColor = "#991b1b";
+                  itemBg = item.is_read ? "#fffaf5" : "#fff7ed";
+                  borderColor = "#ea580c";
+                  titleColor = "#9a3412";
                 } else if (isVerified) {
-                  itemBg = item.is_read ? "#f8fdf9" : "#f0fdf4";
+                  itemBg = item.is_read ? "#f7fbf8" : "#f0fdf4";
                   borderColor = "#10b981";
                   titleColor = "#166534";
                 } else if (!item.is_read) {
-                  borderColor = "#2563eb";
+                  borderColor = "#ea580c";
                 }
 
                 return (
@@ -316,18 +316,18 @@ export const NotificationBell = () => {
                     key={item.id}
                     onClick={() => handleItemClick(item)}
                     style={{
-                      padding: "0.875rem 1rem",
-                      borderBottom: "1px solid #f1f5f9",
+                      padding: "0.875rem 1.125rem",
+                      borderBottom: "1px solid #f5f0e8",
                       borderLeft: `4px solid ${borderColor}`,
                       backgroundColor: itemBg,
                       cursor: "pointer",
                       transition: "all 0.15s ease",
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.filter = "brightness(0.97)";
+                      e.currentTarget.style.backgroundColor = "#faf5ed";
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.filter = "none";
+                      e.currentTarget.style.backgroundColor = itemBg;
                     }}
                   >
                     <div style={{ display: "flex", alignItems: "flex-start", gap: "0.75rem" }}>
@@ -336,8 +336,8 @@ export const NotificationBell = () => {
                         {isWrongSlip ? (
                           <div
                             style={{
-                              backgroundColor: "#fee2e2",
-                              color: "#dc2626",
+                              backgroundColor: "#ffedd5",
+                              color: "#c2410c",
                               padding: "0.375rem",
                               borderRadius: "50%",
                               display: "flex",
@@ -360,8 +360,8 @@ export const NotificationBell = () => {
                         ) : isNewReceipt ? (
                           <div
                             style={{
-                              backgroundColor: "#dbeafe",
-                              color: "#2563eb",
+                              backgroundColor: "#fef3c7",
+                              color: "#b45309",
                               padding: "0.375rem",
                               borderRadius: "50%",
                               display: "flex",
@@ -372,8 +372,8 @@ export const NotificationBell = () => {
                         ) : (
                           <div
                             style={{
-                              backgroundColor: "#f1f5f9",
-                              color: "#64748b",
+                              backgroundColor: "#f5f5f4",
+                              color: "#78716c",
                               padding: "0.375rem",
                               borderRadius: "50%",
                               display: "flex",
@@ -406,7 +406,7 @@ export const NotificationBell = () => {
                                 width: "7px",
                                 height: "7px",
                                 borderRadius: "50%",
-                                backgroundColor: isWrongSlip ? "#ef4444" : "#2563eb",
+                                backgroundColor: isWrongSlip ? "#ea580c" : "#d97706",
                                 flexShrink: 0,
                               }}
                             />
@@ -417,7 +417,7 @@ export const NotificationBell = () => {
                           style={{
                             margin: "0.25rem 0 0.375rem 0",
                             fontSize: "0.8125rem",
-                            color: "#475569",
+                            color: "#57534e",
                             lineHeight: "1.4",
                             wordBreak: "break-word",
                           }}
@@ -432,7 +432,7 @@ export const NotificationBell = () => {
                               alignItems: "center",
                               gap: "0.25rem",
                               fontSize: "0.6875rem",
-                              color: "#94a3b8",
+                              color: "#a8a29e",
                             }}
                           >
                             <Clock size={11} />
@@ -447,8 +447,8 @@ export const NotificationBell = () => {
                           <span
                             style={{
                               fontSize: "0.6875rem",
-                              color: isWrongSlip ? "#dc2626" : "#2563eb",
-                              fontWeight: "600",
+                              color: isWrongSlip ? "#c2410c" : "#b45309",
+                              fontWeight: "700",
                               display: "inline-flex",
                               alignItems: "center",
                               gap: "2px",
@@ -468,15 +468,15 @@ export const NotificationBell = () => {
           {/* Drawer Footer: Link to Full Notifications Center */}
           <div
             style={{
-              padding: "0.75rem 1rem",
-              borderTop: "1px solid #f1f5f9",
-              backgroundColor: "#f8fafc",
+              padding: "0.75rem 1.125rem",
+              borderTop: "1px solid #ebe5dc",
+              backgroundColor: "#faf8f5",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
             }}
           >
-            <span style={{ fontSize: "0.75rem", color: "#64748b" }}>
+            <span style={{ fontSize: "0.75rem", color: "#78716c" }}>
               Showing {Math.min(5, notifications.length)} of {notifications.length} alerts
             </span>
             <button
@@ -487,7 +487,7 @@ export const NotificationBell = () => {
               style={{
                 background: "transparent",
                 border: "none",
-                color: "#2563eb",
+                color: "#c2410c",
                 fontSize: "0.8125rem",
                 fontWeight: "700",
                 cursor: "pointer",

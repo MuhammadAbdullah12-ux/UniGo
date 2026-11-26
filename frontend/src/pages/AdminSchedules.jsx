@@ -64,8 +64,8 @@ export const AdminSchedules = () => {
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
               <div
                 style={{
-                  backgroundColor: "#eff6ff",
-                  color: "#2563eb",
+                  backgroundColor: "#ffedd5",
+                  color: "#ea580c",
                   padding: "0.5rem",
                   borderRadius: "0.5rem",
                   display: "flex",
@@ -74,10 +74,10 @@ export const AdminSchedules = () => {
                 <Clock size={22} />
               </div>
               <div>
-                <h1 style={{ margin: 0, fontSize: "1.5rem", fontWeight: "800", color: "#0f172a" }}>
+                <h1 style={{ margin: 0, fontSize: "1.5rem", fontWeight: "800", color: "#1c1917" }}>
                   Campus Fleet Schedules & Friday Protocols
                 </h1>
-                <p style={{ margin: 0, fontSize: "0.875rem", color: "#64748b" }}>
+                <p style={{ margin: 0, fontSize: "0.875rem", color: "#78716c" }}>
                   Official departure schedules, early Friday timetable protocols, and bus terminal bay assignments.
                 </p>
               </div>
@@ -92,11 +92,11 @@ export const AdminSchedules = () => {
               gap: "0.375rem",
               padding: "0.5rem 0.875rem",
               backgroundColor: "#ffffff",
-              border: "1px solid #d1d5db",
+              border: "1px solid #ebe5dc",
               borderRadius: "0.5rem",
               fontSize: "0.8125rem",
               fontWeight: "600",
-              color: "#374151",
+              color: "#57534e",
               cursor: "pointer",
             }}
           >
@@ -122,34 +122,34 @@ export const AdminSchedules = () => {
               backgroundColor: "#ffffff",
               borderRadius: "0.875rem",
               padding: "1.25rem",
-              border: "1px solid #e2e8f0",
-              boxShadow: "0 1px 3px rgba(0,0,0,0.04)",
+              border: "1px solid #ebe5dc",
+              boxShadow: "0 2px 8px rgba(120, 80, 40, 0.03)",
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.75rem" }}>
-              <div style={{ backgroundColor: "#eff6ff", color: "#2563eb", padding: "0.45rem", borderRadius: "0.5rem" }}>
+              <div style={{ backgroundColor: "#ffedd5", color: "#ea580c", padding: "0.45rem", borderRadius: "0.5rem" }}>
                 <Calendar size={18} />
               </div>
               <div>
-                <h3 style={{ margin: 0, fontSize: "1rem", fontWeight: "800", color: "#0f172a" }}>
+                <h3 style={{ margin: 0, fontSize: "1rem", fontWeight: "800", color: "#1c1917" }}>
                   Regular Weekday Commute
                 </h3>
-                <span style={{ fontSize: "0.75rem", color: "#64748b" }}>Monday through Thursday</span>
+                <span style={{ fontSize: "0.75rem", color: "#78716c" }}>Monday through Thursday</span>
               </div>
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem", marginTop: "1rem" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.8125rem", borderBottom: "1px solid #f1f5f9", paddingBottom: "0.375rem" }}>
-                <span style={{ color: "#64748b" }}>Morning Campus Arrival:</span>
-                <strong style={{ color: "#0f172a" }}>8:25 AM</strong>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.8125rem", borderBottom: "1px solid #f5f0e8", paddingBottom: "0.375rem" }}>
+                <span style={{ color: "#78716c" }}>Morning Campus Arrival:</span>
+                <strong style={{ color: "#1c1917" }}>8:25 AM</strong>
               </div>
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.8125rem", borderBottom: "1px solid #f1f5f9", paddingBottom: "0.375rem" }}>
-                <span style={{ color: "#64748b" }}>Evening Departure:</span>
-                <strong style={{ color: "#2563eb", fontSize: "0.9375rem" }}>4:30 PM Sharp</strong>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.8125rem", borderBottom: "1px solid #f5f0e8", paddingBottom: "0.375rem" }}>
+                <span style={{ color: "#78716c" }}>Evening Departure:</span>
+                <strong style={{ color: "#c2410c", fontSize: "0.9375rem" }}>4:30 PM Sharp</strong>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.8125rem" }}>
-                <span style={{ color: "#64748b" }}>Departure Point:</span>
-                <strong style={{ color: "#0f172a" }}>Main Transport Terminal</strong>
+                <span style={{ color: "#78716c" }}>Departure Point:</span>
+                <strong style={{ color: "#1c1917" }}>Main Transport Terminal</strong>
               </div>
             </div>
           </div>
@@ -238,17 +238,17 @@ export const AdminSchedules = () => {
           style={{
             backgroundColor: "#ffffff",
             borderRadius: "0.875rem",
-            border: "1px solid #e2e8f0",
-            boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
+            border: "1px solid #ebe5dc",
+            boxShadow: "0 2px 8px rgba(120, 80, 40, 0.03)",
             overflow: "hidden",
             marginBottom: "1.5rem",
           }}
         >
-          <div style={{ padding: "1.125rem 1.25rem", borderBottom: "1px solid #e2e8f0", backgroundColor: "#fafafa" }}>
-            <h3 style={{ margin: 0, fontSize: "1rem", fontWeight: "800", color: "#0f172a" }}>
+          <div style={{ padding: "1.125rem 1.25rem", borderBottom: "1px solid #ebe5dc", backgroundColor: "#faf8f5" }}>
+            <h3 style={{ margin: 0, fontSize: "1rem", fontWeight: "800", color: "#1c1917" }}>
               Bus Terminal Bay Assignments & Operational Timetable
             </h3>
-            <span style={{ fontSize: "0.75rem", color: "#64748b" }}>
+            <span style={{ fontSize: "0.75rem", color: "#78716c" }}>
               Allocated parking bays at the FAST-NUCES CFD Campus Transit Terminal.
             </span>
           </div>
@@ -258,9 +258,9 @@ export const AdminSchedules = () => {
               <thead>
                 <tr
                   style={{
-                    backgroundColor: "#f8fafc",
-                    borderBottom: "1px solid #e2e8f0",
-                    color: "#475569",
+                    backgroundColor: "#faf8f5",
+                    borderBottom: "1px solid #ebe5dc",
+                    color: "#78716c",
                     fontSize: "0.75rem",
                     fontWeight: "700",
                     textTransform: "uppercase",
@@ -283,10 +283,10 @@ export const AdminSchedules = () => {
                     <tr
                       key={route.id}
                       style={{
-                        borderBottom: "1px solid #f1f5f9",
+                        borderBottom: "1px solid #f5f0e8",
                         transition: "background 0.15s ease",
                       }}
-                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#f8fafc")}
+                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#faf8f5")}
                       onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "transparent")}
                     >
                       {/* Terminal Bay */}
@@ -300,9 +300,9 @@ export const AdminSchedules = () => {
                             borderRadius: "0.375rem",
                             fontSize: "0.75rem",
                             fontWeight: "800",
-                            backgroundColor: "#eff6ff",
-                            color: "#1d4ed8",
-                            border: "1px solid #bfdbfe",
+                            backgroundColor: "#ffedd5",
+                            color: "#c2410c",
+                            border: "1px solid #fed7aa",
                           }}
                         >
                           <MapPin size={12} />
@@ -312,14 +312,14 @@ export const AdminSchedules = () => {
 
                       {/* Route Name */}
                       <td style={{ padding: "1rem 1.25rem" }}>
-                        <div style={{ fontWeight: "700", color: "#0f172a" }}>{route.name}</div>
-                        <div style={{ fontSize: "0.75rem", color: "#64748b" }}>
+                        <div style={{ fontWeight: "700", color: "#1c1917" }}>{route.name}</div>
+                        <div style={{ fontSize: "0.75rem", color: "#78716c" }}>
                           Arrival: 8:25 AM at Campus
                         </div>
                       </td>
 
                       {/* Regular Departure */}
-                      <td style={{ padding: "1rem 1.25rem", fontWeight: "700", color: "#1e3a8a" }}>
+                      <td style={{ padding: "1rem 1.25rem", fontWeight: "700", color: "#c2410c" }}>
                         4:30 PM
                       </td>
 
@@ -329,7 +329,7 @@ export const AdminSchedules = () => {
                       </td>
 
                       {/* Capacity */}
-                      <td style={{ padding: "1rem 1.25rem", fontSize: "0.8125rem", color: "#475569" }}>
+                      <td style={{ padding: "1rem 1.25rem", fontSize: "0.8125rem", color: "#78716c" }}>
                         {route.seats_total || 55} Seater
                       </td>
 
@@ -344,8 +344,8 @@ export const AdminSchedules = () => {
                             borderRadius: "9999px",
                             fontSize: "0.6875rem",
                             fontWeight: "700",
-                            backgroundColor: route.is_active ? "#dcfce7" : "#f1f5f9",
-                            color: route.is_active ? "#166534" : "#64748b",
+                            backgroundColor: route.is_active ? "#dcfce7" : "#f5f0e8",
+                            color: route.is_active ? "#166534" : "#78716c",
                           }}
                         >
                           <CheckCircle size={12} />
@@ -365,8 +365,8 @@ export const AdminSchedules = () => {
         ===================================================================== */}
         <div
           style={{
-            backgroundColor: "#f8fafc",
-            border: "1px solid #e2e8f0",
+            backgroundColor: "#ffffff",
+            border: "1px solid #ebe5dc",
             borderRadius: "0.75rem",
             padding: "1.25rem",
             display: "flex",
@@ -374,23 +374,24 @@ export const AdminSchedules = () => {
             alignItems: "center",
             justifyContent: "space-between",
             gap: "1rem",
+            boxShadow: "0 2px 8px rgba(120, 80, 40, 0.03)",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-            <div style={{ backgroundColor: "#2563eb", color: "#ffffff", padding: "0.5rem", borderRadius: "0.5rem", display: "flex" }}>
+            <div style={{ backgroundColor: "#ffedd5", color: "#c2410c", padding: "0.5rem", borderRadius: "0.5rem", display: "flex" }}>
               <Phone size={18} />
             </div>
             <div>
-              <h4 style={{ margin: 0, fontSize: "0.9375rem", fontWeight: "700", color: "#0f172a" }}>
+              <h4 style={{ margin: 0, fontSize: "0.9375rem", fontWeight: "700", color: "#1c1917" }}>
                 Campus Transport Dispatch & Emergency Coordination
               </h4>
-              <p style={{ margin: 0, fontSize: "0.8125rem", color: "#64748b" }}>
+              <p style={{ margin: 0, fontSize: "0.8125rem", color: "#78716c" }}>
                 For breakdown notifications, route re-routing, or driver coordination: (041) 111-128-128 Ext: 142
               </p>
             </div>
           </div>
 
-          <span style={{ fontSize: "0.75rem", color: "#64748b", fontWeight: "600" }}>
+          <span style={{ fontSize: "0.75rem", color: "#78716c", fontWeight: "600" }}>
             FAST-NUCES CFD Transport Office
           </span>
         </div>
