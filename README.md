@@ -8,7 +8,7 @@ The platform digitizes and unifies transport registration, context aware semeste
 
 ## 🏛️ System Architecture
 
-UniGo is structured as a decoupled client-server architecture enforcing strict Role-Based Access Control (RBAC) and privacy isolation:
+UniGo is structured as a decoupled client-server architecture enforcing strict Role Based Access Control (RBAC) and privacy isolation:
 
 ```text
                                  ┌────────────────────────────────────────────────────────┐
