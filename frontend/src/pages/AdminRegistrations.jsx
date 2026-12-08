@@ -258,9 +258,6 @@ export const AdminRegistrations = () => {
                 <h1 style={{ margin: 0, fontSize: "1.5rem", fontWeight: "800", color: "#0f172a" }}>
                   Master Student Registrations
                 </h1>
-                <p style={{ margin: 0, fontSize: "0.875rem", color: "#64748b" }}>
-                  Fleet-wide passenger roster across all 15 university bus routes and sectors.
-                </p>
               </div>
             </div>
           </div>
