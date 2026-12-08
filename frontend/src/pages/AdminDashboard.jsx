@@ -81,8 +81,54 @@ export const AdminDashboard = () => {
   const [rosterStudents, setRosterStudents] = useState([]);
   const [loadingRoster, setLoadingRoster] = useState(false);
 
+  // Route Pickup Points Table Modal State
+  const [isStopsModalOpen, setIsStopsModalOpen] = useState(false);
+  const [stopsRoute, setStopsRoute] = useState(null);
+
   const [submitting, setSubmitting] = useState(false);
   const [modalError, setModalError] = useState("");
+
+  // Avoid duplicating "Route N:" when route.name already begins with "Route"
+  const formatRouteTitle = (route) => {
+    const name = route?.name?.trim();
+    if (!name) return `Route ${route?.id ?? ""}`;
+    return /^route\b/i.test(name) ? name : `Route ${route.id}: ${name}`;
+  };
+
+  // Parse delimited pickup_points string into structured stop rows for readable table display
+  const parsePickupPoints = (rawPoints) => {
+    if (!rawPoints || !rawPoints.trim()) return [];
+    const trimmed = rawPoints.trim();
+    const hasPrimaryDelimiter = /(?:->|\||\r?\n)/.test(trimmed);
+    const segments = (hasPrimaryDelimiter
+      ? trimmed.split(/\s*(?:->|\||\r?\n)\s*/)
+      : trimmed.split(/\s*,\s*/)
+    )
+      .map((item) => item.trim())
+      .filter(Boolean);
+
+    return segments.map((segment, index) => {
+      const match = segment.match(/^(.*?)\s*\(([^()]+)\)\s*$/);
+      let location = segment;
+      let time = "";
+
+      if (match && /\d{1,2}:\d{2}|\b(?:am|pm)\b/i.test(match[2])) {
+        location = match[1].trim();
+        time = match[2].trim();
+      }
+
+      const isFirst = index === 0;
+      const isLast = index === segments.length - 1 && segments.length > 1;
+      const isCampus = /\bcampus\b/i.test(location);
+
+      return {
+        order: index + 1,
+        location,
+        time,
+        stage: isFirst ? "Starting Point" : isCampus || isLast ? "Final Destination" : "Pickup Stop",
+      };
+    });
+  };
 
   // Fetch all transport routes (including inactive for admin) & fleet metrics
   const fetchFleetData = async () => {
@@ -225,6 +271,12 @@ export const AdminDashboard = () => {
     } finally {
       setSubmitting(false);
     }
+  };
+
+  // Open Pickup Points Table Modal
+  const openStopsModal = (route) => {
+    setStopsRoute(route);
+    setIsStopsModalOpen(true);
   };
 
   // Open Route Passenger Roster Modal (Day 19 Step 4)
@@ -504,16 +556,33 @@ export const AdminDashboard = () => {
                       >
                         {/* Title */}
                         <td style={{ padding: "1rem 1.5rem" }}>
-                          <div style={{ fontWeight: "700", color: "#0f172a" }}>Route {r.id}: {r.name}</div>
+                          <div style={{ fontWeight: "700", color: "#0f172a" }}>{formatRouteTitle(r)}</div>
                           <div style={{ fontSize: "0.75rem", color: "#64748b" }}>FAST-NUCES Dedicated Transit</div>
                         </td>
 
                         {/* Stops */}
-                        <td style={{ padding: "1rem 1rem", color: "#475569", fontSize: "0.8125rem", maxWidth: "300px", lineHeight: "1.4" }}>
-                          <div style={{ display: "flex", alignItems: "flex-start", gap: "0.375rem" }}>
-                            <MapPin size={14} style={{ color: "#2563eb", marginTop: "2px", flexShrink: 0 }} />
-                            <span>{r.pickup_points || "Standard scheduled stops"}</span>
-                          </div>
+                        <td style={{ padding: "1rem 1rem" }}>
+                          <button
+                            onClick={() => openStopsModal(r)}
+                            title="View pickup points schedule table"
+                            style={{
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: "0.375rem",
+                              padding: "0.375rem 0.75rem",
+                              backgroundColor: "#f8fafc",
+                              color: "#1e3a8a",
+                              border: "1px solid #cbd5e1",
+                              borderRadius: "0.375rem",
+                              fontSize: "0.75rem",
+                              fontWeight: "700",
+                              cursor: "pointer",
+                              whiteSpace: "nowrap",
+                            }}
+                          >
+                            <MapPin size={13} color="#2563eb" />
+                            <span>View Stops</span>
+                          </button>
                         </td>
 
                         {/* Fee */}
@@ -821,7 +890,7 @@ export const AdminDashboard = () => {
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                 <Edit2 size={18} color="#93c5fd" />
                 <h3 style={{ margin: 0, fontSize: "1.125rem", fontWeight: "700" }}>
-                  Edit Route #{editingRoute.id}: {editingRoute.name}
+                  Edit {formatRouteTitle(editingRoute)}
                 </h3>
               </div>
               <button
@@ -1003,7 +1072,7 @@ export const AdminDashboard = () => {
                 <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                   <Bus size={20} />
                   <h3 style={{ margin: 0, fontSize: "1.125rem", fontWeight: "700" }}>
-                    Route {rosterRoute.id}: {rosterRoute.name} — Passenger Roster
+                    {formatRouteTitle(rosterRoute)} — Passenger Roster
                   </h3>
                 </div>
                 <p style={{ margin: "0.25rem 0 0 0", fontSize: "0.75rem", color: "#93c5fd" }}>
@@ -1125,6 +1194,200 @@ export const AdminDashboard = () => {
           </div>
         </div>
       )}
+
+      {/* =========================================================================
+          Route Pickup Points & Schedule Table Modal
+      ========================================================================= */}
+      {isStopsModalOpen && stopsRoute && (() => {
+        const parsedStops = parsePickupPoints(stopsRoute.pickup_points);
+        return (
+          <div
+            onClick={() => setIsStopsModalOpen(false)}
+            style={{
+              position: "fixed",
+              inset: 0,
+              backgroundColor: "rgba(15, 23, 42, 0.75)",
+              backdropFilter: "blur(3px)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              zIndex: 1200,
+              padding: "1rem",
+            }}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                backgroundColor: "#ffffff",
+                borderRadius: "1rem",
+                width: "100%",
+                maxWidth: "760px",
+                maxHeight: "85vh",
+                display: "flex",
+                flexDirection: "column",
+                boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.35)",
+                overflow: "hidden",
+                border: "1px solid #cbd5e1",
+              }}
+            >
+              {/* Modal Header */}
+              <div
+                style={{
+                  padding: "1.25rem 1.5rem",
+                  backgroundColor: "#1e3a8a",
+                  color: "#ffffff",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                }}
+              >
+                <div>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                    <MapPin size={20} />
+                    <h3 style={{ margin: 0, fontSize: "1.125rem", fontWeight: "700" }}>
+                      {formatRouteTitle(stopsRoute)} — Pickup Points
+                    </h3>
+                  </div>
+                  <p style={{ margin: "0.25rem 0 0 0", fontSize: "0.75rem", color: "#93c5fd" }}>
+                    {parsedStops.length} scheduled stop{parsedStops.length === 1 ? "" : "s"} • Semester Fee: Rs. {Number(stopsRoute.fee_amount).toLocaleString()} • {stopsRoute.is_active ? "Active" : "Inactive"}
+                  </p>
+                </div>
+
+                <button
+                  onClick={() => setIsStopsModalOpen(false)}
+                  style={{
+                    background: "rgba(255,255,255,0.15)",
+                    border: "none",
+                    color: "#ffffff",
+                    borderRadius: "0.375rem",
+                    cursor: "pointer",
+                    padding: "0.375rem",
+                    display: "flex",
+                  }}
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              {/* Stops Table */}
+              <div style={{ flex: 1, overflowY: "auto", padding: "1.25rem 1.5rem" }}>
+                {parsedStops.length === 0 ? (
+                  <div style={{ padding: "3rem 1rem", textAlign: "center", color: "#64748b" }}>
+                    <MapPin size={36} style={{ color: "#94a3b8", margin: "0 auto 0.75rem auto" }} />
+                    <h4 style={{ margin: "0 0 0.25rem 0", color: "#0f172a", fontSize: "1rem" }}>
+                      No Pickup Points Listed
+                    </h4>
+                    <p style={{ margin: 0, fontSize: "0.875rem" }}>
+                      Standard scheduled stops apply. Use Edit Route to add detailed stop timings.
+                    </p>
+                  </div>
+                ) : (
+                  <div style={{ border: "1px solid #e2e8f0", borderRadius: "0.75rem", overflow: "hidden" }}>
+                    <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: "0.8125rem" }}>
+                      <thead>
+                        <tr style={{ backgroundColor: "#f8fafc", borderBottom: "1px solid #e2e8f0", color: "#475569", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.04em" }}>
+                          <th style={{ padding: "0.75rem 1rem", width: "70px" }}>Stop #</th>
+                          <th style={{ padding: "0.75rem 1rem" }}>Pickup Point / Location</th>
+                          <th style={{ padding: "0.75rem 1rem", width: "150px" }}>Timing</th>
+                          <th style={{ padding: "0.75rem 1rem", width: "160px", textAlign: "right" }}>Stage</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {parsedStops.map((stop) => {
+                          const stageColors =
+                            stop.stage === "Starting Point"
+                              ? { bg: "#eff6ff", color: "#1d4ed8", border: "#bfdbfe" }
+                              : stop.stage === "Final Destination"
+                              ? { bg: "#ecfdf5", color: "#047857", border: "#a7f3d0" }
+                              : { bg: "#f8fafc", color: "#475569", border: "#e2e8f0" };
+
+                          return (
+                            <tr key={stop.order} style={{ borderBottom: "1px solid #f1f5f9" }}>
+                              <td style={{ padding: "0.75rem 1rem", fontWeight: "700", color: "#64748b" }}>
+                                {String(stop.order).padStart(2, "0")}
+                              </td>
+                              <td style={{ padding: "0.75rem 1rem", fontWeight: "600", color: "#0f172a" }}>
+                                {stop.location}
+                              </td>
+                              <td style={{ padding: "0.75rem 1rem", color: "#334155" }}>
+                                {stop.time ? (
+                                  <span style={{ display: "inline-flex", alignItems: "center", gap: "0.375rem", fontWeight: "600" }}>
+                                    <Clock size={13} color="#2563eb" />
+                                    {stop.time}
+                                  </span>
+                                ) : (
+                                  <span style={{ color: "#94a3b8" }}>—</span>
+                                )}
+                              </td>
+                              <td style={{ padding: "0.75rem 1rem", textAlign: "right" }}>
+                                <span
+                                  style={{
+                                    display: "inline-block",
+                                    padding: "0.2rem 0.625rem",
+                                    borderRadius: "9999px",
+                                    fontSize: "0.7rem",
+                                    fontWeight: "700",
+                                    backgroundColor: stageColors.bg,
+                                    color: stageColors.color,
+                                    border: `1px solid ${stageColors.border}`,
+                                  }}
+                                >
+                                  {stop.stage}
+                                </span>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+
+              {/* Modal Footer */}
+              <div style={{ padding: "0.875rem 1.5rem", borderTop: "1px solid #e2e8f0", backgroundColor: "#f8fafc", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <button
+                  onClick={() => {
+                    setIsStopsModalOpen(false);
+                    openEditModal(stopsRoute);
+                  }}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.375rem",
+                    padding: "0.5rem 1rem",
+                    backgroundColor: "#eff6ff",
+                    color: "#1e40af",
+                    border: "1px solid #bfdbfe",
+                    borderRadius: "0.375rem",
+                    fontSize: "0.8125rem",
+                    fontWeight: "600",
+                    cursor: "pointer",
+                  }}
+                >
+                  <Edit2 size={13} />
+                  <span>Edit Stops</span>
+                </button>
+
+                <button
+                  onClick={() => setIsStopsModalOpen(false)}
+                  style={{
+                    padding: "0.5rem 1.25rem",
+                    backgroundColor: "#ffffff",
+                    border: "1px solid #cbd5e1",
+                    borderRadius: "0.375rem",
+                    fontSize: "0.8125rem",
+                    fontWeight: "600",
+                    cursor: "pointer",
+                  }}
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </Layout>
   );
 };
