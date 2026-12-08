@@ -1,6 +1,6 @@
 # UniGo — Automated Campus Transport & Fee Verification System
 
-**UniGo** is an enterprise-grade campus transit operations and student fee reconciliation platform engineered for higher education institutions (modeled on FAST-NUCES Chiniot-Faisalabad Campus operations)
+**UniGo** is an enterprise grade campus transit operations and student fee reconciliation platform engineered for higher education institutions (modeled on FAST-NUCES Chiniot-Faisalabad Campus operations)
 
 The platform digitizes and unifies transport registration, context aware semester billing, bank challan verification, and vehicle fleet management across three dedicated role-based portals: **Student Commuter**, **Accounts Officer**, and **Transport Administrator**.
 
