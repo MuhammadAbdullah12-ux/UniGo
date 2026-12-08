@@ -32,11 +32,375 @@ import {
   ChevronRight,
   ShieldCheck,
   AlertTriangle,
+  ArrowUp,
+  ArrowDown,
+  Trash2,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import API from "../api/client";
 import Layout from "../components/Layout";
 import StatusBadge from "../components/StatusBadge";
+
+const HOURS_12 = Array.from({ length: 12 }, (_, i) => String(i + 1));
+const MINUTES_60 = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, "0"));
+
+// Parse strings like "7:05 AM" (or 24h "14:30") into discrete 12-hour selector parts
+const parseTimeParts = (rawTime) => {
+  if (!rawTime || !rawTime.trim()) {
+    return { hour: "", minute: "", period: "AM" };
+  }
+  const match = rawTime.trim().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
+  if (!match) {
+    return { hour: "", minute: "", period: "AM" };
+  }
+  let hourNum = Number(match[1]);
+  const minute = match[2].padStart(2, "0");
+  let period = match[3] ? match[3].toUpperCase() : "";
+
+  if (!period) {
+    period = hourNum >= 12 ? "PM" : "AM";
+    hourNum = hourNum % 12 || 12;
+  } else if (hourNum === 0) {
+    hourNum = 12;
+  } else if (hourNum > 12) {
+    hourNum = hourNum % 12 || 12;
+  }
+
+  return { hour: String(hourNum), minute, period };
+};
+
+const formatTimeParts = ({ hour, minute, period }) => {
+  if (!hour) return "";
+  const safeMinute = minute || "00";
+  const safePeriod = period || "AM";
+  return `${hour}:${safeMinute} ${safePeriod}`;
+};
+
+// Structured form editor for adding, reordering, and removing route pickup stops
+const PickupStopsEditor = ({ stops, onChange }) => {
+  const handleAddStop = () => {
+    onChange([...stops, { location: "", time: "" }]);
+  };
+
+  const handleFieldChange = (index, field, value) => {
+    const updated = stops.map((stop, idx) =>
+      idx === index ? { ...stop, [field]: value } : stop
+    );
+    onChange(updated);
+  };
+
+  const handleTimePartChange = (index, part, value) => {
+    const current = parseTimeParts(stops[index]?.time);
+    let next = { ...current, [part]: value };
+
+    if (part === "hour" && !value) {
+      handleFieldChange(index, "time", "");
+      return;
+    }
+    if (part === "hour" && value && !next.minute) {
+      next.minute = "00";
+    }
+    if (part === "minute" && value && !next.hour) {
+      next.hour = "7";
+    }
+    if (part === "period" && !next.hour) {
+      next.hour = "7";
+      if (!next.minute) next.minute = "00";
+    }
+
+    handleFieldChange(index, "time", formatTimeParts(next));
+  };
+
+  const handleMove = (index, direction) => {
+    const targetIndex = index + direction;
+    if (targetIndex < 0 || targetIndex >= stops.length) return;
+    const updated = [...stops];
+    [updated[index], updated[targetIndex]] = [updated[targetIndex], updated[index]];
+    onChange(updated);
+  };
+
+  const handleRemove = (index) => {
+    onChange(stops.filter((_, idx) => idx !== index));
+  };
+
+  return (
+    <div style={{ marginBottom: "1rem" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.5rem" }}>
+        <label style={{ fontSize: "0.8125rem", fontWeight: "700", color: "#374151" }}>
+          Pickup Points / Scheduled Stops ({stops.length})
+        </label>
+        <button
+          type="button"
+          onClick={handleAddStop}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "0.3rem",
+            padding: "0.3rem 0.65rem",
+            backgroundColor: "#eff6ff",
+            color: "#1e40af",
+            border: "1px solid #bfdbfe",
+            borderRadius: "0.375rem",
+            fontSize: "0.75rem",
+            fontWeight: "700",
+            cursor: "pointer",
+          }}
+        >
+          <PlusCircle size={13} />
+          <span>Add Stop</span>
+        </button>
+      </div>
+
+      <div
+        style={{
+          border: "1px solid #cbd5e1",
+          borderRadius: "0.5rem",
+          backgroundColor: "#f8fafc",
+          overflow: "hidden",
+        }}
+      >
+        {stops.length > 0 && (
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "32px 1fr 215px 92px",
+              gap: "0.5rem",
+              alignItems: "center",
+              padding: "0.5rem 0.75rem",
+              backgroundColor: "#f1f5f9",
+              borderBottom: "1px solid #e2e8f0",
+              fontSize: "0.6875rem",
+              fontWeight: "700",
+              color: "#475569",
+              textTransform: "uppercase",
+              letterSpacing: "0.04em",
+            }}
+          >
+            <span style={{ textAlign: "center" }}>#</span>
+            <span>Stop Location</span>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "0.3rem" }}>
+              <Clock size={12} color="#2563eb" />
+              <span>Pickup Time</span>
+            </span>
+            <span style={{ textAlign: "right" }}>Actions</span>
+          </div>
+        )}
+
+        <div
+          style={{
+            maxHeight: "230px",
+            overflowY: "auto",
+            padding: "0.5rem",
+            display: "flex",
+            flexDirection: "column",
+            gap: "0.45rem",
+          }}
+        >
+          {stops.length === 0 ? (
+            <div style={{ padding: "1.25rem 0.75rem", textAlign: "center", color: "#64748b", fontSize: "0.8125rem" }}>
+              No pickup stops added yet. Click <strong>Add Stop</strong> to add stops and timings.
+            </div>
+          ) : (
+            stops.map((stop, index) => {
+              const { hour, minute, period } = parseTimeParts(stop.time);
+              const timeSelectStyle = {
+                padding: "0.25rem 0.15rem",
+                border: "none",
+                outline: "none",
+                fontSize: "0.8125rem",
+                fontWeight: "700",
+                backgroundColor: "transparent",
+                color: hour ? "#0f172a" : "#64748b",
+                cursor: "pointer",
+              };
+
+              return (
+                <div
+                  key={index}
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "32px 1fr 215px 92px",
+                    gap: "0.5rem",
+                    alignItems: "center",
+                    backgroundColor: "#ffffff",
+                    padding: "0.4rem 0.5rem",
+                    borderRadius: "0.375rem",
+                    border: "1px solid #e2e8f0",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: "0.75rem",
+                      fontWeight: "700",
+                      color: "#64748b",
+                      textAlign: "center",
+                    }}
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+
+                  <input
+                    type="text"
+                    placeholder="Stop location (e.g. Chenab Garden)"
+                    value={stop.location}
+                    onChange={(e) => handleFieldChange(index, "location", e.target.value)}
+                    style={{
+                      width: "100%",
+                      padding: "0.42rem 0.6rem",
+                      borderRadius: "0.375rem",
+                      border: "1px solid #cbd5e1",
+                      fontSize: "0.8125rem",
+                      boxSizing: "border-box",
+                    }}
+                  />
+
+                  {/* Unified Pickup Time Picker Control */}
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      border: "1px solid #cbd5e1",
+                      borderRadius: "0.375rem",
+                      backgroundColor: "#f8fafc",
+                      padding: "0.2rem 0.35rem",
+                      boxSizing: "border-box",
+                    }}
+                  >
+                    <div style={{ display: "flex", alignItems: "center", gap: "0.1rem" }}>
+                      <Clock size={13} color="#2563eb" style={{ marginRight: "0.2rem", flexShrink: 0 }} />
+                      <select
+                        aria-label={`Stop ${index + 1} hour`}
+                        value={hour}
+                        onChange={(e) => handleTimePartChange(index, "hour", e.target.value)}
+                        style={{ ...timeSelectStyle, width: "42px" }}
+                      >
+                        <option value="">Hr</option>
+                        {HOURS_12.map((h) => (
+                          <option key={h} value={h}>
+                            {h}
+                          </option>
+                        ))}
+                      </select>
+
+                      <span style={{ fontWeight: "800", color: "#475569", fontSize: "0.8125rem" }}>:</span>
+
+                      <select
+                        aria-label={`Stop ${index + 1} minute`}
+                        value={minute}
+                        onChange={(e) => handleTimePartChange(index, "minute", e.target.value)}
+                        style={{ ...timeSelectStyle, width: "46px" }}
+                      >
+                        <option value="">Min</option>
+                        {MINUTES_60.map((m) => (
+                          <option key={m} value={m}>
+                            {m}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div
+                      role="group"
+                      aria-label={`Stop ${index + 1} AM or PM`}
+                      style={{
+                        display: "inline-flex",
+                        backgroundColor: "#e2e8f0",
+                        borderRadius: "0.25rem",
+                        padding: "2px",
+                        gap: "2px",
+                      }}
+                    >
+                      {["AM", "PM"].map((p) => {
+                        const isSelected = period === p;
+                        return (
+                          <button
+                            key={p}
+                            type="button"
+                            onClick={() => handleTimePartChange(index, "period", p)}
+                            style={{
+                              padding: "0.2rem 0.42rem",
+                              borderRadius: "0.2rem",
+                              border: "none",
+                              fontSize: "0.6875rem",
+                              fontWeight: "700",
+                              cursor: "pointer",
+                              backgroundColor: isSelected ? "#1e3a8a" : "transparent",
+                              color: isSelected ? "#ffffff" : "#475569",
+                            }}
+                          >
+                            {p}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: "0.25rem" }}>
+                    <button
+                      type="button"
+                      onClick={() => handleMove(index, -1)}
+                      disabled={index === 0}
+                      title="Move stop up"
+                      style={{
+                        padding: "0.35rem",
+                        borderRadius: "0.375rem",
+                        border: "1px solid #e2e8f0",
+                        backgroundColor: "#f8fafc",
+                        color: index === 0 ? "#cbd5e1" : "#475569",
+                        cursor: index === 0 ? "not-allowed" : "pointer",
+                        display: "flex",
+                      }}
+                    >
+                      <ArrowUp size={13} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleMove(index, 1)}
+                      disabled={index === stops.length - 1}
+                      title="Move stop down"
+                      style={{
+                        padding: "0.35rem",
+                        borderRadius: "0.375rem",
+                        border: "1px solid #e2e8f0",
+                        backgroundColor: "#f8fafc",
+                        color: index === stops.length - 1 ? "#cbd5e1" : "#475569",
+                        cursor: index === stops.length - 1 ? "not-allowed" : "pointer",
+                        display: "flex",
+                      }}
+                    >
+                      <ArrowDown size={13} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleRemove(index)}
+                      title="Remove stop"
+                      style={{
+                        padding: "0.35rem",
+                        borderRadius: "0.375rem",
+                        border: "1px solid #fecaca",
+                        backgroundColor: "#fef2f2",
+                        color: "#dc2626",
+                        cursor: "pointer",
+                        display: "flex",
+                      }}
+                    >
+                      <Trash2 size={13} />
+                    </button>
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+      </div>
+
+      <span style={{ fontSize: "0.6875rem", color: "#64748b", display: "block", marginTop: "0.3rem" }}>
+        Enter stop names and timings separately — brackets and route arrows are formatted automatically.
+      </span>
+    </div>
+  );
+};
 
 export const AdminDashboard = () => {
   const { user } = useAuth();
@@ -59,7 +423,7 @@ export const AdminDashboard = () => {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [newRoute, setNewRoute] = useState({
     name: "",
-    pickup_points: "",
+    stops: [{ location: "", time: "" }],
     fee_amount: 36000,
     seats_total: 55,
   });
@@ -69,7 +433,7 @@ export const AdminDashboard = () => {
   const [editingRoute, setEditingRoute] = useState(null);
   const [editForm, setEditForm] = useState({
     name: "",
-    pickup_points: "",
+    stops: [],
     fee_amount: 36000,
     seats_total: 55,
     is_active: true,
@@ -130,6 +494,19 @@ export const AdminDashboard = () => {
     });
   };
 
+  // Serialize structured stop rows back into the backend's delimited pickup_points string
+  const serializePickupPoints = (stops) => {
+    const formatted = (stops || [])
+      .map((s) => ({
+        location: (s.location || "").trim(),
+        time: (s.time || "").trim(),
+      }))
+      .filter((s) => s.location.length > 0)
+      .map((s) => (s.time ? `${s.location} (${s.time})` : s.location))
+      .join(" -> ");
+    return formatted || null;
+  };
+
   // Fetch all transport routes (including inactive for admin) & fleet metrics
   const fetchFleetData = async () => {
     try {
@@ -185,7 +562,10 @@ export const AdminDashboard = () => {
     setEditingRoute(route);
     setEditForm({
       name: route.name,
-      pickup_points: route.pickup_points || "",
+      stops: parsePickupPoints(route.pickup_points).map(({ location, time }) => ({
+        location,
+        time,
+      })),
       fee_amount: route.fee_amount,
       seats_total: route.seats_total,
       is_active: route.is_active,
@@ -220,13 +600,13 @@ export const AdminDashboard = () => {
       setModalError("");
       await API.post("/routes", {
         name: newRoute.name.trim(),
-        pickup_points: newRoute.pickup_points.trim() || null,
+        pickup_points: serializePickupPoints(newRoute.stops),
         fee_amount: Number(newRoute.fee_amount) || 36000,
         seats_total: Number(newRoute.seats_total) || 55,
         is_active: true,
       });
       setIsAddModalOpen(false);
-      setNewRoute({ name: "", pickup_points: "", fee_amount: 36000, seats_total: 55 });
+      setNewRoute({ name: "", stops: [{ location: "", time: "" }], fee_amount: 36000, seats_total: 55 });
       await fetchFleetData();
     } catch (err) {
       console.error("Failed to create route:", err);
@@ -257,7 +637,7 @@ export const AdminDashboard = () => {
       setModalError("");
       await API.put(`/routes/${editingRoute.id}`, {
         name: editForm.name.trim(),
-        pickup_points: editForm.pickup_points.trim() || null,
+        pickup_points: serializePickupPoints(editForm.stops),
         fee_amount: Number(editForm.fee_amount) || 36000,
         seats_total: seatsTotal,
         is_active: editForm.is_active,
@@ -725,7 +1105,10 @@ export const AdminDashboard = () => {
               backgroundColor: "#ffffff",
               borderRadius: "1rem",
               width: "100%",
-              maxWidth: "520px",
+              maxWidth: "720px",
+              maxHeight: "90vh",
+              display: "flex",
+              flexDirection: "column",
               boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
               overflow: "hidden",
               border: "1px solid #e5e7eb",
@@ -739,6 +1122,7 @@ export const AdminDashboard = () => {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
+                flexShrink: 0,
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
@@ -755,7 +1139,7 @@ export const AdminDashboard = () => {
               </button>
             </div>
 
-            <form onSubmit={handleCreateRoute} style={{ padding: "1.5rem" }}>
+            <form onSubmit={handleCreateRoute} style={{ padding: "1.5rem", overflowY: "auto" }}>
               {modalError && (
                 <div
                   style={{
@@ -786,18 +1170,10 @@ export const AdminDashboard = () => {
                 />
               </div>
 
-              <div style={{ marginBottom: "1rem" }}>
-                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: "700", color: "#374151", marginBottom: "0.375rem" }}>
-                  Pickup Points / Scheduled Stops (comma-separated):
-                </label>
-                <textarea
-                  rows={3}
-                  placeholder="e.g. Gate 1, Chowk, Bypass, Mall, Main Campus"
-                  value={newRoute.pickup_points}
-                  onChange={(e) => setNewRoute({ ...newRoute, pickup_points: e.target.value })}
-                  style={{ width: "100%", padding: "0.625rem", borderRadius: "0.5rem", border: "1px solid #cbd5e1", fontSize: "0.875rem", fontFamily: "inherit", boxSizing: "border-box" }}
-                />
-              </div>
+              <PickupStopsEditor
+                stops={newRoute.stops}
+                onChange={(stops) => setNewRoute({ ...newRoute, stops })}
+              />
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", marginBottom: "1.5rem" }}>
                 <div>
@@ -871,7 +1247,10 @@ export const AdminDashboard = () => {
               backgroundColor: "#ffffff",
               borderRadius: "1rem",
               width: "100%",
-              maxWidth: "520px",
+              maxWidth: "720px",
+              maxHeight: "90vh",
+              display: "flex",
+              flexDirection: "column",
               boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
               overflow: "hidden",
               border: "1px solid #e5e7eb",
@@ -885,6 +1264,7 @@ export const AdminDashboard = () => {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
+                flexShrink: 0,
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
@@ -901,7 +1281,7 @@ export const AdminDashboard = () => {
               </button>
             </div>
 
-            <form onSubmit={handleUpdateRoute} style={{ padding: "1.5rem" }}>
+            <form onSubmit={handleUpdateRoute} style={{ padding: "1.5rem", overflowY: "auto" }}>
               {modalError && (
                 <div
                   style={{
@@ -935,17 +1315,10 @@ export const AdminDashboard = () => {
                 />
               </div>
 
-              <div style={{ marginBottom: "1rem" }}>
-                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: "700", color: "#374151", marginBottom: "0.375rem" }}>
-                  Pickup Points / Scheduled Stops:
-                </label>
-                <textarea
-                  rows={3}
-                  value={editForm.pickup_points}
-                  onChange={(e) => setEditForm({ ...editForm, pickup_points: e.target.value })}
-                  style={{ width: "100%", padding: "0.625rem", borderRadius: "0.5rem", border: "1px solid #cbd5e1", fontSize: "0.875rem", fontFamily: "inherit", boxSizing: "border-box" }}
-                />
-              </div>
+              <PickupStopsEditor
+                stops={editForm.stops}
+                onChange={(stops) => setEditForm({ ...editForm, stops })}
+              />
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", marginBottom: "1.25rem" }}>
                 <div>
