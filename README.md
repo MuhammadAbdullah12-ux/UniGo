@@ -164,7 +164,7 @@ UniGo/
     └── src/
         ├── main.jsx                # React DOM mount
         ├── App.jsx                 # Client router and role protection tree
-        ├── index.css & App.css     # Base styling and design tokens
+        ├── index.css               # Base styling and design tokens
         ├── api/
         │   └── client.js           # Axios instance with request/response interceptors
         ├── context/
