@@ -1,13 +1,15 @@
 /**
  * Universal Login Page for UniGo.
  * Authenticates students, accounts officers, and transport admins.
- * Automatically steers the user to their respective portal based on role claims.
+ * Styled in the warm orange, white, and peach theme with a low-opacity background logo watermark.
  */
 
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { AlertCircle, ArrowRight } from "lucide-react";
 import API from "../api/client";
 import { useAuth } from "../context/AuthContext";
+import UniGoLogo from "../components/UniGoLogo";
 
 export const Login = () => {
   const navigate = useNavigate();
@@ -62,139 +64,256 @@ export const Login = () => {
   };
 
   return (
-    <div style={styles.container}>
-      <div style={styles.card}>
-        <div style={styles.header}>
-          <h1 style={styles.logoTitle}>UniGo</h1>
-          <p style={styles.subtitle}>Campus Transport & Fee Management Portal</p>
+    <div
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: "#faf8f5",
+        padding: "1.5rem",
+      }}
+    >
+      {/* =====================================================================
+          Main Login Card
+      ===================================================================== */}
+      <div
+        style={{
+          backgroundColor: "#ffffff",
+          borderRadius: "1rem",
+          border: "1px solid #ebe5dc",
+          padding: "2.5rem 2.25rem",
+          width: "100%",
+          maxWidth: "420px",
+          boxShadow: "0 4px 20px rgba(120, 80, 40, 0.06), 0 1px 3px rgba(120, 80, 40, 0.04)",
+          position: "relative",
+          zIndex: 1,
+        }}
+      >
+        {/* Brand Header */}
+        <div style={{ textAlign: "center", marginBottom: "1.75rem" }}>
+          {/* Official UniGo Emblem Logo */}
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: "0.875rem" }}>
+            <UniGoLogo size={120} />
+          </div>
+          <h1
+            style={{
+              margin: "0 0 0.25rem 0",
+              fontSize: "1.75rem",
+              fontWeight: "700",
+              color: "#1c1917",
+              letterSpacing: "-0.02em",
+              lineHeight: "1.2",
+            }}
+          >
+            UniGo
+          </h1>
+
+          <p
+            style={{
+              margin: "0 0 0.5rem 0",
+              color: "#78716c",
+              fontSize: "0.875rem",
+              lineHeight: "1.4",
+            }}
+          >
+            Campus Transport & Fee Management Portal
+          </p>
+
+          <span
+            style={{
+              display: "inline-block",
+              fontSize: "0.6875rem",
+              fontWeight: "700",
+              color: "#c2410c",
+              backgroundColor: "#ffedd5",
+              border: "1px solid #fed7aa",
+              padding: "0.15rem 0.6rem",
+              borderRadius: "9999px",
+              letterSpacing: "0.04em",
+              textTransform: "uppercase",
+            }}
+          >
+            FAST-NUCES CFD Campus
+          </span>
         </div>
 
-        {error && <div style={styles.errorBox}>{error}</div>}
+        {/* Error Feedback Box */}
+        {error && (
+          <div
+            style={{
+              backgroundColor: "#fff7ed",
+              border: "1px solid #fed7aa",
+              color: "#c2410c",
+              padding: "0.75rem 1rem",
+              borderRadius: "0.5rem",
+              fontSize: "0.8125rem",
+              marginBottom: "1.25rem",
+              display: "flex",
+              alignItems: "center",
+              gap: "0.5rem",
+              lineHeight: "1.4",
+            }}
+          >
+            <AlertCircle size={16} style={{ flexShrink: 0 }} />
+            <span>{error}</span>
+          </div>
+        )}
 
-        <form onSubmit={handleSubmit} style={styles.form}>
-          <div style={styles.formGroup}>
-            <label style={styles.label}>Roll No or Email Address</label>
+        {/* Login Form */}
+        <form onSubmit={handleSubmit}>
+          <div style={{ marginBottom: "1.25rem" }}>
+            <label
+              htmlFor="login-identifier"
+              style={{
+                display: "block",
+                fontSize: "0.75rem",
+                fontWeight: "600",
+                color: "#78716c",
+                textTransform: "uppercase",
+                letterSpacing: "0.04em",
+                marginBottom: "0.35rem",
+              }}
+            >
+              Roll No or Email Address
+            </label>
             <input
+              id="login-identifier"
               type="text"
               required
-              placeholder="e.g., 23F-0509 or admin@unigo.test"
+              placeholder="e.g. 23F-0787 or admin@unigo.test"
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
-              style={styles.input}
+              style={{
+                width: "100%",
+                padding: "0.65rem 0.875rem",
+                backgroundColor: "#faf8f5",
+                border: "1px solid #ebe5dc",
+                borderRadius: "0.5rem",
+                fontSize: "0.875rem",
+                color: "#1c1917",
+                outline: "none",
+                transition: "all 0.15s ease",
+                boxSizing: "border-box",
+              }}
+              onFocus={(e) => {
+                e.target.style.backgroundColor = "#ffffff";
+                e.target.style.borderColor = "#ea580c";
+                e.target.style.boxShadow = "0 0 0 3px rgba(234, 88, 12, 0.1)";
+              }}
+              onBlur={(e) => {
+                e.target.style.backgroundColor = "#faf8f5";
+                e.target.style.borderColor = "#ebe5dc";
+                e.target.style.boxShadow = "none";
+              }}
             />
           </div>
 
-          <div style={styles.formGroup}>
-            <label style={styles.label}>Password</label>
+          <div style={{ marginBottom: "1.5rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.35rem" }}>
+              <label
+                htmlFor="login-password"
+                style={{
+                  fontSize: "0.75rem",
+                  fontWeight: "600",
+                  color: "#78716c",
+                  textTransform: "uppercase",
+                  letterSpacing: "0.04em",
+                }}
+              >
+                Password
+              </label>
+            </div>
             <input
+              id="login-password"
               type="password"
               required
               placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              style={styles.input}
+              style={{
+                width: "100%",
+                padding: "0.65rem 0.875rem",
+                backgroundColor: "#faf8f5",
+                border: "1px solid #ebe5dc",
+                borderRadius: "0.5rem",
+                fontSize: "0.875rem",
+                color: "#1c1917",
+                outline: "none",
+                transition: "all 0.15s ease",
+                boxSizing: "border-box",
+              }}
+              onFocus={(e) => {
+                e.target.style.backgroundColor = "#ffffff";
+                e.target.style.borderColor = "#ea580c";
+                e.target.style.boxShadow = "0 0 0 3px rgba(234, 88, 12, 0.1)";
+              }}
+              onBlur={(e) => {
+                e.target.style.backgroundColor = "#faf8f5";
+                e.target.style.borderColor = "#ebe5dc";
+                e.target.style.boxShadow = "none";
+              }}
             />
           </div>
 
-          <button type="submit" disabled={loading} style={styles.button}>
-            {loading ? "Authenticating..." : "Sign In"}
+          <button
+            type="submit"
+            disabled={loading}
+            style={{
+              width: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "0.5rem",
+              padding: "0.75rem",
+              backgroundColor: "#c2410c",
+              color: "#ffffff",
+              border: "none",
+              borderRadius: "0.5rem",
+              fontSize: "0.875rem",
+              fontWeight: "600",
+              cursor: loading ? "not-allowed" : "pointer",
+              boxShadow: "0 2px 8px rgba(194, 65, 12, 0.25)",
+              transition: "all 0.15s ease",
+            }}
+            onMouseEnter={(e) => {
+              if (!loading) e.currentTarget.style.backgroundColor = "#9a3412";
+            }}
+            onMouseLeave={(e) => {
+              if (!loading) e.currentTarget.style.backgroundColor = "#c2410c";
+            }}
+          >
+            {loading ? (
+              <span>Authenticating...</span>
+            ) : (
+              <>
+                <span>Sign In</span>
+                <ArrowRight size={15} />
+              </>
+            )}
           </button>
         </form>
 
-        <div style={styles.footer}>
+        {/* Footer Navigation */}
+        <div style={{ marginTop: "1.5rem", textAlign: "center", fontSize: "0.8125rem", color: "#78716c" }}>
           <span>New student? </span>
-          <Link to="/register" style={styles.link}>Register for Transport</Link>
+          <Link
+            to="/register"
+            style={{
+              color: "#c2410c",
+              fontWeight: "600",
+              textDecoration: "none",
+              transition: "color 0.15s ease",
+            }}
+            onMouseEnter={(e) => (e.target.style.color = "#9a3412")}
+            onMouseLeave={(e) => (e.target.style.color = "#c2410c")}
+          >
+            Register for Transport →
+          </Link>
         </div>
       </div>
     </div>
   );
 };
 
-const styles = {
-  container: {
-    minHeight: "100vh",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#f1f5f9",
-    padding: "1rem",
-  },
-  card: {
-    backgroundColor: "#ffffff",
-    borderRadius: "12px",
-    padding: "2.5rem",
-    width: "100%",
-    maxWidth: "420px",
-    boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)",
-  },
-  header: {
-    textAlign: "center",
-    marginBottom: "2rem",
-  },
-  logoTitle: {
-    fontSize: "2.25rem",
-    fontWeight: "800",
-    color: "#1e3a8a",
-    letterSpacing: "-0.5px",
-  },
-  subtitle: {
-    color: "#64748b",
-    fontSize: "0.9rem",
-    marginTop: "0.25rem",
-  },
-  errorBox: {
-    backgroundColor: "#fef2f2",
-    color: "#dc2626",
-    padding: "0.75rem",
-    borderRadius: "8px",
-    fontSize: "0.875rem",
-    marginBottom: "1.25rem",
-    border: "1px solid #fecaca",
-  },
-  form: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "1.25rem",
-  },
-  formGroup: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "0.5rem",
-  },
-  label: {
-    fontSize: "0.875rem",
-    fontWeight: "600",
-    color: "#334155",
-  },
-  input: {
-    padding: "0.75rem",
-    borderRadius: "8px",
-    border: "1px solid #cbd5e1",
-    fontSize: "0.95rem",
-    outline: "none",
-  },
-  button: {
-    backgroundColor: "#1e3a8a",
-    color: "#ffffff",
-    padding: "0.85rem",
-    borderRadius: "8px",
-    border: "none",
-    fontWeight: "600",
-    fontSize: "1rem",
-    marginTop: "0.5rem",
-    transition: "background-color 0.2s",
-  },
-  footer: {
-    marginTop: "1.5rem",
-    textAlign: "center",
-    fontSize: "0.875rem",
-    color: "#64748b",
-  },
-  link: {
-    color: "#0284c7",
-    fontWeight: "600",
-  },
-};
-
 export default Login;
-

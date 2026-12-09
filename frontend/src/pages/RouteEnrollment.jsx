@@ -101,10 +101,10 @@ export const RouteEnrollment = () => {
           style={{
             display: "flex",
             flexWrap: "wrap",
-            alignItems: "center",
+            alignItems: "flex-start",
             justifyContent: "space-between",
             gap: "1rem",
-            marginBottom: "1.5rem",
+            marginBottom: "1.75rem",
           }}
         >
           <div>
@@ -113,42 +113,54 @@ export const RouteEnrollment = () => {
                 style={{
                   backgroundColor: "#ffedd5",
                   color: "#ea580c",
-                  padding: "0.5rem",
-                  borderRadius: "0.5rem",
+                  padding: "0.55rem",
+                  borderRadius: "0.75rem",
+                  border: "1px solid #fed7aa",
                   display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0,
+                  boxShadow: "0 1px 3px rgba(234, 88, 12, 0.08)",
                 }}
               >
                 <MapPin size={22} />
               </div>
               <div>
-                <h1 style={{ margin: 0, fontSize: "1.5rem", fontWeight: "800", color: "#1c1917" }}>
+                <h1 style={{ margin: 0, fontSize: "1.5rem", fontWeight: "700", color: "#1c1917", letterSpacing: "-0.01em", lineHeight: "1.25" }}>
                   Campus Bus Routes & Seat Enrollment
                 </h1>
-                <p style={{ margin: 0, fontSize: "0.875rem", color: "#78716c" }}>
-                  Browse scheduled university routes, view seat availability, and enroll for the semester.
-                </p>
               </div>
             </div>
           </div>
 
           <button
             onClick={fetchData}
+            title="Refresh routes data"
             style={{
-              display: "inline-flex",
+              display: "flex",
               alignItems: "center",
               gap: "0.375rem",
               padding: "0.5rem 0.875rem",
               backgroundColor: "#ffffff",
+              color: "#57534e",
               border: "1px solid #ebe5dc",
               borderRadius: "0.5rem",
               fontSize: "0.8125rem",
               fontWeight: "600",
-              color: "#57534e",
               cursor: "pointer",
+              transition: "all 0.15s ease",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = "#faf7f2";
+              e.currentTarget.style.borderColor = "#ded7cb";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = "#ffffff";
+              e.currentTarget.style.borderColor = "#ebe5dc";
             }}
           >
-            <RefreshCw size={14} />
-            <span>Refresh Routes</span>
+            <RefreshCw size={14} className={loading ? "spin" : ""} />
+            <span>Refresh</span>
           </button>
         </div>
 
@@ -160,7 +172,7 @@ export const RouteEnrollment = () => {
             style={{
               backgroundColor: "#ffffff",
               border: "1px solid #ebe5dc",
-              borderRadius: "0.75rem",
+              borderRadius: "0.875rem",
               padding: "1.25rem 1.5rem",
               marginBottom: "1.5rem",
               boxShadow: "0 2px 8px rgba(120, 80, 40, 0.03)",
@@ -177,34 +189,40 @@ export const RouteEnrollment = () => {
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "0.875rem" }}>
+                {/* Reference-Themed Soft Peach & Orange Logo Badge */}
                 <div
                   style={{
-                    backgroundColor: "#ea580c",
-                    color: "#ffffff",
-                    padding: "0.625rem",
-                    borderRadius: "0.5rem",
+                    backgroundColor: "#ffedd5",
+                    color: "#ea580c",
+                    padding: "0.55rem",
+                    borderRadius: "0.75rem",
+                    border: "1px solid #fed7aa",
                     display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                    boxShadow: "0 1px 3px rgba(234, 88, 12, 0.08)",
                   }}
                 >
                   <Bus size={22} />
                 </div>
                 <div>
-                  <span style={{ fontSize: "0.6875rem", fontWeight: "700", color: "#9a3412", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: "0.75rem", fontWeight: "600", color: "#78716c", textTransform: "uppercase", letterSpacing: "0.04em", display: "block" }}>
                     Your Active Transport Pass
                   </span>
-                  <h3 style={{ margin: "0.125rem 0 0 0", fontSize: "1.0625rem", fontWeight: "800", color: "#1c1917" }}>
+                  <h3 style={{ margin: "0.15rem 0 0 0", fontSize: "1.0625rem", fontWeight: "700", color: "#1c1917" }}>
                     {myFee.route_name || "Enrolled Route"}
                   </h3>
-                  <span style={{ fontSize: "0.75rem", color: "#78716c" }}>
-                    {myFee.semester || "Fall 2026"} • {myFee.trip_type === "one_way" ? "One-Way Commute" : "Two-Way Full Semester"}
+                  <span style={{ fontSize: "0.8125rem", color: "#78716c" }}>
+                    {myFee.trip_type === "one_way" ? "One-Way Commute" : "Two-Way Full Semester Commute"} • {myFee.semester || "Fall 2026"}
                   </span>
                 </div>
               </div>
 
               <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
                 <StatusBadge status={myFee.status} />
-                <span style={{ fontSize: "0.9375rem", fontWeight: "800", color: "#9a3412" }}>
-                  PKR {myFee.amount?.toLocaleString()}
+                <span style={{ fontSize: "1.25rem", fontWeight: "700", color: "#1c1917", letterSpacing: "-0.01em" }}>
+                  Rs. {Number(myFee.amount || 0).toLocaleString()}
                 </span>
               </div>
             </div>
@@ -213,11 +231,11 @@ export const RouteEnrollment = () => {
             <div
               style={{
                 fontSize: "0.8125rem",
-                color: "#9a3412",
+                color: "#1c1917",
                 backgroundColor: "#fffaf5",
                 border: "1px solid #fed7aa",
                 padding: "0.75rem 1rem",
-                borderRadius: "0.5rem",
+                borderRadius: "0.625rem",
                 display: "flex",
                 flexWrap: "wrap",
                 alignItems: "center",
@@ -226,7 +244,7 @@ export const RouteEnrollment = () => {
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                <Lock size={15} color="#c2410c" style={{ flexShrink: 0 }} />
+                <Lock size={15} color="#ea580c" style={{ flexShrink: 0 }} />
                 <span>
                   <strong>Single-Route Policy:</strong> You are currently enrolled in <strong>{myFee.route_name}</strong>. Commuters are restricted to 1 route at a time.
                 </span>
@@ -237,16 +255,29 @@ export const RouteEnrollment = () => {
                   display: "inline-flex",
                   alignItems: "center",
                   gap: "0.35rem",
-                  backgroundColor: "#c2410c",
-                  color: "#ffffff",
-                  padding: "0.35rem 0.75rem",
-                  borderRadius: "0.375rem",
+                  backgroundColor: "#ffffff",
+                  color: "#c2410c",
+                  border: "1px solid #fed7aa",
+                  padding: "0.45rem 0.85rem",
+                  borderRadius: "0.5rem",
                   fontWeight: "700",
-                  fontSize: "0.75rem",
+                  fontSize: "0.8125rem",
                   textDecoration: "none",
+                  transition: "all 0.15s ease",
+                  boxShadow: "0 1px 3px rgba(120, 80, 40, 0.04)",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = "#fff7ed";
+                  e.currentTarget.style.borderColor = "#fdba74";
+                  e.currentTarget.style.color = "#9a3412";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = "#ffffff";
+                  e.currentTarget.style.borderColor = "#fed7aa";
+                  e.currentTarget.style.color = "#c2410c";
                 }}
               >
-                <ArrowRightLeft size={13} />
+                <ArrowRightLeft size={13} style={{ color: "#ea580c" }} />
                 <span>Request Route Change &rarr;</span>
               </Link>
             </div>
@@ -261,9 +292,9 @@ export const RouteEnrollment = () => {
             backgroundColor: "#ffffff",
             borderRadius: "0.75rem",
             padding: "0.875rem 1rem",
-            border: "1px solid #e2e8f0",
+            border: "1px solid #ebe5dc",
             marginBottom: "1.5rem",
-            boxShadow: "0 1px 2px rgba(0,0,0,0.03)",
+            boxShadow: "0 1px 3px rgba(120, 80, 40, 0.02)",
           }}
         >
           <div style={{ position: "relative" }}>
@@ -274,23 +305,24 @@ export const RouteEnrollment = () => {
                 left: "0.875rem",
                 top: "50%",
                 transform: "translateY(-50%)",
-                color: "#94a3b8",
+                color: "#a8a29e",
               }}
             />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by bus route name, stop (e.g. 'Jail Road', 'Nishatabad', 'Chenab')..."
+              placeholder="Search by bus route name, stop (e.g. 'Jail Road', 'Nishatabad', 'Chenab'...)"
               style={{
                 width: "100%",
                 padding: "0.625rem 0.875rem 0.625rem 2.5rem",
                 borderRadius: "0.5rem",
-                border: "1px solid #d1d5db",
+                border: "1px solid #ebe5dc",
                 fontSize: "0.875rem",
                 outline: "none",
                 boxSizing: "border-box",
-                backgroundColor: "#f8fafc",
+                backgroundColor: "#faf8f5",
+                color: "#1c1917",
               }}
             />
           </div>
@@ -344,9 +376,9 @@ export const RouteEnrollment = () => {
                   style={{
                     backgroundColor: "#ffffff",
                     borderRadius: "0.875rem",
-                    border: isMyRoute ? "2px solid #2563eb" : "1px solid #e2e8f0",
-                    padding: "1.25rem",
-                    boxShadow: "0 1px 3px rgba(0, 0, 0, 0.04)",
+                    border: isMyRoute ? "1.5px solid #ea580c" : "1px solid #ebe5dc",
+                    padding: "1.25rem 1.35rem",
+                    boxShadow: isMyRoute ? "0 2px 8px rgba(234, 88, 12, 0.08)" : "0 2px 8px rgba(120, 80, 40, 0.03)",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
@@ -355,38 +387,43 @@ export const RouteEnrollment = () => {
                 >
                   <div>
                     {/* Top Route Title & Badges */}
-                    <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "0.5rem", marginBottom: "0.75rem" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                    <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "0.5rem", marginBottom: "0.875rem" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
+                        {/* Reference-Themed Soft Peach & Orange Logo Badge */}
                         <div
                           style={{
-                            backgroundColor: isMyRoute ? "#2563eb" : "#f1f5f9",
-                            color: isMyRoute ? "#ffffff" : "#475569",
-                            padding: "0.45rem",
-                            borderRadius: "0.5rem",
+                            backgroundColor: "#ffedd5",
+                            color: "#ea580c",
+                            padding: "0.5rem",
+                            borderRadius: "0.625rem",
+                            border: "1px solid #fed7aa",
                             display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            flexShrink: 0,
+                            boxShadow: "0 1px 3px rgba(234, 88, 12, 0.06)",
                           }}
                         >
                           <Bus size={18} />
                         </div>
                         <div>
-                          <h3 style={{ margin: 0, fontSize: "0.9375rem", fontWeight: "800", color: "#0f172a", lineHeight: "1.3" }}>
+                          <h3 style={{ margin: 0, fontSize: "1.0625rem", fontWeight: "700", color: "#1c1917", lineHeight: "1.3" }}>
                             {route.name}
                           </h3>
-                          <span style={{ fontSize: "0.6875rem", color: "#64748b" }}>55-Seater University Bus</span>
                         </div>
                       </div>
 
                       {isMyRoute ? (
                         <span
                           style={{
-                            backgroundColor: "#dcfce7",
-                            color: "#166534",
-                            fontSize: "0.6875rem",
-                            fontWeight: "800",
-                            padding: "0.2rem 0.5rem",
+                            backgroundColor: "#ffedd5",
+                            color: "#c2410c",
+                            fontSize: "0.75rem",
+                            fontWeight: "600",
+                            padding: "0.25rem 0.65rem",
                             borderRadius: "9999px",
                             whiteSpace: "nowrap",
-                            border: "1px solid #bbf7d0",
+                            border: "1px solid #fed7aa",
                           }}
                         >
                           Active Pass
@@ -394,13 +431,14 @@ export const RouteEnrollment = () => {
                       ) : isFull ? (
                         <span
                           style={{
-                            backgroundColor: "#fee2e2",
+                            backgroundColor: "#fef2f2",
                             color: "#991b1b",
-                            fontSize: "0.6875rem",
-                            fontWeight: "800",
-                            padding: "0.2rem 0.5rem",
+                            fontSize: "0.75rem",
+                            fontWeight: "600",
+                            padding: "0.25rem 0.65rem",
                             borderRadius: "9999px",
                             whiteSpace: "nowrap",
+                            border: "1px solid #fecaca",
                           }}
                         >
                           Full
@@ -409,12 +447,13 @@ export const RouteEnrollment = () => {
                         <span
                           style={{
                             backgroundColor: "#f0fdf4",
-                            color: "#166534",
-                            fontSize: "0.6875rem",
-                            fontWeight: "800",
-                            padding: "0.2rem 0.5rem",
+                            color: "#15803d",
+                            fontSize: "0.75rem",
+                            fontWeight: "600",
+                            padding: "0.25rem 0.65rem",
                             borderRadius: "9999px",
                             whiteSpace: "nowrap",
+                            border: "1px solid #bbf7d0",
                           }}
                         >
                           {seatsLeft} seats open
@@ -422,20 +461,20 @@ export const RouteEnrollment = () => {
                       )}
                     </div>
 
-                    {/* Seat Occupancy Progress Bar */}
+                    {/* Seat Occupancy Progress Bar (Warm Orange Theme) */}
                     <div style={{ marginBottom: "1rem" }}>
-                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", color: "#64748b", marginBottom: "0.25rem" }}>
-                        <span>Capacity Occupancy</span>
-                        <span style={{ fontWeight: "700", color: isFull ? "#b91c1c" : "#1e293b" }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", color: "#78716c", marginBottom: "0.25rem" }}>
+                        <span style={{ fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.04em" }}>Capacity Occupancy</span>
+                        <span style={{ fontWeight: "600", color: isFull ? "#b91c1c" : "#1c1917" }}>
                           {seatsTaken} / {totalSeats} seats ({occupancyPct}%)
                         </span>
                       </div>
-                      <div style={{ height: "6px", backgroundColor: "#f1f5f9", borderRadius: "9999px", overflow: "hidden" }}>
+                      <div style={{ height: "6px", backgroundColor: "#f5f0e8", borderRadius: "9999px", overflow: "hidden" }}>
                         <div
                           style={{
                             height: "100%",
                             width: `${occupancyPct}%`,
-                            backgroundColor: isFull ? "#ef4444" : occupancyPct > 80 ? "#f59e0b" : "#2563eb",
+                            backgroundColor: isFull ? "#ef4444" : "#ea580c",
                             borderRadius: "9999px",
                             transition: "width 0.3s ease",
                           }}
@@ -443,23 +482,23 @@ export const RouteEnrollment = () => {
                       </div>
                     </div>
 
-                    {/* Pickup Stops */}
+                    {/* Pickup Stops (Warm Light Tone) */}
                     <div
                       style={{
-                        backgroundColor: "#f8fafc",
-                        borderRadius: "0.5rem",
-                        padding: "0.75rem",
-                        border: "1px solid #e2e8f0",
+                        backgroundColor: "#faf8f5",
+                        borderRadius: "0.625rem",
+                        padding: "0.75rem 1rem",
+                        border: "1px solid #ebe5dc",
                         marginBottom: "1rem",
                       }}
                     >
                       <div style={{ display: "flex", alignItems: "flex-start", gap: "0.375rem", marginBottom: "0.25rem" }}>
-                        <MapPin size={14} color="#2563eb" style={{ marginTop: "2px", flexShrink: 0 }} />
-                        <span style={{ fontSize: "0.6875rem", fontWeight: "700", color: "#475569", textTransform: "uppercase" }}>
+                        <MapPin size={14} color="#ea580c" style={{ marginTop: "2px", flexShrink: 0 }} />
+                        <span style={{ fontSize: "0.75rem", fontWeight: "600", color: "#78716c", textTransform: "uppercase", letterSpacing: "0.04em" }}>
                           Scheduled Pickup Stops:
                         </span>
                       </div>
-                      <p style={{ margin: 0, fontSize: "0.75rem", color: "#334155", lineHeight: "1.4" }}>
+                      <p style={{ margin: 0, fontSize: "0.8125rem", color: "#57534e", lineHeight: "1.5" }}>
                         {route.pickup_points || "All designated campus bus stops"}
                       </p>
                     </div>
@@ -468,7 +507,7 @@ export const RouteEnrollment = () => {
                   {/* Card Footer: Fee & Action */}
                   <div
                     style={{
-                      borderTop: "1px solid #f1f5f9",
+                      borderTop: "1px solid #f5f0e8",
                       paddingTop: "0.875rem",
                       display: "flex",
                       alignItems: "center",
@@ -476,11 +515,11 @@ export const RouteEnrollment = () => {
                     }}
                   >
                     <div>
-                      <span style={{ fontSize: "0.6875rem", color: "#64748b", display: "block" }}>
+                      <span style={{ fontSize: "0.75rem", color: "#78716c", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.04em", display: "block", marginBottom: "0.15rem" }}>
                         Semester Commute
                       </span>
-                      <span style={{ fontSize: "1rem", fontWeight: "800", color: "#0f172a" }}>
-                        PKR {route.fee_amount?.toLocaleString()}
+                      <span style={{ fontSize: "1.25rem", fontWeight: "700", color: "#1c1917", letterSpacing: "-0.01em" }}>
+                        Rs. {Number(route.fee_amount || 0).toLocaleString()}
                       </span>
                     </div>
 
@@ -489,13 +528,13 @@ export const RouteEnrollment = () => {
                         style={{
                           fontSize: "0.8125rem",
                           fontWeight: "700",
-                          color: "#166534",
+                          color: "#15803d",
                           display: "inline-flex",
                           alignItems: "center",
-                          gap: "0.25rem",
-                          backgroundColor: "#dcfce7",
-                          padding: "0.35rem 0.65rem",
-                          borderRadius: "0.375rem",
+                          gap: "0.35rem",
+                          backgroundColor: "#f0fdf4",
+                          padding: "0.45rem 0.85rem",
+                          borderRadius: "0.5rem",
                           border: "1px solid #bbf7d0",
                         }}
                       >
@@ -508,28 +547,31 @@ export const RouteEnrollment = () => {
                         style={{
                           display: "inline-flex",
                           alignItems: "center",
-                          gap: "0.375rem",
-                          padding: "0.45rem 0.75rem",
-                          backgroundColor: "#fff7ed",
+                          gap: "0.35rem",
+                          padding: "0.45rem 0.85rem",
+                          backgroundColor: "#ffffff",
                           color: "#c2410c",
                           border: "1px solid #fed7aa",
                           borderRadius: "0.5rem",
-                          fontSize: "0.75rem",
+                          fontSize: "0.8125rem",
                           fontWeight: "700",
                           textDecoration: "none",
                           cursor: "pointer",
                           transition: "all 0.15s ease",
+                          boxShadow: "0 1px 3px rgba(120, 80, 40, 0.04)",
                         }}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.backgroundColor = "#c2410c";
-                          e.currentTarget.style.color = "#ffffff";
+                          e.currentTarget.style.backgroundColor = "#fff7ed";
+                          e.currentTarget.style.borderColor = "#fdba74";
+                          e.currentTarget.style.color = "#9a3412";
                         }}
                         onMouseLeave={(e) => {
-                          e.currentTarget.style.backgroundColor = "#fff7ed";
+                          e.currentTarget.style.backgroundColor = "#ffffff";
+                          e.currentTarget.style.borderColor = "#fed7aa";
                           e.currentTarget.style.color = "#c2410c";
                         }}
                       >
-                        <ArrowRightLeft size={13} />
+                        <ArrowRightLeft size={13} style={{ color: "#ea580c" }} />
                         <span>Request Transfer</span>
                       </Link>
                     ) : (
@@ -540,7 +582,7 @@ export const RouteEnrollment = () => {
                           display: "inline-flex",
                           alignItems: "center",
                           gap: "0.375rem",
-                          padding: "0.5rem 0.875rem",
+                          padding: "0.5rem 1rem",
                           backgroundColor: isFull ? "#a8a29e" : "#c2410c",
                           color: "#ffffff",
                           border: "none",
@@ -549,6 +591,13 @@ export const RouteEnrollment = () => {
                           fontWeight: "700",
                           cursor: isFull ? "not-allowed" : "pointer",
                           boxShadow: isFull ? "none" : "0 2px 6px rgba(194, 65, 12, 0.2)",
+                          transition: "background 0.15s ease",
+                        }}
+                        onMouseEnter={(e) => {
+                          if (!isFull) e.currentTarget.style.backgroundColor = "#9a3412";
+                        }}
+                        onMouseLeave={(e) => {
+                          if (!isFull) e.currentTarget.style.backgroundColor = "#c2410c";
                         }}
                       >
                         <span>{isFull ? "Route Full" : "Enroll Route"}</span>
@@ -597,14 +646,14 @@ export const RouteEnrollment = () => {
                 maxWidth: "500px",
                 boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.2)",
                 overflow: "hidden",
-                border: "1px solid #e2e8f0",
+                border: "1px solid #ebe5dc",
               }}
             >
               <div
                 style={{
                   padding: "1.25rem 1.5rem",
-                  backgroundColor: "#fef2f2",
-                  borderBottom: "1px solid #fee2e2",
+                  backgroundColor: "#fffaf5",
+                  borderBottom: "1px solid #fed7aa",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
@@ -613,20 +662,21 @@ export const RouteEnrollment = () => {
                 <div style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
                   <div
                     style={{
-                      backgroundColor: "#fee2e2",
-                      color: "#dc2626",
-                      padding: "0.375rem",
-                      borderRadius: "0.5rem",
+                      backgroundColor: "#ffedd5",
+                      color: "#ea580c",
+                      padding: "0.5rem",
+                      borderRadius: "0.625rem",
+                      border: "1px solid #fed7aa",
                       display: "flex",
                     }}
                   >
-                    <Lock size={20} />
+                    <Lock size={18} />
                   </div>
                   <div>
-                    <h3 style={{ margin: 0, fontSize: "1.0625rem", fontWeight: "800", color: "#991b1b" }}>
+                    <h3 style={{ margin: 0, fontSize: "1.0625rem", fontWeight: "700", color: "#9a3412" }}>
                       Route Enrollment Bound
                     </h3>
-                    <span style={{ fontSize: "0.75rem", color: "#7f1d1d" }}>
+                    <span style={{ fontSize: "0.75rem", color: "#78716c" }}>
                       1-Route University Transport Policy
                     </span>
                   </div>
@@ -636,7 +686,7 @@ export const RouteEnrollment = () => {
                   style={{
                     background: "transparent",
                     border: "none",
-                    color: "#991b1b",
+                    color: "#78716c",
                     cursor: "pointer",
                     padding: "0.25rem",
                   }}
@@ -652,17 +702,17 @@ export const RouteEnrollment = () => {
 
                 <div
                   style={{
-                    backgroundColor: "#f8fafc",
-                    border: "1px solid #e2e8f0",
+                    backgroundColor: "#faf8f5",
+                    border: "1px solid #ebe5dc",
                     borderRadius: "0.625rem",
                     padding: "1rem",
                     marginBottom: "1.25rem",
                   }}
                 >
-                  <h4 style={{ margin: "0 0 0.5rem 0", fontSize: "0.8125rem", fontWeight: "700", color: "#0f172a" }}>
+                  <h4 style={{ margin: "0 0 0.5rem 0", fontSize: "0.8125rem", fontWeight: "700", color: "#1c1917" }}>
                     How to transfer to {switchModalRoute.name}?
                   </h4>
-                  <ul style={{ margin: 0, paddingLeft: "1.25rem", fontSize: "0.8125rem", color: "#475569", lineHeight: "1.6" }}>
+                  <ul style={{ margin: 0, paddingLeft: "1.25rem", fontSize: "0.8125rem", color: "#57534e", lineHeight: "1.6" }}>
                     <li>Seat transfers must be authorized by the <strong>Transport Administrator</strong>.</li>
                     <li>The Admin will verify that the target route has open seats.</li>
                     <li>Your fee record will be transferred automatically without re-payment.</li>
@@ -671,24 +721,24 @@ export const RouteEnrollment = () => {
 
                 <div
                   style={{
-                    backgroundColor: "#eff6ff",
-                    border: "1px solid #bfdbfe",
+                    backgroundColor: "#fffaf5",
+                    border: "1px solid #fed7aa",
                     borderRadius: "0.5rem",
                     padding: "0.75rem 1rem",
                     marginBottom: "1.5rem",
                     fontSize: "0.75rem",
-                    color: "#1e40af",
+                    color: "#9a3412",
                     display: "flex",
                     flexDirection: "column",
                     gap: "0.25rem",
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: "0.375rem" }}>
-                    <Mail size={13} />
+                    <Mail size={13} style={{ color: "#ea580c" }} />
                     <span>Contact Admin: <strong>admin@unigo.test</strong></span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.375rem" }}>
-                    <Phone size={13} />
+                    <Phone size={13} style={{ color: "#ea580c" }} />
                     <span>Transport Office Hotline: <strong>(041) 111-128-128 Ext: 142</strong></span>
                   </div>
                 </div>
@@ -698,13 +748,22 @@ export const RouteEnrollment = () => {
                     onClick={() => setSwitchModalRoute(null)}
                     style={{
                       padding: "0.5rem 1.25rem",
-                      backgroundColor: "#1e293b",
-                      color: "#ffffff",
-                      border: "none",
+                      backgroundColor: "#ffffff",
+                      color: "#c2410c",
+                      border: "1px solid #fed7aa",
                       borderRadius: "0.5rem",
                       fontSize: "0.8125rem",
                       fontWeight: "700",
                       cursor: "pointer",
+                      transition: "all 0.15s ease",
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = "#fff7ed";
+                      e.currentTarget.style.borderColor = "#fdba74";
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = "#ffffff";
+                      e.currentTarget.style.borderColor = "#fed7aa";
                     }}
                   >
                     I Understand

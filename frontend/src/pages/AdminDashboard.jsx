@@ -245,36 +245,72 @@ export const AdminDashboard = () => {
 
   return (
     <Layout>
-      <div style={{ maxWidth: "1280px", margin: "1.5rem auto", padding: "0 1.5rem" }}>
-        {/* Title Bar & Quick Actions */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "1.5rem", flexWrap: "wrap", gap: "1rem" }}>
+      <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "1.5rem" }}>
+        {/* =====================================================================
+            1. Title Bar & Quick Actions
+        ===================================================================== */}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-start",
+            marginBottom: "1.75rem",
+            flexWrap: "wrap",
+            gap: "1rem",
+          }}
+        >
           <div>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.25rem" }}>
-              <Bus size={24} color="#1e3a8a" />
-              <h2 style={{ margin: 0, fontSize: "1.75rem", fontWeight: "800", color: "#0f172a" }}>
-                Campus Fleet Operations
-              </h2>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
+              {/* Reference Soft Peach Squircle Logo Badge */}
+              <div
+                style={{
+                  backgroundColor: "#ffedd5",
+                  color: "#ea580c",
+                  padding: "0.55rem",
+                  borderRadius: "0.75rem",
+                  border: "1px solid #fed7aa",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0,
+                  boxShadow: "0 1px 3px rgba(234, 88, 12, 0.08)",
+                }}
+              >
+                <Bus size={22} />
+              </div>
+              <div>
+                <h1 style={{ margin: 0, fontSize: "1.5rem", fontWeight: "700", color: "#1c1917", letterSpacing: "-0.01em", lineHeight: "1.25" }}>
+                  Campus Fleet Operations
+                </h1>
+              </div>
             </div>
-            <p style={{ margin: 0, color: "#64748b", fontSize: "0.9375rem" }}>
-              Oversee official bus routes, seat capacity breakdown, student passenger rosters, and departure protocols.
-            </p>
           </div>
 
-          <div style={{ display: "flex", gap: "0.75rem" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
             <button
               onClick={fetchFleetData}
+              disabled={loading}
               style={{
-                display: "flex",
+                display: "inline-flex",
                 alignItems: "center",
                 gap: "0.375rem",
                 padding: "0.5rem 0.875rem",
                 backgroundColor: "#ffffff",
-                color: "#475569",
-                border: "1px solid #cbd5e1",
+                border: "1px solid #ebe5dc",
                 borderRadius: "0.5rem",
                 fontSize: "0.8125rem",
                 fontWeight: "600",
+                color: "#57534e",
                 cursor: "pointer",
+                transition: "all 0.15s ease",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = "#faf7f2";
+                e.currentTarget.style.borderColor = "#ded7cb";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = "#ffffff";
+                e.currentTarget.style.borderColor = "#ebe5dc";
               }}
             >
               <RefreshCw size={14} className={loading ? "spin" : ""} />
@@ -287,19 +323,22 @@ export const AdminDashboard = () => {
                 setIsAddModalOpen(true);
               }}
               style={{
-                display: "flex",
+                display: "inline-flex",
                 alignItems: "center",
                 gap: "0.375rem",
                 padding: "0.5rem 1rem",
-                backgroundColor: "#1e3a8a",
+                backgroundColor: "#c2410c",
                 color: "#ffffff",
                 border: "none",
                 borderRadius: "0.5rem",
                 fontSize: "0.8125rem",
-                fontWeight: "700",
+                fontWeight: "600",
                 cursor: "pointer",
-                boxShadow: "0 1px 3px rgba(30, 58, 138, 0.3)",
+                boxShadow: "0 2px 6px rgba(194, 65, 12, 0.25)",
+                transition: "background 0.15s ease",
               }}
+              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#9a3412")}
+              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#c2410c")}
             >
               <PlusCircle size={15} />
               <span>Add New Route</span>
@@ -307,75 +346,109 @@ export const AdminDashboard = () => {
           </div>
         </div>
 
-        {/* 4 Fleet Overview KPI Cards (Day 18 / Day 19 Step 2) */}
+        {/* =====================================================================
+            2. 4 Fleet Overview KPI Cards
+        ===================================================================== */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1rem", marginBottom: "1.5rem" }}>
           {/* Card 1: Active Routes */}
-          <div style={{ backgroundColor: "#ffffff", padding: "1.25rem", borderRadius: "0.875rem", border: "1px solid #e2e8f0", boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.5rem" }}>
-              <span style={{ fontSize: "0.8125rem", color: "#1e40af", fontWeight: "700", textTransform: "uppercase" }}>
+          <div
+            style={{
+              backgroundColor: "#ffffff",
+              padding: "1.25rem 1.5rem",
+              borderRadius: "0.875rem",
+              border: "1px solid #ebe5dc",
+              boxShadow: "0 2px 8px rgba(120, 80, 40, 0.03)",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.625rem" }}>
+              <span style={{ fontSize: "0.75rem", color: "#78716c", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.04em" }}>
                 Active Campus Routes
               </span>
-              <div style={{ backgroundColor: "#eff6ff", color: "#2563eb", padding: "0.375rem", borderRadius: "0.375rem" }}>
+              <div style={{ backgroundColor: "#ffedd5", color: "#ea580c", border: "1px solid #fed7aa", padding: "0.45rem", borderRadius: "0.625rem" }}>
                 <Bus size={18} />
               </div>
             </div>
-            <p style={{ margin: 0, fontSize: "1.875rem", fontWeight: "800", color: "#0f172a" }}>
-              {stats.active_routes} <span style={{ fontSize: "1rem", color: "#64748b", fontWeight: "600" }}>/ {stats.total_routes} total</span>
+            <p style={{ margin: "0 0 0.25rem 0", fontSize: "1.5rem", fontWeight: "700", color: "#1c1917" }}>
+              {stats.active_routes} <span style={{ fontSize: "0.9375rem", color: "#78716c", fontWeight: "500" }}>/ {stats.total_routes} total</span>
             </p>
-            <span style={{ fontSize: "0.75rem", color: "#64748b" }}>Covering all campus sectors</span>
+            <span style={{ fontSize: "0.8125rem", color: "#78716c" }}>Covering all campus sectors</span>
           </div>
 
           {/* Card 2: Total Seats */}
-          <div style={{ backgroundColor: "#ffffff", padding: "1.25rem", borderRadius: "0.875rem", border: "1px solid #e2e8f0", boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.5rem" }}>
-              <span style={{ fontSize: "0.8125rem", color: "#065f46", fontWeight: "700", textTransform: "uppercase" }}>
+          <div
+            style={{
+              backgroundColor: "#ffffff",
+              padding: "1.25rem 1.5rem",
+              borderRadius: "0.875rem",
+              border: "1px solid #ebe5dc",
+              boxShadow: "0 2px 8px rgba(120, 80, 40, 0.03)",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.625rem" }}>
+              <span style={{ fontSize: "0.75rem", color: "#78716c", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.04em" }}>
                 Total Fleet Capacity
               </span>
-              <div style={{ backgroundColor: "#ecfdf5", color: "#059669", padding: "0.375rem", borderRadius: "0.375rem" }}>
+              <div style={{ backgroundColor: "#ffedd5", color: "#ea580c", border: "1px solid #fed7aa", padding: "0.45rem", borderRadius: "0.625rem" }}>
                 <Users size={18} />
               </div>
             </div>
-            <p style={{ margin: 0, fontSize: "1.875rem", fontWeight: "800", color: "#0f172a" }}>
+            <p style={{ margin: "0 0 0.25rem 0", fontSize: "1.5rem", fontWeight: "700", color: "#1c1917" }}>
               {Number(stats.total_seats).toLocaleString()} Seats
             </p>
-            <span style={{ fontSize: "0.75rem", color: "#64748b" }}>Across operational university buses</span>
+            <span style={{ fontSize: "0.8125rem", color: "#78716c" }}>Across operational university buses</span>
           </div>
 
           {/* Card 3: Enrolled Students */}
-          <div style={{ backgroundColor: "#ffffff", padding: "1.25rem", borderRadius: "0.875rem", border: "1px solid #e2e8f0", boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.5rem" }}>
-              <span style={{ fontSize: "0.8125rem", color: "#92400e", fontWeight: "700", textTransform: "uppercase" }}>
+          <div
+            style={{
+              backgroundColor: "#ffffff",
+              padding: "1.25rem 1.5rem",
+              borderRadius: "0.875rem",
+              border: "1px solid #ebe5dc",
+              boxShadow: "0 2px 8px rgba(120, 80, 40, 0.03)",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.625rem" }}>
+              <span style={{ fontSize: "0.75rem", color: "#78716c", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.04em" }}>
                 Enrolled Students
               </span>
-              <div style={{ backgroundColor: "#fef3c7", color: "#d97706", padding: "0.375rem", borderRadius: "0.375rem" }}>
+              <div style={{ backgroundColor: "#ffedd5", color: "#ea580c", border: "1px solid #fed7aa", padding: "0.45rem", borderRadius: "0.625rem" }}>
                 <CheckCircle size={18} />
               </div>
             </div>
-            <p style={{ margin: 0, fontSize: "1.875rem", fontWeight: "800", color: "#0f172a" }}>
+            <p style={{ margin: "0 0 0.25rem 0", fontSize: "1.5rem", fontWeight: "700", color: "#1c1917" }}>
               {stats.seats_taken} Seats
             </p>
-            <span style={{ fontSize: "0.75rem", color: "#64748b" }}>Confirmed student registrations</span>
+            <span style={{ fontSize: "0.8125rem", color: "#78716c" }}>Confirmed student registrations</span>
           </div>
 
           {/* Card 4: Overall Occupancy */}
-          <div style={{ backgroundColor: "#ffffff", padding: "1.25rem", borderRadius: "0.875rem", border: "1px solid #e2e8f0", boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.5rem" }}>
-              <span style={{ fontSize: "0.8125rem", color: "#6b21a8", fontWeight: "700", textTransform: "uppercase" }}>
+          <div
+            style={{
+              backgroundColor: "#ffffff",
+              padding: "1.25rem 1.5rem",
+              borderRadius: "0.875rem",
+              border: "1px solid #ebe5dc",
+              boxShadow: "0 2px 8px rgba(120, 80, 40, 0.03)",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.625rem" }}>
+              <span style={{ fontSize: "0.75rem", color: "#78716c", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.04em" }}>
                 Overall Occupancy
               </span>
-              <div style={{ backgroundColor: "#f3e8ff", color: "#9333ea", padding: "0.375rem", borderRadius: "0.375rem" }}>
+              <div style={{ backgroundColor: "#ffedd5", color: "#ea580c", border: "1px solid #fed7aa", padding: "0.45rem", borderRadius: "0.625rem" }}>
                 <Users size={18} />
               </div>
             </div>
-            <p style={{ margin: 0, fontSize: "1.875rem", fontWeight: "800", color: "#0f172a" }}>
+            <p style={{ margin: "0 0 0.25rem 0", fontSize: "1.5rem", fontWeight: "700", color: "#1c1917" }}>
               {stats.occupancy_percentage}%
             </p>
-            <div style={{ width: "100%", height: "6px", backgroundColor: "#f1f5f9", borderRadius: "9999px", marginTop: "0.5rem", overflow: "hidden" }}>
+            <div style={{ width: "100%", height: "6px", backgroundColor: "#faf8f5", border: "1px solid #ebe5dc", borderRadius: "9999px", marginTop: "0.5rem", overflow: "hidden" }}>
               <div
                 style={{
                   width: `${Math.min(100, stats.occupancy_percentage)}%`,
                   height: "100%",
-                  backgroundColor: stats.occupancy_percentage > 85 ? "#ef4444" : "#9333ea",
+                  backgroundColor: stats.occupancy_percentage > 85 ? "#c2410c" : "#ea580c",
                   borderRadius: "9999px",
                 }}
               />
@@ -383,48 +456,82 @@ export const AdminDashboard = () => {
           </div>
         </div>
 
-        {/* Departure Protocols Alert Banner */}
+        {/* =====================================================================
+            3. Departure Protocols Alert Banner
+        ===================================================================== */}
         <div
           style={{
-            backgroundColor: "#eff6ff",
-            border: "1px solid #bfdbfe",
-            borderRadius: "0.75rem",
-            padding: "0.875rem 1.25rem",
-            marginBottom: "1.5rem",
+            backgroundColor: "#fffaf5",
+            border: "1px solid #fed7aa",
+            borderLeft: "4px solid #ea580c",
+            borderRadius: "0.875rem",
+            padding: "1rem 1.25rem",
+            marginBottom: "1.75rem",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
             flexWrap: "wrap",
             gap: "0.75rem",
+            boxShadow: "0 2px 8px rgba(234, 88, 12, 0.04)",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-            <div style={{ backgroundColor: "#dbeafe", color: "#1e40af", padding: "0.5rem", borderRadius: "0.5rem" }}>
+            <div
+              style={{
+                backgroundColor: "#ffedd5",
+                color: "#ea580c",
+                padding: "0.45rem",
+                borderRadius: "0.625rem",
+                border: "1px solid #fed7aa",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
+              }}
+            >
               <Clock size={18} />
             </div>
             <div>
-              <h4 style={{ margin: 0, fontSize: "0.9375rem", fontWeight: "700", color: "#1e40af" }}>
+              <h4 style={{ margin: 0, fontSize: "0.9375rem", fontWeight: "700", color: "#1c1917" }}>
                 Campus Bus Departure Protocols (Fall 2026)
               </h4>
-              <p style={{ margin: "0.125rem 0 0 0", fontSize: "0.8125rem", color: "#3b82f6" }}>
-                Mon–Thu regular departures at <strong>4:30 PM</strong>. Special Friday & exam departures leave early at <strong>2:00 PM</strong>.
+              <p style={{ margin: "0.15rem 0 0 0", fontSize: "0.8125rem", color: "#57534e" }}>
+                Mon–Thu regular departures at <strong>4:50 PM</strong>. Special Friday & exam departures leave early at <strong>2:00 PM</strong>.
               </p>
             </div>
           </div>
-          <span style={{ backgroundColor: "#dcfce7", color: "#15803d", padding: "0.25rem 0.625rem", borderRadius: "9999px", fontSize: "0.75rem", fontWeight: "700", border: "1px solid #86efac" }}>
+          <span
+            style={{
+              backgroundColor: "#f0fdf4",
+              color: "#15803d",
+              padding: "0.25rem 0.65rem",
+              borderRadius: "9999px",
+              fontSize: "0.75rem",
+              fontWeight: "600",
+              border: "1px solid #bbf7d0",
+            }}
+          >
             ✓ Early Protocol Active
           </span>
         </div>
 
         {/* =====================================================================
-            Routes Fleet Table with Edit & Roster Actions (Day 19 Step 3 & 4)
+            4. Routes Fleet Table with Edit & Roster Actions
         ===================================================================== */}
-        <div style={{ backgroundColor: "#ffffff", borderRadius: "1rem", border: "1px solid #e2e8f0", boxShadow: "0 1px 3px rgba(0,0,0,0.05)", overflow: "hidden" }}>
+        <div
+          style={{
+            backgroundColor: "#ffffff",
+            borderRadius: "0.875rem",
+            border: "1px solid #ebe5dc",
+            boxShadow: "0 2px 8px rgba(120, 80, 40, 0.03)",
+            overflow: "hidden",
+          }}
+        >
           {/* Table Header Controls */}
           <div
             style={{
               padding: "1.25rem 1.5rem",
-              borderBottom: "1px solid #e2e8f0",
+              borderBottom: "1px solid #ebe5dc",
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
@@ -433,17 +540,14 @@ export const AdminDashboard = () => {
             }}
           >
             <div>
-              <h3 style={{ margin: 0, fontSize: "1.125rem", fontWeight: "700", color: "#0f172a" }}>
+              <h3 style={{ margin: 0, fontSize: "1.0625rem", fontWeight: "700", color: "#1c1917" }}>
                 Campus Bus Fleet & Route Management
               </h3>
-              <p style={{ margin: "0.25rem 0 0 0", fontSize: "0.8125rem", color: "#64748b" }}>
-                Live seat occupancy progress, route editing, active toggles, and passenger rosters.
-              </p>
             </div>
 
             {/* Search Input */}
             <div style={{ position: "relative", minWidth: "260px" }}>
-              <Search size={16} style={{ position: "absolute", left: "10px", top: "10px", color: "#9ca3af" }} />
+              <Search size={15} style={{ position: "absolute", left: "10px", top: "10px", color: "#78716c" }} />
               <input
                 type="text"
                 placeholder="Search routes or stops..."
@@ -453,30 +557,43 @@ export const AdminDashboard = () => {
                   width: "100%",
                   padding: "0.5rem 0.75rem 0.5rem 2rem",
                   borderRadius: "0.5rem",
-                  border: "1px solid #cbd5e1",
+                  border: "1px solid #ebe5dc",
+                  backgroundColor: "#faf8f5",
                   fontSize: "0.8125rem",
+                  color: "#1c1917",
                   outline: "none",
                   boxSizing: "border-box",
+                  transition: "all 0.15s ease",
+                }}
+                onFocus={(e) => {
+                  e.target.style.backgroundColor = "#ffffff";
+                  e.target.style.borderColor = "#ea580c";
+                  e.target.style.boxShadow = "0 0 0 3px rgba(234, 88, 12, 0.1)";
+                }}
+                onBlur={(e) => {
+                  e.target.style.backgroundColor = "#faf8f5";
+                  e.target.style.borderColor = "#ebe5dc";
+                  e.target.style.boxShadow = "none";
                 }}
               />
             </div>
           </div>
 
-          {/* Table */}
+          {/* Table Content */}
           {loading && routes.length === 0 ? (
-            <div style={{ padding: "3rem", textAlign: "center", color: "#64748b" }}>
-              <RefreshCw size={24} className="spin" style={{ margin: "0 auto 0.5rem auto" }} />
-              Loading route records...
+            <div style={{ padding: "3rem", textAlign: "center", color: "#78716c" }}>
+              <RefreshCw size={24} className="spin" style={{ margin: "0 auto 0.5rem auto", color: "#c2410c" }} />
+              <p style={{ margin: 0, fontSize: "0.875rem", fontWeight: "600" }}>Loading route records...</p>
             </div>
           ) : filteredRoutes.length === 0 ? (
-            <div style={{ padding: "3rem", textAlign: "center", color: "#64748b" }}>
-              No routes match your search criteria.
+            <div style={{ padding: "3rem", textAlign: "center", color: "#78716c" }}>
+              <p style={{ margin: 0, fontSize: "0.875rem" }}>No routes match your search criteria.</p>
             </div>
           ) : (
             <div style={{ overflowX: "auto" }}>
-              <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: "0.875rem" }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: "0.8125rem" }}>
                 <thead>
-                  <tr style={{ backgroundColor: "#f8fafc", borderBottom: "1px solid #e2e8f0", color: "#475569", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                  <tr style={{ backgroundColor: "#faf8f5", borderBottom: "1px solid #ebe5dc", color: "#78716c", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.04em" }}>
                     <th style={{ padding: "0.75rem 1.5rem" }}>Route ID & Title</th>
                     <th style={{ padding: "0.75rem 1rem" }}>Pickup Points</th>
                     <th style={{ padding: "0.75rem 1rem" }}>Semester Fee</th>
@@ -495,48 +612,48 @@ export const AdminDashboard = () => {
                       <tr
                         key={r.id}
                         style={{
-                          borderBottom: "1px solid #f1f5f9",
+                          borderBottom: "1px solid #f5f0e8",
                           transition: "background 0.15s ease",
-                          opacity: r.is_active ? 1 : 0.6,
+                          opacity: r.is_active ? 1 : 0.65,
                         }}
-                        onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#f8fafc")}
+                        onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#faf8f5")}
                         onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "transparent")}
                       >
                         {/* Title */}
-                        <td style={{ padding: "1rem 1.5rem" }}>
-                          <div style={{ fontWeight: "700", color: "#0f172a" }}>Route {r.id}: {r.name}</div>
-                          <div style={{ fontSize: "0.75rem", color: "#64748b" }}>FAST-NUCES Dedicated Transit</div>
+                        <td style={{ padding: "0.875rem 1.5rem" }}>
+                          <div style={{ fontWeight: "700", color: "#1c1917" }}>Route {r.id}: {r.name}</div>
+                          <div style={{ fontSize: "0.75rem", color: "#78716c" }}>FAST-NUCES Dedicated Transit</div>
                         </td>
 
                         {/* Stops */}
-                        <td style={{ padding: "1rem 1rem", color: "#475569", fontSize: "0.8125rem", maxWidth: "300px", lineHeight: "1.4" }}>
+                        <td style={{ padding: "0.875rem 1rem", color: "#57534e", fontSize: "0.8125rem", maxWidth: "300px", lineHeight: "1.4" }}>
                           <div style={{ display: "flex", alignItems: "flex-start", gap: "0.375rem" }}>
-                            <MapPin size={14} style={{ color: "#2563eb", marginTop: "2px", flexShrink: 0 }} />
+                            <MapPin size={14} style={{ color: "#ea580c", marginTop: "2px", flexShrink: 0 }} />
                             <span>{r.pickup_points || "Standard scheduled stops"}</span>
                           </div>
                         </td>
 
                         {/* Fee */}
-                        <td style={{ padding: "1rem 1rem", fontWeight: "700", color: "#0f172a" }}>
+                        <td style={{ padding: "0.875rem 1rem", fontWeight: "700", color: "#1c1917" }}>
                           Rs. {Number(r.fee_amount).toLocaleString()}
                         </td>
 
                         {/* Seat Occupancy Progress Bar */}
-                        <td style={{ padding: "1rem 1.5rem" }}>
+                        <td style={{ padding: "0.875rem 1.5rem" }}>
                           <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", marginBottom: "0.25rem" }}>
-                            <span style={{ fontWeight: "700", color: "#1e293b" }}>
+                            <span style={{ fontWeight: "600", color: "#1c1917" }}>
                               {taken} / {capacity} seats
                             </span>
-                            <span style={{ color: percent > 85 ? "#dc2626" : percent > 60 ? "#d97706" : "#059669", fontWeight: "700" }}>
+                            <span style={{ color: percent > 85 ? "#c2410c" : percent > 60 ? "#ea580c" : "#15803d", fontWeight: "700" }}>
                               {percent}%
                             </span>
                           </div>
-                          <div style={{ width: "100%", height: "8px", backgroundColor: "#e2e8f0", borderRadius: "9999px", overflow: "hidden" }}>
+                          <div style={{ width: "100%", height: "6px", backgroundColor: "#faf8f5", border: "1px solid #ebe5dc", borderRadius: "9999px", overflow: "hidden" }}>
                             <div
                               style={{
                                 width: `${percent}%`,
                                 height: "100%",
-                                backgroundColor: percent > 85 ? "#ef4444" : percent > 60 ? "#f59e0b" : "#10b981",
+                                backgroundColor: percent > 85 ? "#c2410c" : percent > 60 ? "#ea580c" : "#10b981",
                                 borderRadius: "9999px",
                                 transition: "width 0.3s ease",
                               }}
@@ -544,8 +661,8 @@ export const AdminDashboard = () => {
                           </div>
                         </td>
 
-                        {/* Active / Inactive One-Click Toggle Switch */}
-                        <td style={{ padding: "1rem 1rem", textAlign: "center" }}>
+                        {/* Active / Inactive Toggle Switch */}
+                        <td style={{ padding: "0.875rem 1rem", textAlign: "center" }}>
                           <button
                             onClick={() => handleToggleActive(r)}
                             title={r.is_active ? "Click to deactivate route" : "Click to activate route"}
@@ -555,21 +672,21 @@ export const AdminDashboard = () => {
                               gap: "0.375rem",
                               padding: "0.25rem 0.625rem",
                               borderRadius: "9999px",
-                              border: `1px solid ${r.is_active ? "#a7f3d0" : "#cbd5e1"}`,
-                              backgroundColor: r.is_active ? "#ecfdf5" : "#f1f5f9",
-                              color: r.is_active ? "#065f46" : "#64748b",
+                              border: `1px solid ${r.is_active ? "#bbf7d0" : "#ebe5dc"}`,
+                              backgroundColor: r.is_active ? "#f0fdf4" : "#faf8f5",
+                              color: r.is_active ? "#15803d" : "#78716c",
                               fontSize: "0.75rem",
-                              fontWeight: "700",
+                              fontWeight: "600",
                               cursor: "pointer",
                               transition: "all 0.15s ease",
                             }}
                           >
                             <span
                               style={{
-                                width: "7px",
-                                height: "7px",
+                                width: "6px",
+                                height: "6px",
                                 borderRadius: "50%",
-                                backgroundColor: r.is_active ? "#10b981" : "#94a3b8",
+                                backgroundColor: r.is_active ? "#10b981" : "#a8a29e",
                               }}
                             />
                             <span>{r.is_active ? "Active" : "Inactive"}</span>
@@ -577,7 +694,7 @@ export const AdminDashboard = () => {
                         </td>
 
                         {/* Action Buttons: Edit & Roster */}
-                        <td style={{ padding: "1rem 1.5rem", textAlign: "right" }}>
+                        <td style={{ padding: "0.875rem 1.5rem", textAlign: "right" }}>
                           <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: "0.5rem" }}>
                             {/* Passenger Roster Button */}
                             <button
@@ -587,14 +704,23 @@ export const AdminDashboard = () => {
                                 display: "inline-flex",
                                 alignItems: "center",
                                 gap: "0.25rem",
-                                padding: "0.375rem 0.625rem",
-                                backgroundColor: "#eff6ff",
-                                color: "#1e40af",
-                                border: "1px solid #bfdbfe",
-                                borderRadius: "0.375rem",
+                                padding: "0.35rem 0.65rem",
+                                backgroundColor: "#ffffff",
+                                color: "#c2410c",
+                                border: "1px solid #fed7aa",
+                                borderRadius: "0.5rem",
                                 fontSize: "0.75rem",
-                                fontWeight: "700",
+                                fontWeight: "600",
                                 cursor: "pointer",
+                                transition: "all 0.15s ease",
+                              }}
+                              onMouseEnter={(e) => {
+                                e.currentTarget.style.backgroundColor = "#fff7ed";
+                                e.currentTarget.style.borderColor = "#fdba74";
+                              }}
+                              onMouseLeave={(e) => {
+                                e.currentTarget.style.backgroundColor = "#ffffff";
+                                e.currentTarget.style.borderColor = "#fed7aa";
                               }}
                             >
                               <Users size={13} />
@@ -609,14 +735,23 @@ export const AdminDashboard = () => {
                                 display: "inline-flex",
                                 alignItems: "center",
                                 gap: "0.25rem",
-                                padding: "0.375rem 0.625rem",
+                                padding: "0.35rem 0.65rem",
                                 backgroundColor: "#ffffff",
-                                color: "#334155",
-                                border: "1px solid #cbd5e1",
-                                borderRadius: "0.375rem",
+                                color: "#57534e",
+                                border: "1px solid #ebe5dc",
+                                borderRadius: "0.5rem",
                                 fontSize: "0.75rem",
                                 fontWeight: "600",
                                 cursor: "pointer",
+                                transition: "all 0.15s ease",
+                              }}
+                              onMouseEnter={(e) => {
+                                e.currentTarget.style.backgroundColor = "#faf7f2";
+                                e.currentTarget.style.borderColor = "#ded7cb";
+                              }}
+                              onMouseLeave={(e) => {
+                                e.currentTarget.style.backgroundColor = "#ffffff";
+                                e.currentTarget.style.borderColor = "#ebe5dc";
                               }}
                             >
                               <Edit2 size={13} />
@@ -635,19 +770,19 @@ export const AdminDashboard = () => {
       </div>
 
       {/* =========================================================================
-          Add Route Modal
+          Add Route Modal (Warm Orange & Peach Theme)
       ========================================================================= */}
       {isAddModalOpen && (
         <div
           style={{
             position: "fixed",
             inset: 0,
-            backgroundColor: "rgba(0, 0, 0, 0.5)",
-            backdropFilter: "blur(2px)",
+            backgroundColor: "rgba(15, 23, 42, 0.6)",
+            backdropFilter: "blur(3px)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            zIndex: 1100,
+            zIndex: 1200,
             padding: "1rem",
           }}
         >
@@ -657,30 +792,61 @@ export const AdminDashboard = () => {
               borderRadius: "1rem",
               width: "100%",
               maxWidth: "520px",
-              boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
+              boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.2)",
               overflow: "hidden",
-              border: "1px solid #e5e7eb",
+              border: "1px solid #ebe5dc",
             }}
           >
             <div
               style={{
                 padding: "1.25rem 1.5rem",
-                backgroundColor: "#1e3a8a",
-                color: "#ffffff",
+                backgroundColor: "#fffaf5",
+                borderBottom: "1px solid #fed7aa",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
               }}
             >
-              <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                <Bus size={20} />
-                <h3 style={{ margin: 0, fontSize: "1.125rem", fontWeight: "700" }}>
-                  Add New Campus Bus Route
-                </h3>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
+                <div
+                  style={{
+                    backgroundColor: "#ffedd5",
+                    color: "#ea580c",
+                    padding: "0.5rem",
+                    borderRadius: "0.625rem",
+                    border: "1px solid #fed7aa",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Bus size={18} />
+                </div>
+                <div>
+                  <h3 style={{ margin: 0, fontSize: "1.0625rem", fontWeight: "700", color: "#1c1917" }}>
+                    Add New Campus Bus Route
+                  </h3>
+                  <span style={{ fontSize: "0.75rem", color: "#78716c" }}>
+                    Register a new route, pickup sectors, fee, and capacity.
+                  </span>
+                </div>
               </div>
               <button
                 onClick={() => setIsAddModalOpen(false)}
-                style={{ background: "transparent", border: "none", color: "#ffffff", cursor: "pointer" }}
+                style={{
+                  background: "transparent",
+                  border: "none",
+                  color: "#78716c",
+                  cursor: "pointer",
+                  padding: "0.25rem",
+                  borderRadius: "0.375rem",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  transition: "color 0.15s ease",
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "#1c1917")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "#78716c")}
               >
                 <X size={20} />
               </button>
@@ -693,19 +859,23 @@ export const AdminDashboard = () => {
                     backgroundColor: "#fef2f2",
                     border: "1px solid #fecaca",
                     color: "#991b1b",
-                    padding: "0.625rem 0.875rem",
-                    borderRadius: "0.375rem",
-                    marginBottom: "1rem",
+                    padding: "0.75rem 1rem",
+                    borderRadius: "0.5rem",
+                    marginBottom: "1.25rem",
                     fontSize: "0.8125rem",
+                    display: "flex",
+                    alignItems: "flex-start",
+                    gap: "0.5rem",
                   }}
                 >
-                  {modalError}
+                  <AlertCircle size={16} style={{ marginTop: "2px", flexShrink: 0 }} />
+                  <span>{modalError}</span>
                 </div>
               )}
 
               <div style={{ marginBottom: "1rem" }}>
-                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: "700", color: "#374151", marginBottom: "0.375rem" }}>
-                  Route Title:
+                <label style={{ display: "block", fontSize: "0.75rem", fontWeight: "600", color: "#78716c", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: "0.375rem" }}>
+                  Route Title *
                 </label>
                 <input
                   type="text"
@@ -713,12 +883,33 @@ export const AdminDashboard = () => {
                   placeholder="e.g. Route 18 - Sargodha Road"
                   value={newRoute.name}
                   onChange={(e) => setNewRoute({ ...newRoute, name: e.target.value })}
-                  style={{ width: "100%", padding: "0.625rem", borderRadius: "0.5rem", border: "1px solid #cbd5e1", fontSize: "0.875rem", boxSizing: "border-box" }}
+                  style={{
+                    width: "100%",
+                    padding: "0.625rem 0.75rem",
+                    borderRadius: "0.5rem",
+                    border: "1px solid #ebe5dc",
+                    backgroundColor: "#faf8f5",
+                    fontSize: "0.875rem",
+                    color: "#1c1917",
+                    boxSizing: "border-box",
+                    outline: "none",
+                    transition: "all 0.15s ease",
+                  }}
+                  onFocus={(e) => {
+                    e.target.style.backgroundColor = "#ffffff";
+                    e.target.style.borderColor = "#ea580c";
+                    e.target.style.boxShadow = "0 0 0 3px rgba(234, 88, 12, 0.1)";
+                  }}
+                  onBlur={(e) => {
+                    e.target.style.backgroundColor = "#faf8f5";
+                    e.target.style.borderColor = "#ebe5dc";
+                    e.target.style.boxShadow = "none";
+                  }}
                 />
               </div>
 
               <div style={{ marginBottom: "1rem" }}>
-                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: "700", color: "#374151", marginBottom: "0.375rem" }}>
+                <label style={{ display: "block", fontSize: "0.75rem", fontWeight: "600", color: "#78716c", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: "0.375rem" }}>
                   Pickup Points / Scheduled Stops (comma-separated):
                 </label>
                 <textarea
@@ -726,27 +917,70 @@ export const AdminDashboard = () => {
                   placeholder="e.g. Gate 1, Chowk, Bypass, Mall, Main Campus"
                   value={newRoute.pickup_points}
                   onChange={(e) => setNewRoute({ ...newRoute, pickup_points: e.target.value })}
-                  style={{ width: "100%", padding: "0.625rem", borderRadius: "0.5rem", border: "1px solid #cbd5e1", fontSize: "0.875rem", fontFamily: "inherit", boxSizing: "border-box" }}
+                  style={{
+                    width: "100%",
+                    padding: "0.625rem 0.75rem",
+                    borderRadius: "0.5rem",
+                    border: "1px solid #ebe5dc",
+                    backgroundColor: "#faf8f5",
+                    fontSize: "0.875rem",
+                    color: "#1c1917",
+                    fontFamily: "inherit",
+                    boxSizing: "border-box",
+                    outline: "none",
+                    transition: "all 0.15s ease",
+                  }}
+                  onFocus={(e) => {
+                    e.target.style.backgroundColor = "#ffffff";
+                    e.target.style.borderColor = "#ea580c";
+                    e.target.style.boxShadow = "0 0 0 3px rgba(234, 88, 12, 0.1)";
+                  }}
+                  onBlur={(e) => {
+                    e.target.style.backgroundColor = "#faf8f5";
+                    e.target.style.borderColor = "#ebe5dc";
+                    e.target.style.boxShadow = "none";
+                  }}
                 />
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", marginBottom: "1.5rem" }}>
                 <div>
-                  <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: "700", color: "#374151", marginBottom: "0.375rem" }}>
-                    Semester Fee (PKR):
+                  <label style={{ display: "block", fontSize: "0.75rem", fontWeight: "600", color: "#78716c", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: "0.375rem" }}>
+                    Semester Fee (PKR) *
                   </label>
                   <input
                     type="number"
                     min={1000}
                     value={newRoute.fee_amount}
                     onChange={(e) => setNewRoute({ ...newRoute, fee_amount: e.target.value })}
-                    style={{ width: "100%", padding: "0.625rem", borderRadius: "0.5rem", border: "1px solid #cbd5e1", fontSize: "0.875rem", boxSizing: "border-box" }}
+                    style={{
+                      width: "100%",
+                      padding: "0.625rem 0.75rem",
+                      borderRadius: "0.5rem",
+                      border: "1px solid #ebe5dc",
+                      backgroundColor: "#faf8f5",
+                      fontSize: "0.875rem",
+                      color: "#1c1917",
+                      boxSizing: "border-box",
+                      outline: "none",
+                      transition: "all 0.15s ease",
+                    }}
+                    onFocus={(e) => {
+                      e.target.style.backgroundColor = "#ffffff";
+                      e.target.style.borderColor = "#ea580c";
+                      e.target.style.boxShadow = "0 0 0 3px rgba(234, 88, 12, 0.1)";
+                    }}
+                    onBlur={(e) => {
+                      e.target.style.backgroundColor = "#faf8f5";
+                      e.target.style.borderColor = "#ebe5dc";
+                      e.target.style.boxShadow = "none";
+                    }}
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: "700", color: "#374151", marginBottom: "0.375rem" }}>
-                    Bus Seating Capacity:
+                  <label style={{ display: "block", fontSize: "0.75rem", fontWeight: "600", color: "#78716c", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: "0.375rem" }}>
+                    Bus Seating Capacity *
                   </label>
                   <input
                     type="number"
@@ -754,7 +988,28 @@ export const AdminDashboard = () => {
                     max={100}
                     value={newRoute.seats_total}
                     onChange={(e) => setNewRoute({ ...newRoute, seats_total: e.target.value })}
-                    style={{ width: "100%", padding: "0.625rem", borderRadius: "0.5rem", border: "1px solid #cbd5e1", fontSize: "0.875rem", boxSizing: "border-box" }}
+                    style={{
+                      width: "100%",
+                      padding: "0.625rem 0.75rem",
+                      borderRadius: "0.5rem",
+                      border: "1px solid #ebe5dc",
+                      backgroundColor: "#faf8f5",
+                      fontSize: "0.875rem",
+                      color: "#1c1917",
+                      boxSizing: "border-box",
+                      outline: "none",
+                      transition: "all 0.15s ease",
+                    }}
+                    onFocus={(e) => {
+                      e.target.style.backgroundColor = "#ffffff";
+                      e.target.style.borderColor = "#ea580c";
+                      e.target.style.boxShadow = "0 0 0 3px rgba(234, 88, 12, 0.1)";
+                    }}
+                    onBlur={(e) => {
+                      e.target.style.backgroundColor = "#faf8f5";
+                      e.target.style.borderColor = "#ebe5dc";
+                      e.target.style.boxShadow = "none";
+                    }}
                   />
                 </div>
               </div>
@@ -763,14 +1018,45 @@ export const AdminDashboard = () => {
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  style={{ padding: "0.5rem 1rem", border: "1px solid #d1d5db", backgroundColor: "#ffffff", borderRadius: "0.375rem", fontSize: "0.8125rem", cursor: "pointer" }}
+                  style={{
+                    padding: "0.5rem 1rem",
+                    border: "1px solid #ebe5dc",
+                    backgroundColor: "#ffffff",
+                    borderRadius: "0.5rem",
+                    fontSize: "0.8125rem",
+                    fontWeight: "600",
+                    color: "#57534e",
+                    cursor: "pointer",
+                    transition: "all 0.15s ease",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = "#faf7f2";
+                    e.currentTarget.style.borderColor = "#ded7cb";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = "#ffffff";
+                    e.currentTarget.style.borderColor = "#ebe5dc";
+                  }}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  style={{ padding: "0.5rem 1.25rem", backgroundColor: "#1e3a8a", color: "#ffffff", border: "none", borderRadius: "0.375rem", fontSize: "0.8125rem", fontWeight: "700", cursor: "pointer" }}
+                  style={{
+                    padding: "0.5rem 1.25rem",
+                    backgroundColor: "#c2410c",
+                    color: "#ffffff",
+                    border: "none",
+                    borderRadius: "0.5rem",
+                    fontSize: "0.8125rem",
+                    fontWeight: "700",
+                    cursor: "pointer",
+                    boxShadow: "0 2px 6px rgba(194, 65, 12, 0.25)",
+                    transition: "background 0.15s ease",
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#9a3412")}
+                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#c2410c")}
                 >
                   {submitting ? "Adding Route..." : "Create Route"}
                 </button>
@@ -781,19 +1067,19 @@ export const AdminDashboard = () => {
       )}
 
       {/* =========================================================================
-          Edit Route Modal with Capacity Guard Validation (Day 19 Step 3)
+          Edit Route Modal with Capacity Guard Validation (Warm Orange & Peach Theme)
       ========================================================================= */}
       {isEditModalOpen && editingRoute && (
         <div
           style={{
             position: "fixed",
             inset: 0,
-            backgroundColor: "rgba(0, 0, 0, 0.5)",
-            backdropFilter: "blur(2px)",
+            backgroundColor: "rgba(15, 23, 42, 0.6)",
+            backdropFilter: "blur(3px)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            zIndex: 1100,
+            zIndex: 1200,
             padding: "1rem",
           }}
         >
@@ -803,30 +1089,61 @@ export const AdminDashboard = () => {
               borderRadius: "1rem",
               width: "100%",
               maxWidth: "520px",
-              boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
+              boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.2)",
               overflow: "hidden",
-              border: "1px solid #e5e7eb",
+              border: "1px solid #ebe5dc",
             }}
           >
             <div
               style={{
                 padding: "1.25rem 1.5rem",
-                backgroundColor: "#0f172a",
-                color: "#ffffff",
+                backgroundColor: "#fffaf5",
+                borderBottom: "1px solid #fed7aa",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
               }}
             >
-              <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                <Edit2 size={18} color="#93c5fd" />
-                <h3 style={{ margin: 0, fontSize: "1.125rem", fontWeight: "700" }}>
-                  Edit Route #{editingRoute.id}: {editingRoute.name}
-                </h3>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
+                <div
+                  style={{
+                    backgroundColor: "#ffedd5",
+                    color: "#ea580c",
+                    padding: "0.5rem",
+                    borderRadius: "0.625rem",
+                    border: "1px solid #fed7aa",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Edit2 size={18} />
+                </div>
+                <div>
+                  <h3 style={{ margin: 0, fontSize: "1.0625rem", fontWeight: "700", color: "#1c1917" }}>
+                    Edit Route #{editingRoute.id}: {editingRoute.name}
+                  </h3>
+                  <span style={{ fontSize: "0.75rem", color: "#78716c" }}>
+                    Update route details, stops, fare, and bus seating capacity.
+                  </span>
+                </div>
               </div>
               <button
                 onClick={() => setIsEditModalOpen(false)}
-                style={{ background: "transparent", border: "none", color: "#ffffff", cursor: "pointer" }}
+                style={{
+                  background: "transparent",
+                  border: "none",
+                  color: "#78716c",
+                  cursor: "pointer",
+                  padding: "0.25rem",
+                  borderRadius: "0.375rem",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  transition: "color 0.15s ease",
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "#1c1917")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "#78716c")}
               >
                 <X size={20} />
               </button>
@@ -841,7 +1158,7 @@ export const AdminDashboard = () => {
                     color: "#991b1b",
                     padding: "0.75rem 1rem",
                     borderRadius: "0.5rem",
-                    marginBottom: "1rem",
+                    marginBottom: "1.25rem",
                     fontSize: "0.8125rem",
                     display: "flex",
                     alignItems: "flex-start",
@@ -854,47 +1171,111 @@ export const AdminDashboard = () => {
               )}
 
               <div style={{ marginBottom: "1rem" }}>
-                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: "700", color: "#374151", marginBottom: "0.375rem" }}>
-                  Route Title:
+                <label style={{ display: "block", fontSize: "0.75rem", fontWeight: "600", color: "#78716c", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: "0.375rem" }}>
+                  Route Title *
                 </label>
                 <input
                   type="text"
                   required
                   value={editForm.name}
                   onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
-                  style={{ width: "100%", padding: "0.625rem", borderRadius: "0.5rem", border: "1px solid #cbd5e1", fontSize: "0.875rem", boxSizing: "border-box" }}
+                  style={{
+                    width: "100%",
+                    padding: "0.625rem 0.75rem",
+                    borderRadius: "0.5rem",
+                    border: "1px solid #ebe5dc",
+                    backgroundColor: "#faf8f5",
+                    fontSize: "0.875rem",
+                    color: "#1c1917",
+                    boxSizing: "border-box",
+                    outline: "none",
+                    transition: "all 0.15s ease",
+                  }}
+                  onFocus={(e) => {
+                    e.target.style.backgroundColor = "#ffffff";
+                    e.target.style.borderColor = "#ea580c";
+                    e.target.style.boxShadow = "0 0 0 3px rgba(234, 88, 12, 0.1)";
+                  }}
+                  onBlur={(e) => {
+                    e.target.style.backgroundColor = "#faf8f5";
+                    e.target.style.borderColor = "#ebe5dc";
+                    e.target.style.boxShadow = "none";
+                  }}
                 />
               </div>
 
               <div style={{ marginBottom: "1rem" }}>
-                <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: "700", color: "#374151", marginBottom: "0.375rem" }}>
+                <label style={{ display: "block", fontSize: "0.75rem", fontWeight: "600", color: "#78716c", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: "0.375rem" }}>
                   Pickup Points / Scheduled Stops:
                 </label>
                 <textarea
                   rows={3}
                   value={editForm.pickup_points}
                   onChange={(e) => setEditForm({ ...editForm, pickup_points: e.target.value })}
-                  style={{ width: "100%", padding: "0.625rem", borderRadius: "0.5rem", border: "1px solid #cbd5e1", fontSize: "0.875rem", fontFamily: "inherit", boxSizing: "border-box" }}
+                  style={{
+                    width: "100%",
+                    padding: "0.625rem 0.75rem",
+                    borderRadius: "0.5rem",
+                    border: "1px solid #ebe5dc",
+                    backgroundColor: "#faf8f5",
+                    fontSize: "0.875rem",
+                    color: "#1c1917",
+                    fontFamily: "inherit",
+                    boxSizing: "border-box",
+                    outline: "none",
+                    transition: "all 0.15s ease",
+                  }}
+                  onFocus={(e) => {
+                    e.target.style.backgroundColor = "#ffffff";
+                    e.target.style.borderColor = "#ea580c";
+                    e.target.style.boxShadow = "0 0 0 3px rgba(234, 88, 12, 0.1)";
+                  }}
+                  onBlur={(e) => {
+                    e.target.style.backgroundColor = "#faf8f5";
+                    e.target.style.borderColor = "#ebe5dc";
+                    e.target.style.boxShadow = "none";
+                  }}
                 />
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", marginBottom: "1.25rem" }}>
                 <div>
-                  <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: "700", color: "#374151", marginBottom: "0.375rem" }}>
-                    Semester Fee (PKR):
+                  <label style={{ display: "block", fontSize: "0.75rem", fontWeight: "600", color: "#78716c", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: "0.375rem" }}>
+                    Semester Fee (PKR) *
                   </label>
                   <input
                     type="number"
                     min={1000}
                     value={editForm.fee_amount}
                     onChange={(e) => setEditForm({ ...editForm, fee_amount: e.target.value })}
-                    style={{ width: "100%", padding: "0.625rem", borderRadius: "0.5rem", border: "1px solid #cbd5e1", fontSize: "0.875rem", boxSizing: "border-box" }}
+                    style={{
+                      width: "100%",
+                      padding: "0.625rem 0.75rem",
+                      borderRadius: "0.5rem",
+                      border: "1px solid #ebe5dc",
+                      backgroundColor: "#faf8f5",
+                      fontSize: "0.875rem",
+                      color: "#1c1917",
+                      boxSizing: "border-box",
+                      outline: "none",
+                      transition: "all 0.15s ease",
+                    }}
+                    onFocus={(e) => {
+                      e.target.style.backgroundColor = "#ffffff";
+                      e.target.style.borderColor = "#ea580c";
+                      e.target.style.boxShadow = "0 0 0 3px rgba(234, 88, 12, 0.1)";
+                    }}
+                    onBlur={(e) => {
+                      e.target.style.backgroundColor = "#faf8f5";
+                      e.target.style.borderColor = "#ebe5dc";
+                      e.target.style.boxShadow = "none";
+                    }}
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: "block", fontSize: "0.8125rem", fontWeight: "700", color: "#374151", marginBottom: "0.375rem" }}>
-                    Capacity (Seats):
+                  <label style={{ display: "block", fontSize: "0.75rem", fontWeight: "600", color: "#78716c", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: "0.375rem" }}>
+                    Capacity (Seats) *
                   </label>
                   <input
                     type="number"
@@ -902,19 +1283,53 @@ export const AdminDashboard = () => {
                     max={120}
                     value={editForm.seats_total}
                     onChange={(e) => setEditForm({ ...editForm, seats_total: e.target.value })}
-                    style={{ width: "100%", padding: "0.625rem", borderRadius: "0.5rem", border: "1px solid #cbd5e1", fontSize: "0.875rem", boxSizing: "border-box" }}
+                    style={{
+                      width: "100%",
+                      padding: "0.625rem 0.75rem",
+                      borderRadius: "0.5rem",
+                      border: "1px solid #ebe5dc",
+                      backgroundColor: "#faf8f5",
+                      fontSize: "0.875rem",
+                      color: "#1c1917",
+                      boxSizing: "border-box",
+                      outline: "none",
+                      transition: "all 0.15s ease",
+                    }}
+                    onFocus={(e) => {
+                      e.target.style.backgroundColor = "#ffffff";
+                      e.target.style.borderColor = "#ea580c";
+                      e.target.style.boxShadow = "0 0 0 3px rgba(234, 88, 12, 0.1)";
+                    }}
+                    onBlur={(e) => {
+                      e.target.style.backgroundColor = "#faf8f5";
+                      e.target.style.borderColor = "#ebe5dc";
+                      e.target.style.boxShadow = "none";
+                    }}
                   />
-                  <span style={{ fontSize: "0.6875rem", color: "#64748b", display: "block", marginTop: "0.25rem" }}>
+                  <span style={{ fontSize: "0.6875rem", color: "#78716c", display: "block", marginTop: "0.25rem" }}>
                     Min allowable: {editingRoute.seats_taken || 0} seats (currently booked)
                   </span>
                 </div>
               </div>
 
               {/* Active Toggle Switch in Form */}
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0.75rem", backgroundColor: "#f8fafc", borderRadius: "0.5rem", border: "1px solid #e2e8f0", marginBottom: "1.5rem" }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "0.875rem 1rem",
+                  backgroundColor: "#faf8f5",
+                  borderRadius: "0.625rem",
+                  border: "1px solid #ebe5dc",
+                  marginBottom: "1.5rem",
+                }}
+              >
                 <div>
-                  <strong style={{ fontSize: "0.8125rem", color: "#1e293b", display: "block" }}>Route Operational Status</strong>
-                  <span style={{ fontSize: "0.75rem", color: "#64748b" }}>
+                  <strong style={{ fontSize: "0.8125rem", color: "#1c1917", display: "block" }}>
+                    Route Operational Status
+                  </strong>
+                  <span style={{ fontSize: "0.75rem", color: "#78716c" }}>
                     Inactive routes are hidden from student enrollment dropdowns.
                   </span>
                 </div>
@@ -922,17 +1337,29 @@ export const AdminDashboard = () => {
                   type="button"
                   onClick={() => setEditForm({ ...editForm, is_active: !editForm.is_active })}
                   style={{
-                    padding: "0.375rem 0.75rem",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.35rem",
+                    padding: "0.35rem 0.75rem",
                     borderRadius: "9999px",
-                    border: `1px solid ${editForm.is_active ? "#a7f3d0" : "#cbd5e1"}`,
-                    backgroundColor: editForm.is_active ? "#ecfdf5" : "#f1f5f9",
-                    color: editForm.is_active ? "#065f46" : "#64748b",
+                    border: `1px solid ${editForm.is_active ? "#bbf7d0" : "#ebe5dc"}`,
+                    backgroundColor: editForm.is_active ? "#f0fdf4" : "#ffffff",
+                    color: editForm.is_active ? "#15803d" : "#78716c",
                     fontSize: "0.75rem",
-                    fontWeight: "700",
+                    fontWeight: "600",
                     cursor: "pointer",
+                    transition: "all 0.15s ease",
                   }}
                 >
-                  {editForm.is_active ? "✓ Active Route" : "✕ Inactive"}
+                  <span
+                    style={{
+                      width: "6px",
+                      height: "6px",
+                      borderRadius: "50%",
+                      backgroundColor: editForm.is_active ? "#10b981" : "#a8a29e",
+                    }}
+                  />
+                  <span>{editForm.is_active ? "✓ Active Route" : "✕ Inactive"}</span>
                 </button>
               </div>
 
@@ -940,14 +1367,45 @@ export const AdminDashboard = () => {
                 <button
                   type="button"
                   onClick={() => setIsEditModalOpen(false)}
-                  style={{ padding: "0.5rem 1rem", border: "1px solid #d1d5db", backgroundColor: "#ffffff", borderRadius: "0.375rem", fontSize: "0.8125rem", cursor: "pointer" }}
+                  style={{
+                    padding: "0.5rem 1rem",
+                    border: "1px solid #ebe5dc",
+                    backgroundColor: "#ffffff",
+                    borderRadius: "0.5rem",
+                    fontSize: "0.8125rem",
+                    fontWeight: "600",
+                    color: "#57534e",
+                    cursor: "pointer",
+                    transition: "all 0.15s ease",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = "#faf7f2";
+                    e.currentTarget.style.borderColor = "#ded7cb";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = "#ffffff";
+                    e.currentTarget.style.borderColor = "#ebe5dc";
+                  }}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  style={{ padding: "0.5rem 1.25rem", backgroundColor: "#1e3a8a", color: "#ffffff", border: "none", borderRadius: "0.375rem", fontSize: "0.8125rem", fontWeight: "700", cursor: "pointer" }}
+                  style={{
+                    padding: "0.5rem 1.25rem",
+                    backgroundColor: "#c2410c",
+                    color: "#ffffff",
+                    border: "none",
+                    borderRadius: "0.5rem",
+                    fontSize: "0.8125rem",
+                    fontWeight: "700",
+                    cursor: "pointer",
+                    boxShadow: "0 2px 6px rgba(194, 65, 12, 0.25)",
+                    transition: "background 0.15s ease",
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#9a3412")}
+                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#c2410c")}
                 >
                   {submitting ? "Saving Changes..." : "Save Route Changes"}
                 </button>
@@ -958,14 +1416,14 @@ export const AdminDashboard = () => {
       )}
 
       {/* =========================================================================
-          Route Passenger Roster Modal (Day 19 Step 4)
+          Route Passenger Roster Modal (Warm Orange & Peach Theme)
       ========================================================================= */}
       {isRosterModalOpen && rosterRoute && (
         <div
           style={{
             position: "fixed",
             inset: 0,
-            backgroundColor: "rgba(15, 23, 42, 0.75)",
+            backgroundColor: "rgba(15, 23, 42, 0.6)",
             backdropFilter: "blur(3px)",
             display: "flex",
             alignItems: "center",
@@ -983,66 +1441,84 @@ export const AdminDashboard = () => {
               maxHeight: "85vh",
               display: "flex",
               flexDirection: "column",
-              boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.35)",
+              boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.2)",
               overflow: "hidden",
-              border: "1px solid #cbd5e1",
+              border: "1px solid #ebe5dc",
             }}
           >
             {/* Modal Header with Occupancy Bar */}
             <div
               style={{
                 padding: "1.25rem 1.5rem",
-                backgroundColor: "#1e3a8a",
-                color: "#ffffff",
+                backgroundColor: "#fffaf5",
+                borderBottom: "1px solid #fed7aa",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
               }}
             >
-              <div>
-                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                  <Bus size={20} />
-                  <h3 style={{ margin: 0, fontSize: "1.125rem", fontWeight: "700" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
+                <div
+                  style={{
+                    backgroundColor: "#ffedd5",
+                    color: "#ea580c",
+                    padding: "0.5rem",
+                    borderRadius: "0.625rem",
+                    border: "1px solid #fed7aa",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Bus size={18} />
+                </div>
+                <div>
+                  <h3 style={{ margin: 0, fontSize: "1.0625rem", fontWeight: "700", color: "#1c1917" }}>
                     Route {rosterRoute.id}: {rosterRoute.name} — Passenger Roster
                   </h3>
+                  <p style={{ margin: "0.2rem 0 0 0", fontSize: "0.75rem", color: "#78716c" }}>
+                    Semester Enrollment List • {rosterRoute.seats_taken || 0} confirmed passengers of {rosterRoute.seats_total || 55} total capacity
+                  </p>
                 </div>
-                <p style={{ margin: "0.25rem 0 0 0", fontSize: "0.75rem", color: "#93c5fd" }}>
-                  Semester Enrollment List • {rosterRoute.seats_taken || 0} confirmed passengers of {rosterRoute.seats_total || 55} total capacity
-                </p>
               </div>
 
               <button
                 onClick={() => setIsRosterModalOpen(false)}
                 style={{
-                  background: "rgba(255,255,255,0.15)",
+                  background: "transparent",
                   border: "none",
-                  color: "#ffffff",
-                  borderRadius: "0.375rem",
+                  color: "#78716c",
                   cursor: "pointer",
-                  padding: "0.375rem",
+                  padding: "0.25rem",
+                  borderRadius: "0.375rem",
                   display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  transition: "color 0.15s ease",
                 }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "#1c1917")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "#78716c")}
               >
-                <X size={18} />
+                <X size={20} />
               </button>
             </div>
 
             {/* Occupancy Sub-header Bar */}
-            <div style={{ padding: "0.875rem 1.5rem", backgroundColor: "#f8fafc", borderBottom: "1px solid #e2e8f0" }}>
+            <div style={{ padding: "0.875rem 1.5rem", backgroundColor: "#faf8f5", borderBottom: "1px solid #ebe5dc" }}>
               <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", marginBottom: "0.375rem" }}>
-                <span style={{ fontWeight: "700", color: "#334155" }}>
+                <span style={{ fontWeight: "600", color: "#78716c", textTransform: "uppercase", letterSpacing: "0.04em" }}>
                   Bus Capacity Utilization: {rosterRoute.seats_taken || 0} / {rosterRoute.seats_total || 55} seats booked
                 </span>
-                <span style={{ fontWeight: "800", color: "#1e3a8a" }}>
+                <span style={{ fontWeight: "700", color: "#c2410c" }}>
                   {Math.round(((rosterRoute.seats_taken || 0) / (rosterRoute.seats_total || 55)) * 100)}% Occupied
                 </span>
               </div>
-              <div style={{ width: "100%", height: "8px", backgroundColor: "#e2e8f0", borderRadius: "9999px", overflow: "hidden" }}>
+              <div style={{ width: "100%", height: "6px", backgroundColor: "#ffffff", border: "1px solid #ebe5dc", borderRadius: "9999px", overflow: "hidden" }}>
                 <div
                   style={{
                     width: `${Math.min(100, Math.round(((rosterRoute.seats_taken || 0) / (rosterRoute.seats_total || 55)) * 100))}%`,
                     height: "100%",
-                    backgroundColor: "#2563eb",
+                    backgroundColor: "#ea580c",
                     borderRadius: "9999px",
                   }}
                 />
@@ -1052,23 +1528,40 @@ export const AdminDashboard = () => {
             {/* Students Table */}
             <div style={{ flex: 1, overflowY: "auto", padding: "1.25rem 1.5rem" }}>
               {loadingRoster ? (
-                <div style={{ padding: "3rem", textAlign: "center", color: "#64748b" }}>
-                  <RefreshCw size={24} className="spin" style={{ margin: "0 auto 0.5rem auto", display: "block" }} />
-                  Loading route passenger list...
+                <div style={{ padding: "3rem", textAlign: "center", color: "#78716c" }}>
+                  <RefreshCw size={24} className="spin" style={{ margin: "0 auto 0.5rem auto", display: "block", color: "#c2410c" }} />
+                  <span style={{ fontSize: "0.875rem", fontWeight: "600" }}>Loading route passenger list...</span>
                 </div>
               ) : rosterStudents.length === 0 ? (
-                <div style={{ padding: "3rem 1rem", textAlign: "center", color: "#64748b" }}>
-                  <Users size={36} style={{ color: "#94a3b8", margin: "0 auto 0.75rem auto" }} />
-                  <h4 style={{ margin: "0 0 0.25rem 0", color: "#0f172a", fontSize: "1rem" }}>No Students Registered Yet</h4>
-                  <p style={{ margin: 0, fontSize: "0.875rem" }}>
+                <div style={{ padding: "3rem 1rem", textAlign: "center", color: "#78716c" }}>
+                  <div
+                    style={{
+                      width: "48px",
+                      height: "48px",
+                      borderRadius: "0.75rem",
+                      backgroundColor: "#ffedd5",
+                      color: "#ea580c",
+                      border: "1px solid #fed7aa",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      margin: "0 auto 0.75rem auto",
+                    }}
+                  >
+                    <Users size={24} />
+                  </div>
+                  <h4 style={{ margin: "0 0 0.25rem 0", color: "#1c1917", fontSize: "1rem", fontWeight: "700" }}>
+                    No Students Registered Yet
+                  </h4>
+                  <p style={{ margin: 0, fontSize: "0.8125rem", color: "#78716c" }}>
                     There are currently zero student registrations booked on Route {rosterRoute.id}.
                   </p>
                 </div>
               ) : (
-                <div style={{ border: "1px solid #e2e8f0", borderRadius: "0.75rem", overflow: "hidden" }}>
+                <div style={{ border: "1px solid #ebe5dc", borderRadius: "0.75rem", overflow: "hidden" }}>
                   <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: "0.8125rem" }}>
                     <thead>
-                      <tr style={{ backgroundColor: "#f8fafc", borderBottom: "1px solid #e2e8f0", color: "#475569", fontSize: "0.75rem", textTransform: "uppercase" }}>
+                      <tr style={{ backgroundColor: "#faf8f5", borderBottom: "1px solid #ebe5dc", color: "#78716c", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.04em" }}>
                         <th style={{ padding: "0.625rem 1rem" }}>Student</th>
                         <th style={{ padding: "0.625rem 1rem" }}>Category</th>
                         <th style={{ padding: "0.625rem 1rem" }}>Trip Type</th>
@@ -1078,20 +1571,37 @@ export const AdminDashboard = () => {
                     </thead>
                     <tbody>
                       {rosterStudents.map((s) => (
-                        <tr key={s.registration_id} style={{ borderBottom: "1px solid #f1f5f9" }}>
+                        <tr
+                          key={s.registration_id}
+                          style={{ borderBottom: "1px solid #f5f0e8", transition: "background 0.15s ease" }}
+                          onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#faf8f5")}
+                          onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "transparent")}
+                        >
                           <td style={{ padding: "0.75rem 1rem" }}>
-                            <div style={{ fontWeight: "700", color: "#0f172a" }}>{s.student_name}</div>
-                            <div style={{ fontSize: "0.6875rem", color: "#64748b" }}>{s.student_reg_no || "N/A"}</div>
+                            <div style={{ fontWeight: "700", color: "#1c1917" }}>{s.student_name}</div>
+                            <div style={{ fontSize: "0.6875rem", color: "#78716c" }}>{s.student_reg_no || "N/A"}</div>
                           </td>
                           <td style={{ padding: "0.75rem 1rem" }}>
-                            <span style={{ fontWeight: "600", color: s.student_type === "hostelite" ? "#d97706" : "#2563eb" }}>
+                            <span
+                              style={{
+                                display: "inline-flex",
+                                alignItems: "center",
+                                padding: "0.2rem 0.5rem",
+                                borderRadius: "9999px",
+                                fontSize: "0.75rem",
+                                fontWeight: "600",
+                                backgroundColor: s.student_type === "hostelite" ? "#ffedd5" : "#f0fdf4",
+                                color: s.student_type === "hostelite" ? "#c2410c" : "#15803d",
+                                border: `1px solid ${s.student_type === "hostelite" ? "#fed7aa" : "#bbf7d0"}`,
+                              }}
+                            >
                               {s.student_type === "hostelite" ? "Hostelite" : "Day Scholar"}
                             </span>
                           </td>
-                          <td style={{ padding: "0.75rem 1rem", textTransform: "capitalize", color: "#334155", fontWeight: "600" }}>
+                          <td style={{ padding: "0.75rem 1rem", textTransform: "capitalize", color: "#57534e", fontWeight: "600" }}>
                             {s.trip_type ? s.trip_type.replace("_", " ") : "Two Way"}
                           </td>
-                          <td style={{ padding: "0.75rem 1rem", color: "#64748b" }}>
+                          <td style={{ padding: "0.75rem 1rem", color: "#78716c" }}>
                             {new Date(s.registered_at).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" })}
                           </td>
                           <td style={{ padding: "0.75rem 1rem", textAlign: "right" }}>
@@ -1106,17 +1616,27 @@ export const AdminDashboard = () => {
             </div>
 
             {/* Modal Footer */}
-            <div style={{ padding: "0.875rem 1.5rem", borderTop: "1px solid #e2e8f0", backgroundColor: "#f8fafc", display: "flex", justifyContent: "flex-end" }}>
+            <div style={{ padding: "0.875rem 1.5rem", borderTop: "1px solid #ebe5dc", backgroundColor: "#faf8f5", display: "flex", justifyContent: "flex-end" }}>
               <button
                 onClick={() => setIsRosterModalOpen(false)}
                 style={{
                   padding: "0.5rem 1.25rem",
                   backgroundColor: "#ffffff",
-                  border: "1px solid #cbd5e1",
-                  borderRadius: "0.375rem",
+                  border: "1px solid #ebe5dc",
+                  borderRadius: "0.5rem",
                   fontSize: "0.8125rem",
                   fontWeight: "600",
+                  color: "#57534e",
                   cursor: "pointer",
+                  transition: "all 0.15s ease",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = "#faf7f2";
+                  e.currentTarget.style.borderColor = "#ded7cb";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = "#ffffff";
+                  e.currentTarget.style.borderColor = "#ebe5dc";
                 }}
               >
                 Close Roster

@@ -48,7 +48,7 @@ export const Layout = ({ children }) => {
       const next = !prev;
       try {
         localStorage.setItem("unigo_sidebar_collapsed", String(next));
-      } catch {}
+      } catch { }
       return next;
     });
   };
@@ -170,16 +170,16 @@ export const Layout = ({ children }) => {
 
   const getBreadcrumbTitle = () => {
     const path = location.pathname;
-    if (path.includes("notifications")) return "Notification Center";
+    if (path.includes("notifications")) return "Notifications";
     if (path === "/accounts") return "Accounts Overview Dashboard";
     if (path === "/accounts/receipts") return "Pending Receipts Verification Queue";
     if (path.startsWith("/accounts/receipts/")) return "Verify Challan Slip";
     if (path === "/accounts/history") return "Receipts Audit History Ledger";
     if (path === "/accounts/students") return "Student Transport Ledger";
     if (path.startsWith("/accounts/students/")) return "Student Financial Dossier & Audit Timeline";
-    if (path === "/admin/registrations") return "Master Passenger Registrations";
-    if (path === "/admin/schedules") return "Fleet Schedules & Friday Departures";
-    if (path.startsWith("/admin")) return "Transport Administration & Fleet Operations";
+    if (path === "/admin/registrations") return "Student Registrations";
+    if (path === "/admin/schedules") return "Schedules & Friday";
+    if (path.startsWith("/admin")) return "Fleet & Routes";
     if (path === "/student/routes") return "Campus Bus Routes & Seat Enrollment";
     if (path === "/student/change-route") return "Route Change & Transfer Request";
     if (path.startsWith("/student")) return "Student Commute & Fee Voucher";
@@ -222,25 +222,25 @@ export const Layout = ({ children }) => {
               <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", overflow: "hidden" }}>
                 <div
                   style={{
-                    backgroundColor: "#09090b",
+                    backgroundColor: "#ffedd5",
                     color: "#ea580c",
-                    padding: "0.5rem",
-                    borderRadius: "0.625rem",
+                    padding: "0.55rem",
+                    borderRadius: "0.75rem",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     flexShrink: 0,
-                    boxShadow: "0 2px 6px rgba(0, 0, 0, 0.15)",
-                    border: "1px solid #27272a",
+                    boxShadow: "0 1px 3px rgba(234, 88, 12, 0.08)",
+                    border: "1px solid #fed7aa",
                   }}
                 >
                   <Bus size={20} />
                 </div>
                 <div style={{ whiteSpace: "nowrap" }}>
-                  <h2 style={{ margin: 0, fontSize: "1.0625rem", fontWeight: "800", color: "#09090b", letterSpacing: "-0.01em" }}>
+                  <h2 style={{ margin: 0, fontSize: "1.0625rem", fontWeight: "700", color: "#1c1917", letterSpacing: "-0.01em" }}>
                     UniGo
                   </h2>
-                  <span style={{ fontSize: "0.6875rem", color: "#71717a", fontWeight: "600", display: "block" }}>
+                  <span style={{ fontSize: "0.6875rem", color: "#78716c", fontWeight: "600", display: "block" }}>
                     FAST-NUCES CFD
                   </span>
                 </div>
@@ -279,24 +279,24 @@ export const Layout = ({ children }) => {
             <button
               onClick={toggleSidebar}
               style={{
-                backgroundColor: "#fff7ed",
+                backgroundColor: "#ffedd5",
                 border: "1px solid #fed7aa",
                 color: "#ea580c",
                 cursor: "pointer",
-                padding: "0.5rem",
-                borderRadius: "0.5rem",
+                padding: "0.55rem",
+                borderRadius: "0.75rem",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 transition: "all 0.15s ease",
-                boxShadow: "0 1px 3px rgba(234, 88, 12, 0.15)",
+                boxShadow: "0 1px 3px rgba(234, 88, 12, 0.08)",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = "#ffedd5";
+                e.currentTarget.style.backgroundColor = "#fed7aa";
                 e.currentTarget.style.transform = "scale(1.05)";
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = "#fff7ed";
+                e.currentTarget.style.backgroundColor = "#ffedd5";
                 e.currentTarget.style.transform = "scale(1)";
               }}
               title="Expand sidebar"
@@ -373,7 +373,7 @@ export const Layout = ({ children }) => {
                 width: "32px",
                 height: "32px",
                 borderRadius: "50%",
-                backgroundColor: "#09090b",
+                backgroundColor: "#fff7ed",
                 border: "1.5px solid #ea580c",
                 color: "#ea580c",
                 display: "flex",
@@ -382,17 +382,17 @@ export const Layout = ({ children }) => {
                 fontSize: "0.8125rem",
                 fontWeight: "800",
                 flexShrink: 0,
-                boxShadow: "0 2px 4px rgba(0,0,0,0.08)",
+                boxShadow: "0 2px 4px rgba(234, 88, 12, 0.12)",
               }}
             >
               {user?.full_name ? user.full_name.charAt(0).toUpperCase() : "U"}
             </div>
             {!sidebarCollapsed && (
               <div style={{ overflow: "hidden" }}>
-                <span style={{ fontSize: "0.8125rem", fontWeight: "700", color: "#09090b", display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                <span style={{ fontSize: "0.8125rem", fontWeight: "700", color: "#1c1917", display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                   {user?.full_name || "User"}
                 </span>
-                <span style={{ fontSize: "0.6875rem", color: "#71717a", display: "block" }}>
+                <span style={{ fontSize: "0.6875rem", color: "#78716c", display: "block" }}>
                   {getRoleLabel()}
                 </span>
               </div>
@@ -429,9 +429,12 @@ export const Layout = ({ children }) => {
             </span>
           </div>
 
-          {/* Top Actions: Notification Bell + Executive Profile + Sign Out */}
+          {/* Top Actions: Notification Bell + Divider + Executive Profile + Sign Out */}
           <div style={{ display: "flex", alignItems: "center", gap: "0.875rem" }}>
             <NotificationBell />
+
+            {/* Subtle Divider */}
+            <div style={{ width: "1px", height: "24px", backgroundColor: "#e7e2da" }} />
 
             {/* Executive Profile Capsule (Orange & Black Theme) */}
             <div
@@ -441,27 +444,36 @@ export const Layout = ({ children }) => {
                 gap: "0.625rem",
                 padding: "0.35rem 0.85rem 0.35rem 0.45rem",
                 backgroundColor: "#ffffff",
-                borderRadius: "0.625rem",
+                borderRadius: "0.75rem",
                 border: "1px solid #e4e4e7",
-                boxShadow: "0 1px 3px rgba(0, 0, 0, 0.03)",
+                boxShadow: "0 1px 3px rgba(0, 0, 0, 0.04)",
+                transition: "all 0.15s ease",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = "#fed7aa";
+                e.currentTarget.style.boxShadow = "0 2px 6px rgba(234, 88, 12, 0.08)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = "#e4e4e7";
+                e.currentTarget.style.boxShadow = "0 1px 3px rgba(0, 0, 0, 0.04)";
               }}
             >
               {/* Profile Monogram with Status Indicator */}
               <div style={{ position: "relative", flexShrink: 0 }}>
                 <div
                   style={{
-                    width: "30px",
-                    height: "30px",
+                    width: "32px",
+                    height: "32px",
                     borderRadius: "50%",
-                    backgroundColor: "#09090b",
+                    backgroundColor: "#ffedd5",
                     border: "1.5px solid #ea580c",
                     color: "#ea580c",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: "0.8125rem",
-                    fontWeight: "800",
-                    boxShadow: "0 2px 4px rgba(234, 88, 12, 0.2)",
+                    fontSize: "0.875rem",
+                    fontWeight: "700",
+                    boxShadow: "0 1px 3px rgba(234, 88, 12, 0.1)",
                   }}
                 >
                   {user?.full_name ? user.full_name.charAt(0).toUpperCase() : "U"}
@@ -484,7 +496,7 @@ export const Layout = ({ children }) => {
               {/* Name & Roll No / Role Chip */}
               <div style={{ lineHeight: "1.2" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "0.375rem" }}>
-                  <span style={{ fontSize: "0.8125rem", fontWeight: "700", color: "#09090b", letterSpacing: "-0.01em" }}>
+                  <span style={{ fontSize: "0.8125rem", fontWeight: "700", color: "#1c1917", letterSpacing: "-0.01em" }}>
                     {user?.full_name || "User"}
                   </span>
                   <span
@@ -493,7 +505,7 @@ export const Layout = ({ children }) => {
                       fontWeight: "700",
                       padding: "0.1rem 0.35rem",
                       borderRadius: "4px",
-                      backgroundColor: "#fff7ed",
+                      backgroundColor: "#ffedd5",
                       color: "#c2410c",
                       border: "1px solid #fed7aa",
                       textTransform: "uppercase",
@@ -503,13 +515,13 @@ export const Layout = ({ children }) => {
                     {user?.role === "accounts" ? "Accounts" : user?.role === "admin" ? "Admin" : "Student"}
                   </span>
                 </div>
-                <span style={{ fontSize: "0.6875rem", color: "#71717a", fontWeight: "500", display: "block" }}>
+                <span style={{ fontSize: "0.6875rem", color: "#78716c", fontWeight: "500", display: "block" }}>
                   {user?.reg_no || user?.email}
                 </span>
               </div>
             </div>
 
-            {/* Executive Black & Orange Sign Out Button */}
+            {/* Warm White & Orange Sign Out Button */}
             <button
               onClick={handleLogout}
               style={{
@@ -517,23 +529,25 @@ export const Layout = ({ children }) => {
                 alignItems: "center",
                 gap: "0.4rem",
                 padding: "0.45rem 0.85rem",
-                backgroundColor: "#09090b",
-                color: "#ffffff",
-                border: "1px solid #09090b",
+                backgroundColor: "#ffffff",
+                color: "#c2410c",
+                border: "1px solid #fed7aa",
                 borderRadius: "0.625rem",
                 fontSize: "0.8125rem",
-                fontWeight: "600",
+                fontWeight: "700",
                 cursor: "pointer",
                 transition: "all 0.15s ease",
-                boxShadow: "0 1px 3px rgba(0, 0, 0, 0.08)",
+                boxShadow: "0 1px 3px rgba(120, 80, 40, 0.04)",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = "#ea580c";
-                e.currentTarget.style.borderColor = "#ea580c";
+                e.currentTarget.style.backgroundColor = "#fff7ed";
+                e.currentTarget.style.borderColor = "#fdba74";
+                e.currentTarget.style.color = "#9a3412";
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = "#09090b";
-                e.currentTarget.style.borderColor = "#09090b";
+                e.currentTarget.style.backgroundColor = "#ffffff";
+                e.currentTarget.style.borderColor = "#fed7aa";
+                e.currentTarget.style.color = "#c2410c";
               }}
               title="Sign out of system"
             >
