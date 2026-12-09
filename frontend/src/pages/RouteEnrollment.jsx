@@ -492,15 +492,92 @@ export const RouteEnrollment = () => {
                         marginBottom: "1rem",
                       }}
                     >
-                      <div style={{ display: "flex", alignItems: "flex-start", gap: "0.375rem", marginBottom: "0.25rem" }}>
-                        <MapPin size={14} color="#ea580c" style={{ marginTop: "2px", flexShrink: 0 }} />
-                        <span style={{ fontSize: "0.75rem", fontWeight: "600", color: "#78716c", textTransform: "uppercase", letterSpacing: "0.04em" }}>
-                          Scheduled Pickup Stops:
-                        </span>
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "0.5rem" }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: "0.375rem" }}>
+                          <MapPin size={14} color="#ea580c" style={{ flexShrink: 0 }} />
+                          <span style={{ fontSize: "0.75rem", fontWeight: "600", color: "#78716c", textTransform: "uppercase", letterSpacing: "0.04em" }}>
+                            Scheduled Pickup Stops
+                          </span>
+                        </div>
                       </div>
-                      <p style={{ margin: 0, fontSize: "0.8125rem", color: "#57534e", lineHeight: "1.5" }}>
-                        {route.pickup_points || "All designated campus bus stops"}
-                      </p>
+
+                      {(() => {
+                        const raw = route.pickup_points?.trim();
+                        if (!raw) {
+                          return (
+                            <p style={{ margin: 0, fontSize: "0.8125rem", color: "#57534e" }}>
+                              All designated campus bus stops
+                            </p>
+                          );
+                        }
+                        const hasPrimary = /(?:->|\||\r?\n)/.test(raw);
+                        const segments = (hasPrimary ? raw.split(/\s*(?:->|\||\r?\n)\s*/) : raw.split(/\s*,\s*/))
+                          .map((s) => s.trim())
+                          .filter(Boolean);
+
+                        return (
+                          <div
+                            style={{
+                              maxHeight: "148px",
+                              overflowY: "auto",
+                              display: "flex",
+                              flexDirection: "column",
+                              gap: "0.35rem",
+                              paddingRight: "0.25rem",
+                            }}
+                          >
+                            {segments.map((seg, idx) => {
+                              const match = seg.match(/^(.*?)\s*\(([^()]+)\)\s*$/);
+                              const hasTime = match && /\d{1,2}:\d{2}|\b(?:am|pm)\b/i.test(match[2]);
+                              const location = hasTime ? match[1].trim() : seg;
+                              const time = hasTime ? match[2].trim() : "";
+
+                              return (
+                                <div
+                                  key={idx}
+                                  style={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    justifyContent: "space-between",
+                                    gap: "0.5rem",
+                                    backgroundColor: "#ffffff",
+                                    border: "1px solid #ebe5dc",
+                                    borderRadius: "0.375rem",
+                                    padding: "0.35rem 0.5rem",
+                                    fontSize: "0.75rem",
+                                  }}
+                                >
+                                  <div style={{ display: "flex", alignItems: "center", gap: "0.45rem", minWidth: 0 }}>
+                                    <span style={{ fontSize: "0.6875rem", fontWeight: "700", color: "#78716c", flexShrink: 0 }}>
+                                      {String(idx + 1).padStart(2, "0")}
+                                    </span>
+                                    <span style={{ fontWeight: "600", color: "#1c1917", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                                      {location}
+                                    </span>
+                                  </div>
+                                  {time && (
+                                    <span
+                                      style={{
+                                        fontSize: "0.6875rem",
+                                        fontWeight: "700",
+                                        color: "#c2410c",
+                                        backgroundColor: "#fff7ed",
+                                        border: "1px solid #fed7aa",
+                                        borderRadius: "9999px",
+                                        padding: "0.1rem 0.45rem",
+                                        whiteSpace: "nowrap",
+                                        flexShrink: 0,
+                                      }}
+                                    >
+                                      {time}
+                                    </span>
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        );
+                      })()}
                     </div>
                   </div>
 

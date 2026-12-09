@@ -14,15 +14,15 @@
 
 </div>
 
-**UniGo** is an enterprise-grade campus transit operations and student fee reconciliation platform engineered for higher education institutions (modeled on FAST-NUCES Chiniot-Faisalabad Campus operations). 
+**UniGo** is an enterprise-grade campus transit operations and student fee reconciliation platform engineered for higher education institutions (modeled on FAST-NUCES Chiniot-Faisalabad Campus operations).
 
-The platform digitizes and unifies transport registration, context-aware semester billing, bank challan verification, and vehicle fleet management across three dedicated role-based portals: **Student Commuter**, **Accounts Officer**, and **Transport Administrator**.
+The platform digitizes and unifies transport registration, context aware semester billing, bank challan verification, and vehicle fleet management across three dedicated role-based portals: **Student Commuter**, **Accounts Officer**, and **Transport Administrator**.
 
 ---
 
 ## 🏛️ System Architecture
 
-UniGo is structured as a decoupled client-server architecture enforcing strict Role-Based Access Control (RBAC) and privacy isolation:
+UniGo is structured as a decoupled client-server architecture enforcing strict Role Based Access Control (RBAC) and privacy isolation:
 
 ```text
                                  ┌────────────────────────────────────────────────────────┐
